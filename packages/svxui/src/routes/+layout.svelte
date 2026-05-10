@@ -9,6 +9,12 @@
     import '$lib/styles/tokens.css';
     import '$lib/styles/utilities.css';
     import './all-colors.css';
+    import AccordionDemo from '$lib/experimental/AccordionDemo.svelte';
+    import Dialogdemo from '$lib/experimental/DialogDemo.svelte';
+    import DialogDemo from '$lib/experimental/DialogDemo.svelte';
+    import DropdownDemo from '$lib/experimental/DropdownDemo.svelte';
+    import TabsDemo from '$lib/experimental/TabsDemo.svelte';
+    import ToggleDemo from '$lib/experimental/ToggleDemo.svelte';
 
     type Props = {
         children?: Snippet;
@@ -122,6 +128,7 @@
                 </Select>
             </label>
         </header>
+
         <aside>
             <div class="box"></div>
             <ul {@attach rovingfocus({ target: '[data-page]', activateOnFocus: false })}>
@@ -148,6 +155,12 @@
             </ul>
         </aside>
         <main>
+            <AccordionDemo />
+            <DialogDemo />
+            <DropdownDemo />
+            <TabsDemo />
+            <ToggleDemo />
+            Drop
             {@render children?.()}
         </main>
     </div>
