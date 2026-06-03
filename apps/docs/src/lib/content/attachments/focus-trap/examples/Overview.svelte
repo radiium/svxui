@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Button, Flex, Input, Panel, focustrap } from 'svxui';
+    import { Button, Flex, Input, Panel, focusTrap } from 'svxui';
 
     let dialogRef: HTMLDialogElement | undefined = $state(undefined);
     const open = () => dialogRef?.showModal();
@@ -8,7 +8,7 @@
 
 <Button onclick={open}>Open dialog</Button>
 
-<Panel as="dialog" bind:ref={dialogRef} p="5" {@attach focustrap()} style="position: fixed">
+<Panel as="dialog" bind:ref={dialogRef} p="5" {@attach focusTrap()} style="position: fixed">
     <Flex justify="start" direction="column" gap="3">
         <h2>Navigate using the tab key</h2>
         <Input placeholder="Input 1" />

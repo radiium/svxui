@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Button, Flex, rovingfocus } from 'svxui';
+    import { Button, Flex, rovingFocus } from 'svxui';
 
     const items = ['item 1', 'item 2', 'item 3', 'item 4', 'item 5'];
 </script>
@@ -9,7 +9,7 @@
     direction="column"
     wrap="wrap"
     gap="1"
-    {@attach rovingfocus({
+    {@attach rovingFocus({
         target: '[data-item]',
         loop: true
     })}

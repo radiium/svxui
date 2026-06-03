@@ -1,7 +1,7 @@
 <script lang="ts">
     import CaretUpDownIcon from '$lib/components/icons/CaretUpDownIcon.svelte';
     import { tocState } from '$lib/components/layout/toc/toc-state.svelte';
-    import { clickoutside, Text } from 'svxui';
+    import { clickOutside, Text } from 'svxui';
     import TOC from './toc.svelte';
 
     let open = $state<boolean>(false);
@@ -10,7 +10,7 @@
     const close = () => (open = false);
 </script>
 
-<details bind:open {@attach clickoutside({ onClickOutside: close })}>
+<details bind:open {@attach clickOutside({ onClickOutside: close })}>
     <summary>
         <Text as="span">{summary}</Text>
         <CaretUpDownIcon size="1rem" />

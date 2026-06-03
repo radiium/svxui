@@ -1,5 +1,5 @@
 ---
-title: Rovingfocus
+title: RovingFocus
 description: Manages keyboard focus within a group, allowing focus to move between items using arrow keys for accessible navigation.
 category: attachments
 ---
@@ -16,11 +16,11 @@ category: attachments
 
 ```svelte
 <script>
-    import { rovingfocus } from 'svxui';
+    import { rovingFocus } from 'svxui';
 </script>
 
 <div
-    {@attach rovingfocus({
+    {@attach rovingFocus({
         // Item selector
         target: '[data-roving-item]',
         // Loop roving focus
@@ -41,4 +41,4 @@ category: attachments
 
 ## API Reference
 
-<ApiReference category="attachments" names={['rovingfocus']}/>
+<ApiReference category="attachments" names={['roving-focus']}/>

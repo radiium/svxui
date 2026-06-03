@@ -1,5 +1,5 @@
 ---
-title: Focustrap
+title: FocusTrap
 description: Traps keyboard focus within a DOM element, preventing focus from leaving it while active. Designed for use with components such as dialog or modal.
 category: attachments
 ---
@@ -13,15 +13,15 @@ category: attachments
 <SectionDemo {...examples.overview } />
 
 ## Usage
-The `focustrap` attachment should be used in dialog, modal, or similar interactive components to ensure that keyboard navigation remains confined within the component while it is open.
+The `focusTrap` attachment should be used in dialog, modal, or similar interactive components to ensure that keyboard navigation remains confined within the component while it is open.
 
 ```svelte
 <script>
-    import { focustrap } from 'svxui';
+    import { focusTrap } from 'svxui';
 </script>
 
 <form
-    {@attach focustrap({
+    {@attach focusTrap({
         // Enable/disable focus trap
         enabled: true,
         // Custom initial focus
@@ -36,4 +36,4 @@ The `focustrap` attachment should be used in dialog, modal, or similar interacti
 
 ## API Reference
 
-<ApiReference category="attachments" names={['focustrap']}/>
+<ApiReference category="attachments" names={['focus-trap']}/>

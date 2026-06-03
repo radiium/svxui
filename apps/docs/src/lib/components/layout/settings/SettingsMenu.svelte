@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { AllRadixColors, Button, Flex, Modes, Radiuses, rovingfocus, Text, useTheme } from 'svxui';
+    import { AllRadixColors, Button, Flex, Modes, Radiuses, rovingFocus, Text, useTheme } from 'svxui';
 
     const theme = useTheme();
 </script>
@@ -11,7 +11,7 @@
             justify="start"
             gap="2"
             wrap="wrap"
-            {@attach rovingfocus({ loop: true, activateOnFocus: true, orientation: 'horizontal' })}
+            {@attach rovingFocus({ loop: true, activateOnFocus: true, orientation: 'horizontal' })}
         >
             {#each Modes as item (item)}
                 <Button
@@ -34,7 +34,7 @@
             justify="start"
             gap="2"
             wrap="wrap"
-            {@attach rovingfocus({ loop: true, activateOnFocus: true, orientation: 'horizontal' })}
+            {@attach rovingFocus({ loop: true, activateOnFocus: true, orientation: 'horizontal' })}
         >
             {#each Radiuses as item (item)}
                 <Button
@@ -60,7 +60,7 @@
             justify="start"
             gap="2"
             wrap="wrap"
-            {@attach rovingfocus({ loop: true, activateOnFocus: true, orientation: 'horizontal' })}
+            {@attach rovingFocus({ loop: true, activateOnFocus: true, orientation: 'horizontal' })}
         >
             {#each AllRadixColors as item (item)}
                 <Button

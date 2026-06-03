@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Button, longpress, type ButtonVariant } from 'svxui';
+    import { Button, longPress, type ButtonVariant } from 'svxui';
 
     let active = $state(false);
     let variant = $derived<ButtonVariant>(active ? 'solid' : 'soft');
@@ -9,9 +9,9 @@
 <Button
     size="4"
     {variant}
-    {@attach longpress({
-        onLongpressStart: () => (active = true),
-        onLongpressEnd: () => (active = false)
+    {@attach longPress({
+        onLongPressStart: () => (active = true),
+        onLongPressEnd: () => (active = false)
     })}
 >
     {label}

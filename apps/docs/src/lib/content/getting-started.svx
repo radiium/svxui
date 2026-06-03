@@ -73,8 +73,8 @@ import { TabsBuilder } from 'svxui/builders/tabs';
 import { DialogBuilder } from 'svxui/builders/dialog';
 
 // Attachments
-import { clickoutside } from 'svxui/attachments/clickoutside';
-import { focustrap } from 'svxui/attachments/focustrap';
+import { clickOutside } from 'svxui/attachments/click-outside';
+import { focusTrap } from 'svxui/attachments/focus-trap';
 
 // Utilities
 import { hotkeys } from 'svxui/utilities/hotkeys';
