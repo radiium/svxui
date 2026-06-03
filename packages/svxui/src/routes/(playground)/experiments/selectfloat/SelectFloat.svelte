@@ -3,7 +3,7 @@
     import {
         autoUpdate,
         Button,
-        clickoutside,
+        clickOutside,
         Flex,
         flip,
         FloatingEngine,
@@ -79,7 +79,7 @@
             data-side={floating.state?.side}
             data-align={floating.state?.alignment}
             bind:this={floating.floating}
-            {@attach clickoutside({
+            {@attach clickOutside({
                 onClickOutside: close,
                 enabled: isOpen, //
                 ignoreElements: [floating.reference as HTMLElement]

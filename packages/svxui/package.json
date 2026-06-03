@@ -205,6 +205,11 @@
             "svelte": "./dist/builders/dialog/index.js",
             "default": "./dist/builders/dialog/index.js"
         },
+        "./builders/experimental": {
+            "types": "./dist/builders/experimental/index.d.ts",
+            "svelte": "./dist/builders/experimental/index.js",
+            "default": "./dist/builders/experimental/index.js"
+        },
         "./builders/floating": {
             "types": "./dist/builders/floating/index.d.ts",
             "svelte": "./dist/builders/floating/index.js",
@@ -225,30 +230,45 @@
             "svelte": "./dist/builders/tabs/index.js",
             "default": "./dist/builders/tabs/index.js"
         },
-        "./attachments/clickoutside": {
-            "types": "./dist/attachments/clickoutside/index.d.ts",
-            "svelte": "./dist/attachments/clickoutside/index.js",
-            "default": "./dist/attachments/clickoutside/index.js"
+        "./attachments/active-descendant": {
+            "types": "./dist/attachments/active-descendant/index.d.ts",
+            "svelte": "./dist/attachments/active-descendant/index.js",
+            "default": "./dist/attachments/active-descendant/index.js"
         },
-        "./attachments/focustrap": {
-            "types": "./dist/attachments/focustrap/index.d.ts",
-            "svelte": "./dist/attachments/focustrap/index.js",
-            "default": "./dist/attachments/focustrap/index.js"
+        "./attachments/click-outside": {
+            "types": "./dist/attachments/click-outside/index.d.ts",
+            "svelte": "./dist/attachments/click-outside/index.js",
+            "default": "./dist/attachments/click-outside/index.js"
         },
-        "./attachments/longpress": {
-            "types": "./dist/attachments/longpress/index.d.ts",
-            "svelte": "./dist/attachments/longpress/index.js",
-            "default": "./dist/attachments/longpress/index.js"
+        "./attachments/focus-trap": {
+            "types": "./dist/attachments/focus-trap/index.d.ts",
+            "svelte": "./dist/attachments/focus-trap/index.js",
+            "default": "./dist/attachments/focus-trap/index.js"
+        },
+        "./attachments/intersection-observer": {
+            "types": "./dist/attachments/intersection-observer/index.d.ts",
+            "svelte": "./dist/attachments/intersection-observer/index.js",
+            "default": "./dist/attachments/intersection-observer/index.js"
+        },
+        "./attachments/long-press": {
+            "types": "./dist/attachments/long-press/index.d.ts",
+            "svelte": "./dist/attachments/long-press/index.js",
+            "default": "./dist/attachments/long-press/index.js"
+        },
+        "./attachments/mutation-observer": {
+            "types": "./dist/attachments/mutation-observer/index.d.ts",
+            "svelte": "./dist/attachments/mutation-observer/index.js",
+            "default": "./dist/attachments/mutation-observer/index.js"
         },
         "./attachments/portal": {
             "types": "./dist/attachments/portal/index.d.ts",
             "svelte": "./dist/attachments/portal/index.js",
             "default": "./dist/attachments/portal/index.js"
         },
-        "./attachments/rovingfocus": {
-            "types": "./dist/attachments/rovingfocus/index.d.ts",
-            "svelte": "./dist/attachments/rovingfocus/index.js",
-            "default": "./dist/attachments/rovingfocus/index.js"
+        "./attachments/roving-focus": {
+            "types": "./dist/attachments/roving-focus/index.d.ts",
+            "svelte": "./dist/attachments/roving-focus/index.js",
+            "default": "./dist/attachments/roving-focus/index.js"
         },
         "./attachments/scrolllock": {
             "types": "./dist/attachments/scrolllock/index.d.ts",
@@ -284,6 +304,11 @@
             "types": "./dist/utilities/selection-state/index.d.ts",
             "svelte": "./dist/utilities/selection-state/index.js",
             "default": "./dist/utilities/selection-state/index.js"
+        },
+        "./utilities/sync-state": {
+            "types": "./dist/utilities/sync-state/index.d.ts",
+            "svelte": "./dist/utilities/sync-state/index.js",
+            "default": "./dist/utilities/sync-state/index.js"
         },
         "./utilities/use-id": {
             "types": "./dist/utilities/use-id/index.d.ts",
@@ -322,7 +347,7 @@
         "gen:exports": "node ./scripts/generate-exports.mjs"
     },
     "peerDependencies": {
-        "svelte": "^5.55.5"
+        "svelte": "^5.56.1"
     },
     "dependencies": {
         "@floating-ui/dom": "^1.7.6"
@@ -330,25 +355,25 @@
     "devDependencies": {
         "@radix-ui/colors": "^3.0.0",
         "@sveltejs/adapter-auto": "^7.0.1",
-        "@sveltejs/kit": "^2.59.1",
-        "@sveltejs/package": "^2.5.7",
-        "@sveltejs/vite-plugin-svelte": "^7.0.0",
+        "@sveltejs/kit": "^2.62.0",
+        "@sveltejs/package": "^2.5.8",
+        "@sveltejs/vite-plugin-svelte": "^7.1.2",
         "@types/node": "^22",
-        "@vitest/browser": "^4.1.5",
-        "@vitest/browser-playwright": "^4.1.5",
+        "@vitest/browser": "^4.1.8",
+        "@vitest/browser-playwright": "^4.1.8",
         "autoprefixer": "^10.5.0",
-        "playwright": "^1.59.1",
-        "postcss": "^8.5.14",
+        "playwright": "^1.60.0",
+        "postcss": "^8.5.15",
         "postcss-load-config": "^6.0.1",
-        "publint": "^0.3.20",
-        "sass": "^1.99.0",
-        "svelte": "^5.55.5",
-        "svelte-check": "^4.4.8",
-        "svelte-preprocess": "^6.0.3",
+        "publint": "^0.3.21",
+        "sass": "^1.100.0",
+        "svelte": "^5.56.1",
+        "svelte-check": "^4.5.0",
+        "svelte-preprocess": "^6.0.5",
         "typescript": "^6.0.3",
-        "vite": "^8.0.11",
+        "vite": "^8.0.16",
         "vite-plugin-devtools-json": "^1.0.0",
-        "vitest": "^4.1.5",
+        "vitest": "^4.1.8",
         "vitest-browser-svelte": "^2.1.1"
     }
 }

@@ -1,5 +1,5 @@
 <script>
-    import { Button, Flex, Input, Panel, focustrap } from '$lib/index.js';
+    import { Button, Flex, Input, Panel, focusTrap } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlInput from '../../controls/ControlInput.svelte';
     import Playground from '../../controls/Playground.svelte';
@@ -19,7 +19,7 @@
     {/snippet}
 
     <Panel
-        {@attach focustrap({
+        {@attach focusTrap({
             get enabled() {
                 return enabled;
             },
@@ -39,7 +39,7 @@
     </Panel>
 
     <Panel
-        {@attach focustrap({
+        {@attach focusTrap({
             get enabled() {
                 return enabled2;
             }

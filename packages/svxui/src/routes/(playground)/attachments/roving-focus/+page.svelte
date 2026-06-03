@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Button, Flex, rovingfocus, type Orientation } from '$lib/index.js';
+    import { Button, Flex, rovingFocus, type Orientation } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';
     import Playground from '../../controls/Playground.svelte';
@@ -27,7 +27,7 @@
         direction={orientation === 'vertical' ? 'column' : 'row'}
         wrap="wrap"
         gap="1"
-        {@attach rovingfocus({
+        {@attach rovingFocus({
             target: '[data-item]',
             get loop() {
                 return loop;

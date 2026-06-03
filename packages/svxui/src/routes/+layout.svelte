@@ -2,19 +2,13 @@
     import SelectOption from '$lib/components/select/components/select-option.svelte';
     import ThemeProvider from '$lib/components/theme/components/theme-provider.svelte';
     import { AllRadixColors, Modes, Radiuses, useTheme } from '$lib/components/theme/index.js';
-    import { rovingfocus, Select, Text } from '$lib/index.js';
+    import { rovingFocus, Select, Text } from '$lib/index.js';
     import { type Snippet } from 'svelte';
     // Styles
     import '$lib/styles/normalize.css';
     import '$lib/styles/tokens.css';
     import '$lib/styles/utilities.css';
     import './all-colors.css';
-    import AccordionDemo from '$lib/experimental/AccordionDemo.svelte';
-    import Dialogdemo from '$lib/experimental/DialogDemo.svelte';
-    import DialogDemo from '$lib/experimental/DialogDemo.svelte';
-    import DropdownDemo from '$lib/experimental/DropdownDemo.svelte';
-    import TabsDemo from '$lib/experimental/TabsDemo.svelte';
-    import ToggleDemo from '$lib/experimental/ToggleDemo.svelte';
 
     type Props = {
         children?: Snippet;
@@ -53,13 +47,26 @@
             ]
         },
         {
+            name: 'builders',
+            items: [
+                'accordion', //
+                'collapsible',
+                'combobox',
+                'tabs',
+                'toggle',
+                'toggle-group',
+                'experimental'
+            ]
+        },
+        {
             name: 'attachments',
             items: [
-                'clickoutside', //
-                'focustrap',
-                'longpress',
+                'active-descendant', //
+                'click-outside',
+                'focus-trap',
+                'long-press',
                 'portal',
-                'rovingfocus',
+                'roving-focus',
                 'scrolllock'
             ]
         },
@@ -131,7 +138,7 @@
 
         <aside>
             <div class="box"></div>
-            <ul {@attach rovingfocus({ target: '[data-page]', activateOnFocus: false })}>
+            <ul {@attach rovingFocus({ target: '[data-page]', activateOnFocus: false })}>
                 {#each sections as section, i (i)}
                     <li>
                         <Text muted>{section.name}</Text>
@@ -155,12 +162,6 @@
             </ul>
         </aside>
         <main>
-            <AccordionDemo />
-            <DialogDemo />
-            <DropdownDemo />
-            <TabsDemo />
-            <ToggleDemo />
-            Drop
             {@render children?.()}
         </main>
     </div>

@@ -1,6 +1,5 @@
 <script>
-    import Badge from '$lib/components/badge/components/badge.svelte';
-    import { Flex, Panel, portal } from '$lib/index.js';
+    import { Badge, Flex, Panel, portal } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';
     import Playground from '../../controls/Playground.svelte';
@@ -46,6 +45,3 @@
         </Flex>
     </Panel>
 </Playground>
-
-<style>
-</style>

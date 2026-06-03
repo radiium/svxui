@@ -1,5 +1,5 @@
 <script>
-    import { Button, longpress, Text } from '$lib/index.js';
+    import { Button, longPress, Text } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlNumber from '../../controls/ControlNumber.svelte';
     import Playground from '../../controls/Playground.svelte';
@@ -20,15 +20,15 @@
 
     <Button
         variant={currentState === 'started' ? 'solid' : 'outline'}
-        {@attach longpress({
+        {@attach longPress({
             enabled,
             delay,
-            onLongpressStart: () => {
+            onLongPressStart: () => {
                 // eslint-disable-next-line no-console
                 console.log('onLongpressStart');
                 currentState = 'started';
             },
-            onLongpressEnd: () => {
+            onLongPressEnd: () => {
                 // eslint-disable-next-line no-console
                 console.log('onLongpressEnd');
                 currentState = 'ended';

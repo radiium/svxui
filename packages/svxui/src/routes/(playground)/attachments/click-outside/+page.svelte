@@ -1,6 +1,5 @@
 <script lang="ts">
-    import Text from '$lib/components/text/components/text.svelte';
-    import { clickoutside, Flex, Panel } from '$lib/index.js';
+    import { clickOutside, Flex, Panel, Text } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';
     import Playground from '../../controls/Playground.svelte';
@@ -32,7 +31,7 @@
                 variant="clear"
                 outline
                 p="9"
-                {@attach clickoutside({
+                {@attach clickOutside({
                     enabled,
                     eventTarget,
                     eventType,
