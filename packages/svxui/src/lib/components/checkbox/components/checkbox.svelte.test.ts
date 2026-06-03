@@ -1,6 +1,6 @@
 import { Checkbox, type CheckboxSize, type Color, type Radius } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Checkbox component', () => {
     const selector = 'input[type="checkbox"]';

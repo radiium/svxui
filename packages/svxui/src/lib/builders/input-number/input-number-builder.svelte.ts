@@ -1,4 +1,4 @@
-import { longpress } from '$lib/attachments/longpress/index.js';
+import { longPress } from '$lib/attachments/long-press/index.js';
 import { isNil } from '$lib/internals/is.js';
 import { useId } from '$lib/utilities/use-id/index.js';
 import { createAttachmentKey } from 'svelte/attachments';
@@ -6,13 +6,13 @@ import {
     INPUT_NUMBER_DECREMENT_KEY,
     INPUT_NUMBER_INCREMENT_KEY,
     INPUT_NUMBER_INPUT_KEY
-} from './internals/keys.ts';
+} from './internals/keys.js';
 import type {
     InputNumberBuilderOptions,
     InputNumberDecrementAttributes,
     InputNumberIncrementAttributes,
     InputNumberInputAttributes
-} from './types.ts';
+} from './types.js';
 
 /**
  * Builder class for creating input number component with increment/decrement buttons.
@@ -131,9 +131,9 @@ export class InputNumberBuilder {
             // Events
             onclick: () => this.decrement(),
             // Attachments
-            [this.#decrementAttachmentKey]: longpress({
-                onLongpressStart: this.#decrementLongpress,
-                onLongpressEnd: this.#clearIntervalId
+            [this.#decrementAttachmentKey]: longPress({
+                onLongPressStart: this.#decrementLongPress,
+                onLongPressEnd: this.#clearIntervalId
             })
         } as const;
     }
@@ -153,9 +153,9 @@ export class InputNumberBuilder {
             // Events
             onclick: () => this.increment(),
             // Attachments
-            [this.#incrementAttachmentKey]: longpress({
-                onLongpressStart: this.#incrementLongpress,
-                onLongpressEnd: this.#clearIntervalId
+            [this.#incrementAttachmentKey]: longPress({
+                onLongPressStart: this.#incrementLongPress,
+                onLongPressEnd: this.#clearIntervalId
             })
         } as const;
     }
@@ -217,7 +217,7 @@ export class InputNumberBuilder {
     /**
      * Longpress decrement button
      */
-    #decrementLongpress = (): void => {
+    #decrementLongPress = (): void => {
         this.#clearIntervalId();
         this.#intervalId = setInterval(() => {
             this.decrement();
@@ -227,7 +227,7 @@ export class InputNumberBuilder {
     /**
      * Longpress increment button
      */
-    #incrementLongpress = (): void => {
+    #incrementLongPress = (): void => {
         this.#clearIntervalId();
         this.#intervalId = setInterval(() => {
             this.increment();

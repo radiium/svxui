@@ -2,7 +2,7 @@
 import { type Color, type Radius, type SelectSize } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 import SelectWithOptions from '../../../../tests/select-with-options.svelte';
 
 /* ------------------------------------------------- */

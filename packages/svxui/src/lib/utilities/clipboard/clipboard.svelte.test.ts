@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Clipboard } from './clipboard.svelte.ts';
+import { Clipboard } from './clipboard.svelte.js';
 
 vi.mock('$lib/internals/is.js', () => ({
     isBrowser: vi.fn(() => true)

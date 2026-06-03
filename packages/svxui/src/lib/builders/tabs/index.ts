@@ -1,4 +1,4 @@
-export { TabsBuilder } from './tabs-builder.svelte.ts';
+export { TabsBuilder } from './tabs-builder.svelte.js';
 export type {
     TabsBuilderOptions,
     TabsItemContent,

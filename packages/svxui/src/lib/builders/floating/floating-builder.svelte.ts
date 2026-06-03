@@ -1,5 +1,5 @@
-import { clickoutside } from '$lib/attachments/clickoutside/index.js';
-import { focustrap } from '$lib/attachments/focustrap/index.js';
+import { clickOutside } from '$lib/attachments/click-outside/index.js';
+import { focusTrap } from '$lib/attachments/focus-trap/index.js';
 import { getHtmlElement } from '$lib/internals/elements.js';
 import { kbd } from '$lib/internals/kbd.js';
 import { FloatingEngine, type FloatingEngineOptions } from '$lib/utilities/floating-engine/index.js';
@@ -7,13 +7,13 @@ import { useId } from '$lib/utilities/use-id/index.js';
 import { flushSync } from 'svelte';
 import { createAttachmentKey } from 'svelte/attachments';
 import { on } from 'svelte/events';
-import { FloatingPattern, type FloatingPatternState } from './internals/floating-pattern.ts';
+import { FloatingPattern, type FloatingPatternState } from './internals/floating-pattern.js';
 import type {
     FloatingBackdropAttributes,
     FloatingBuilderOptions,
     FloatingContentAttributes,
     FloatingTriggerAttributes
-} from './types.ts';
+} from './types.js';
 
 /**
  * Builder class for creating accessible floating UI elements like tooltips and popovers. Uses `FloatingEngine` internally for position computation, and adds ARIA patterns, focus management, and common close behaviors (outside click, escape, scroll, resize).
@@ -215,12 +215,12 @@ export class FloatingBuilder {
 
         const offs = [
             // Trap focus inside content
-            focustrap({
+            focusTrap({
                 enabled: this.open && this.#options.focusTrap === true
             })(node),
 
             // Close on outside click
-            clickoutside({
+            clickOutside({
                 enabled: this.open && this.#options.closeOnOutsideClick === true,
                 ignoreElements: [this.#engine.reference, this.#backdropEl].filter(Boolean) as HTMLElement[],
                 onClickOutside: () => this.closeFloating()

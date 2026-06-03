@@ -1,15 +1,15 @@
-import { rovingfocus } from '$lib/attachments/rovingfocus/index.js';
+import { rovingFocus } from '$lib/attachments/roving-focus/index.js';
 import type { Orientation } from '$lib/shared.types.js';
 import { SelectionState } from '$lib/utilities/selection-state/selection-state.svelte.js';
 import { useId } from '$lib/utilities/use-id/index.js';
 import { createAttachmentKey } from 'svelte/attachments';
-import { LISTBOX_ITEM_KEY, LISTBOX_ROOT_KEY } from './internals/keys.ts';
+import { LISTBOX_ITEM_KEY, LISTBOX_ROOT_KEY } from './internals/keys.js';
 import type {
     ListboxBuilderOptions,
     ListboxItem,
     ListboxItemOptions,
     ListboxRootAttributes
-} from './types.ts';
+} from './types.js';
 
 /**
  * Builder class for creating accessible Listbox components. Manages focus, selection state, keyboard interactions, and ARIA roles.
@@ -138,7 +138,7 @@ export class ListboxBuilder<Value, Multiple extends boolean> {
             role: 'listbox',
             'aria-multiselectable': this.multiple,
             // Attachments
-            [this.#attachmentKey]: rovingfocus({
+            [this.#attachmentKey]: rovingFocus({
                 loop: this.loop,
                 orientation: this.orientation,
                 activateOnFocus: this.activateOnFocus,

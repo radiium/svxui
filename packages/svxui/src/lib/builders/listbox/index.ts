@@ -1,4 +1,4 @@
-export { ListboxBuilder } from './listbox-builder.svelte.ts';
+export { ListboxBuilder } from './listbox-builder.svelte.js';
 export type {
     ListboxBuilderOptions,
     ListboxItem,

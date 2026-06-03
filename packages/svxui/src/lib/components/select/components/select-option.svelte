@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { SelectOptionProps } from '../types.ts';
+    import type { SelectOptionProps } from '../types.js';
 
     let { value, disabled, children, ...rest }: SelectOptionProps = $props();
 

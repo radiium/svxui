@@ -1,9 +1,9 @@
-import { focustrap } from '$lib/attachments/focustrap/index.js';
+import { focusTrap } from '$lib/attachments/focus-trap/index.js';
 import { useId } from '$lib/utilities/use-id/index.js';
 import { untrack } from 'svelte';
 import { createAttachmentKey } from 'svelte/attachments';
-import { DIALOG_BACKDROP_KEY, DIALOG_CONTENT_KEY } from './internals/keys.ts';
-import type { DialogBackdropAttributes, DialogBuilderOptions, DialogContentAttributes } from './types.ts';
+import { DIALOG_BACKDROP_KEY, DIALOG_CONTENT_KEY } from './internals/keys.js';
+import type { DialogBackdropAttributes, DialogBuilderOptions, DialogContentAttributes } from './types.js';
 
 // Dialog stack management
 let layers: string[] = $state([]);
@@ -129,7 +129,7 @@ export class DialogBuilder {
             // Attachments
             [this.#contentAttachmentKey]:
                 this.#active && this.open && this.#options.focusTrap
-                    ? focustrap({
+                    ? focusTrap({
                           enabled: this.#active && this.open && this.#options.focusTrap
                       })
                     : undefined

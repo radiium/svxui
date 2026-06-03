@@ -1,4 +1,4 @@
-export { FloatingBuilder } from './floating-builder.svelte.ts';
+export { FloatingBuilder } from './floating-builder.svelte.js';
 export type {
     FloatingBackdropAttributes,
     FloatingBuilderOptions,

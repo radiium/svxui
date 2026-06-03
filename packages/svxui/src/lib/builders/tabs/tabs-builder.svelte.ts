@@ -1,4 +1,4 @@
-import { rovingfocus } from '$lib/attachments/rovingfocus/index.js';
+import { rovingFocus } from '$lib/attachments/roving-focus/index.js';
 import type { Orientation } from '$lib/shared.types.js';
 import { SelectionState } from '$lib/utilities/selection-state/index.js';
 import { useId } from '$lib/utilities/use-id/index.js';
@@ -8,7 +8,7 @@ import {
     TABS_ITEM_TRIGGER_KEY,
     TABS_LIST_KEY,
     TABS_ROOT_KEY
-} from './internals/keys.ts';
+} from './internals/keys.js';
 import type {
     TabsBuilderOptions,
     TabsItemContent,
@@ -17,7 +17,7 @@ import type {
     TabsItemTriggerListAttributes,
     TabsItemTriggerOptions,
     TabsRootAttributes
-} from './types.ts';
+} from './types.js';
 
 /**
  * Builder class for creating accessible Tabs components. Handles focus management, keyboard interactions, and ARIA attributes.
@@ -160,7 +160,7 @@ export class TabsBuilder<Value> {
             // ARIA attributes
             role: 'tablist',
             // Attachments
-            [this.#attachmentKey]: rovingfocus({
+            [this.#attachmentKey]: rovingFocus({
                 loop: this.loop,
                 orientation: this.orientation,
                 activateOnFocus: this.activateOnFocus,

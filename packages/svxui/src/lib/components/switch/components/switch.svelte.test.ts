@@ -1,6 +1,6 @@
 import { Switch, type Color, type Radius, type SwitchSize } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Switch component', () => {
     const selector = 'input[type="checkbox"]';

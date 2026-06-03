@@ -1,6 +1,6 @@
 import { Radio, type Color, type RadioSize } from '$lib/index.js';
 import { describe, expect, test } from 'vitest';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Radio component', () => {
     const selector = 'input[type="radio"]';

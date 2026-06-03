@@ -1,7 +1,7 @@
 import { Panel, type Color, type PanelPadding, type PanelVariant, type Radius } from '$lib/index.js';
 import { createRawSnippet } from 'svelte';
 import { describe, expect, test } from 'vitest';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Panel component', () => {
     const content = 'Panel content';

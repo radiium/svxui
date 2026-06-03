@@ -7,13 +7,13 @@ import {
     ACCORDION_ITEM_KEY,
     ACCORDION_ROOT_KEY,
     ACCORDION_TRIGGER_KEY
-} from './internals/keys.ts';
+} from './internals/keys.js';
 import type {
     AccordionBuilderOptions,
     AccordionItem,
     AccordionItemOptions,
     AccordionRootAttributes
-} from './types.ts';
+} from './types.js';
 
 /**
  * Builder class for creating accessible Accordion components. Handles keyboard navigation, ARIA attributes, and panel toggling.

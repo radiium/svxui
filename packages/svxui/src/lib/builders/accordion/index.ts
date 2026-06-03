@@ -1,4 +1,4 @@
-export { AccordionBuilder } from './accordion-builder.svelte.ts';
+export { AccordionBuilder } from './accordion-builder.svelte.js';
 export type {
     AccordionBuilderOptions,
     AccordionContentAttributes,

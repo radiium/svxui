@@ -1,7 +1,7 @@
 import { Input, type Align, type Color, type InputSize, type InputType, type Radius } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Input component', () => {
     const selector = 'input';

@@ -1,7 +1,7 @@
 import { Textarea, type Color, type Radius, type TextareaSize } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Textarea component', () => {
     const selector = 'textarea';

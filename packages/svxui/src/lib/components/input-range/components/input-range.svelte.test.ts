@@ -1,7 +1,7 @@
 import { InputRange, type Color, type InputRangeSize, type Orientation, type Radius } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('InputRange component', () => {
     const selector = 'input[type="range"]';

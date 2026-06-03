@@ -1,7 +1,7 @@
 import { InputNumber, type Color, type InputNumberSize, type Radius } from '$lib/index.js';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('InputNumber component', () => {
     const rootSelector = '.input-number';

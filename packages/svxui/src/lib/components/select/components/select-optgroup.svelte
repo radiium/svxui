@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { SelectOptgroupProps } from '../types.ts';
+    import type { SelectOptgroupProps } from '../types.js';
 
     let { label, disabled, children, ...rest }: SelectOptgroupProps = $props();
 

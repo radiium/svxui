@@ -1,6 +1,6 @@
 import { Separator, type Color, type Orientation, type SeparatorSize } from '$lib/index.js';
 import { describe, expect, test } from 'vitest';
-import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.ts';
+import { renderWithWrapper } from '../../../../tests/render-with-wrapper.svelte.js';
 
 describe('Separator component', () => {
     const selector = '[role="separator"]';
