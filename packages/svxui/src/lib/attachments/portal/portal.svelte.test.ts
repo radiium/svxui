@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { portal } from './portal.svelte.ts';
+import { portal } from './portal.svelte.js';
 
 describe('portal attachment', () => {
     let node: HTMLElement;

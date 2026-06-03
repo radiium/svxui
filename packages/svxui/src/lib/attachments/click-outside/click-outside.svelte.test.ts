@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clickoutside } from './clickoutside.svelte.ts';
+import { clickOutside } from './click-outside.svelte.js';
 
-describe('clickoutside attachment', () => {
+describe('clickOutside attachment', () => {
     let element: HTMLElement;
     let detach: void | (() => void) | undefined;
 
@@ -21,7 +21,7 @@ describe('clickoutside attachment', () => {
 
     it('should attach to element with required callback', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         expect(detach).toBeTypeOf('function');
@@ -29,7 +29,7 @@ describe('clickoutside attachment', () => {
 
     it('should trigger callback when clicking outside the element', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         const outsideElement = document.createElement('div');
@@ -50,7 +50,7 @@ describe('clickoutside attachment', () => {
 
     it('should not trigger callback when clicking inside the element', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         const event = new PointerEvent('pointerdown', {
@@ -65,7 +65,7 @@ describe('clickoutside attachment', () => {
 
     it('should not trigger callback when clicking on child elements', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         const childElement = document.createElement('button');
@@ -83,7 +83,7 @@ describe('clickoutside attachment', () => {
 
     it('should not trigger callback when enabled is false', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside, enabled: false });
+        const attachment = clickOutside({ onClickOutside, enabled: false });
         detach = attachment(element);
 
         const outsideElement = document.createElement('div');
@@ -107,7 +107,7 @@ describe('clickoutside attachment', () => {
         document.body.appendChild(ignoredElement);
 
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             ignoreElements: [ignoredElement]
         });
@@ -132,7 +132,7 @@ describe('clickoutside attachment', () => {
         document.body.appendChild(ignoredElement);
 
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             ignoreElements: [ignoredElement]
         });
@@ -160,7 +160,7 @@ describe('clickoutside attachment', () => {
         document.body.appendChild(notIgnored);
 
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             ignoreElements: [ignored1, ignored2]
         });
@@ -187,7 +187,7 @@ describe('clickoutside attachment', () => {
 
     it('should handle null elements in ignoreElements array', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             ignoreElements: [null as any, undefined]
@@ -211,7 +211,7 @@ describe('clickoutside attachment', () => {
 
     it('should respect custom eventType (click)', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             eventType: 'click'
         });
@@ -243,7 +243,7 @@ describe('clickoutside attachment', () => {
 
     it('should respect custom eventType (mousedown)', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             eventType: 'mousedown'
         });
@@ -270,7 +270,7 @@ describe('clickoutside attachment', () => {
         document.body.appendChild(customTarget);
 
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             eventTarget: customTarget
         });
@@ -299,7 +299,7 @@ describe('clickoutside attachment', () => {
         const onClickOutside = vi.fn();
         const addEventListenerSpy = vi.spyOn(document.documentElement, 'addEventListener');
 
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         expect(addEventListenerSpy).toHaveBeenCalledWith('pointerdown', expect.any(Function), true);
@@ -309,7 +309,7 @@ describe('clickoutside attachment', () => {
         const onClickOutside = vi.fn();
         const removeEventListenerSpy = vi.spyOn(document.documentElement, 'removeEventListener');
 
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         detach?.();
@@ -319,7 +319,7 @@ describe('clickoutside attachment', () => {
 
     it('should not trigger after detach', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         const outsideElement = document.createElement('div');
@@ -341,7 +341,7 @@ describe('clickoutside attachment', () => {
 
     it('should handle event with null target gracefully', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         // Créer un événement avec un target qui n'est ni l'élément ni ses enfants
@@ -364,7 +364,7 @@ describe('clickoutside attachment', () => {
 
     it('should work with deeply nested element structures', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         const level1 = document.createElement('div');
@@ -387,7 +387,7 @@ describe('clickoutside attachment', () => {
 
     it('should work with document as eventTarget', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             eventTarget: document
         });
@@ -410,7 +410,7 @@ describe('clickoutside attachment', () => {
 
     it('should handle rapid consecutive clicks correctly', () => {
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({ onClickOutside });
+        const attachment = clickOutside({ onClickOutside });
         detach = attachment(element);
 
         const outsideElement = document.createElement('div');
@@ -435,7 +435,7 @@ describe('clickoutside attachment', () => {
         document.body.appendChild(ignoredElement);
 
         const onClickOutside = vi.fn();
-        const attachment = clickoutside({
+        const attachment = clickOutside({
             onClickOutside,
             ignoreElements: [ignoredElement]
         });

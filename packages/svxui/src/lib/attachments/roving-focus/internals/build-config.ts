@@ -1,8 +1,8 @@
 import { isNil } from '$lib/internals/is.js';
 import { kbd } from '$lib/internals/kbd.js';
-import type { RovingfocusConfigInternal, RovingfocusOptions } from '../types.js';
+import type { RovingFocusConfigInternal, RovingFocusOptions } from '../types.js';
 
-export function buildConfig(options?: RovingfocusOptions): Readonly<RovingfocusConfigInternal> {
+export function buildConfig(options?: RovingFocusOptions): Readonly<RovingFocusConfigInternal> {
     const target = options?.target ?? '[data-roving-item]';
     const loop = options?.loop ?? false;
     const orientation = options?.orientation ?? 'vertical';

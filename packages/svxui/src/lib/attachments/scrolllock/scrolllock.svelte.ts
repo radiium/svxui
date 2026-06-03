@@ -1,6 +1,6 @@
 import { toHTMLElement } from '$lib/internals/elements.js';
 import type { Attachment } from 'svelte/attachments';
-import type { ScrolllockOptions } from './types.ts';
+import type { ScrolllockOptions } from './types.js';
 
 /**
  * Prevents page scrolling while an element is active by locking the document’s scroll. Commonly used for modals and overlays.

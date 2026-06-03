@@ -1,8 +1,8 @@
 import { kbd } from '$lib/internals/kbd.js';
 import { flushSync, tick } from 'svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { rovingfocus } from './rovingfocus.svelte.ts';
-import type { RovingfocusOptions } from './types.ts';
+import { rovingFocus } from './roving-focus.svelte.js';
+import type { RovingFocusOptions } from './types.js';
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                     */
@@ -33,10 +33,10 @@ function dispatchKey(el: HTMLElement, key: string) {
  * L'attachment appelle flushSync() à l'init — on l'encapsule dans flushSync
  * pour s'assurer que l'initialisation est synchrone et complète.
  */
-function setup(container: HTMLElement, props?: RovingfocusOptions) {
+function setup(container: HTMLElement, props?: RovingFocusOptions) {
     let destroy: (() => void) | undefined;
     flushSync(() => {
-        destroy = rovingfocus(props)(container) ?? undefined;
+        destroy = rovingFocus(props)(container) ?? undefined;
     });
     return destroy;
 }
@@ -45,7 +45,7 @@ function setup(container: HTMLElement, props?: RovingfocusOptions) {
 /* Tests                                                                       */
 /* -------------------------------------------------------------------------- */
 
-describe('rovingfocus attachment', () => {
+describe('rovingFocus attachment', () => {
     let container: HTMLElement;
     let items: HTMLElement[];
 

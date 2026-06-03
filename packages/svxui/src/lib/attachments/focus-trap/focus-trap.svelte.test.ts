@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { focustrap } from './focustrap.svelte.ts';
+import { focusTrap } from './focus-trap.svelte.js';
 
 function createFocusable(id: string) {
     const el = document.createElement('button');
@@ -18,7 +18,7 @@ function pressTab(target: HTMLElement, options: { shift?: boolean } = {}) {
     target.dispatchEvent(event);
 }
 
-describe('focustrap attachment', () => {
+describe('focusTrap attachment', () => {
     let container: HTMLElement;
     let outsideButton: HTMLButtonElement;
 
@@ -38,7 +38,7 @@ describe('focustrap attachment', () => {
 
         container.append(first, second);
 
-        const attachment = focustrap();
+        const attachment = focusTrap();
         const cleanup = attachment(container);
 
         await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -55,7 +55,7 @@ describe('focustrap attachment', () => {
 
         container.append(first, second);
 
-        const attachment = focustrap({ initialFocus: '.target' });
+        const attachment = focusTrap({ initialFocus: '.target' });
         const cleanup = attachment(container);
 
         await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -71,7 +71,7 @@ describe('focustrap attachment', () => {
 
         container.append(first, second);
 
-        const attachment = focustrap({ initialFocus: second });
+        const attachment = focusTrap({ initialFocus: second });
         const cleanup = attachment(container);
 
         await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -86,7 +86,7 @@ describe('focustrap attachment', () => {
         const last = document.createElement('button');
 
         container.append(first, last);
-        const attachment = focustrap();
+        const attachment = focusTrap();
         const cleanup = attachment(container);
 
         last.focus();
@@ -102,7 +102,7 @@ describe('focustrap attachment', () => {
         const last = document.createElement('button');
 
         container.append(first, last);
-        const attachment = focustrap();
+        const attachment = focusTrap();
         const cleanup = attachment(container);
 
         first.focus();
@@ -117,7 +117,7 @@ describe('focustrap attachment', () => {
         const only = document.createElement('button');
         container.appendChild(only);
 
-        const attachment = focustrap();
+        const attachment = focusTrap();
         const cleanup = attachment(container);
 
         only.focus();
@@ -131,7 +131,7 @@ describe('focustrap attachment', () => {
     it('prevents Tab when no focusable elements exist', () => {
         const preventDefault = vi.fn();
 
-        const attachment = focustrap();
+        const attachment = focusTrap();
         const cleanup = attachment(container);
 
         const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true });
@@ -148,7 +148,7 @@ describe('focustrap attachment', () => {
         const button = document.createElement('button');
         container.appendChild(button);
 
-        const attachment = focustrap({ enabled: false });
+        const attachment = focusTrap({ enabled: false });
         const cleanup = attachment(container);
 
         await new Promise((resolve) => requestAnimationFrame(resolve));

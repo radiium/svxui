@@ -1,4 +1,4 @@
-export type FocustrapOptions = {
+export type FocusTrapOptions = {
     /**
      * Enable/disable focus trap
      * @default true

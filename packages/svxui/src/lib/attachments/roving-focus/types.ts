@@ -1,6 +1,6 @@
 import type { Orientation } from '$lib/shared.types.js';
 
-export type RovingfocusOptions = {
+export type RovingFocusOptions = {
     /**
      * Item selector
      * @default '[data-roving-item]'
@@ -28,7 +28,7 @@ export type RovingfocusOptions = {
     activateOnFocus?: boolean;
 };
 
-export type RovingfocusConfigInternal = {
+export type RovingFocusConfigInternal = {
     target: string;
     loop: boolean;
     orientation: Orientation;

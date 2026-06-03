@@ -1,12 +1,12 @@
 import type { Attachment } from 'svelte/attachments';
-import type { LongpressOptions } from './types.ts';
+import type { LongPressOptions } from './types.js';
 
 /**
  * Detects when a pointer is held down for a specified duration and triggers a callback. Useful for contextual actions or alternative interactions.
  */
-export function longpress(options: LongpressOptions = {}): Attachment<HTMLElement> {
+export function longPress(options: LongPressOptions = {}): Attachment<HTMLElement> {
     return (node) => {
-        const { onLongpressStart, onLongpressEnd, enabled = true, delay = 800 } = options;
+        const { onLongPressStart, onLongPressEnd, enabled = true, delay = 800 } = options;
 
         let timeoutId: ReturnType<typeof setTimeout> | null = null;
         let activePointerId: number | null = null;
@@ -27,7 +27,7 @@ export function longpress(options: LongpressOptions = {}): Attachment<HTMLElemen
 
             timeoutId = setTimeout(() => {
                 isActive = true;
-                onLongpressStart?.(event);
+                onLongPressStart?.(event);
             }, delay);
         }
 
@@ -35,7 +35,7 @@ export function longpress(options: LongpressOptions = {}): Attachment<HTMLElemen
             if (event.pointerId !== activePointerId) return;
 
             if (isActive) {
-                onLongpressEnd?.(event);
+                onLongPressEnd?.(event);
             }
 
             reset();

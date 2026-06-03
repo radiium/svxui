@@ -1,21 +1,21 @@
-export type ClickoutsideOptions = {
+export type ClickOutsideOptions = {
     /**
      * Called when click outside is detected on target.
      */
     onClickOutside?: (event: MouseEvent | PointerEvent) => void;
     /**
-     * Enable/disable clickoutside
+     * Enable/disable click outside
      * @default true
      */
     enabled?: boolean;
     /**
-     * Elements to ignore in clickoutside detection.
+     * Elements to ignore in click outside detection.
      * Can be an array of selector string or HTMLElement.
      * @default []
      */
     ignoreElements?: (HTMLElement | string | null | undefined)[];
     /**
-     * Type of event that triggers the clickoutside detection.
+     * Type of event that triggers the click outside detection.
      * @default 'pointerdown'
      */
     eventType?: 'pointerdown' | 'mousedown' | 'touchstart' | 'click';

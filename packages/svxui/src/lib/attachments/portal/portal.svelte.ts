@@ -1,5 +1,5 @@
 import type { Attachment } from 'svelte/attachments';
-import type { PortalOptions } from './types.ts';
+import type { PortalOptions } from './types.js';
 
 /**
  * Moves an element to a different part of the DOM (e.g., document.body). Useful for modals, tooltips, or overlays.

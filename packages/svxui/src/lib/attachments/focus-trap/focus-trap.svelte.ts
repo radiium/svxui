@@ -1,13 +1,13 @@
 import { getHtmlElement } from '$lib/internals/elements.js';
 import { flushSync } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
-import { FOCUSABLE_SELECTORS } from './internals/focusable-selectors.ts';
-import type { FocustrapOptions } from './types.ts';
+import { FOCUSABLE_SELECTORS } from './internals/focusable-selectors.js';
+import type { FocusTrapOptions } from './types.js';
 
 /**
  * Traps keyboard focus within a DOM element, preventing focus from leaving it while active.
  */
-export function focustrap(options: FocustrapOptions = {}): Attachment<HTMLElement> {
+export function focusTrap(options: FocusTrapOptions = {}): Attachment<HTMLElement> {
     return (node: HTMLElement) => {
         const { enabled = true, initialFocus } = options;
 
@@ -99,7 +99,7 @@ export function focustrap(options: FocustrapOptions = {}): Attachment<HTMLElemen
         }
 
         /**
-         * Activate focustrap
+         * Activate focusTrap
          * @returns
          */
         function activate(): void {
@@ -128,7 +128,7 @@ export function focustrap(options: FocustrapOptions = {}): Attachment<HTMLElemen
         }
 
         /**
-         * Deactivate focustrap
+         * Deactivate focusTrap
          */
         function deactivate(): void {
             if (!isActive) return;

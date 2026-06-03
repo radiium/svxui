@@ -1,13 +1,13 @@
 import { kbd } from '$lib/internals/kbd.js';
 import { flushSync } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
-import { buildConfig } from './internals/build-config.ts';
-import type { RovingfocusOptions } from './types.ts';
+import { buildConfig } from './internals/build-config.js';
+import type { RovingFocusOptions } from './types.js';
 
 /**
  * Manages keyboard focus within a group, allowing focus to move between items using arrow keys for accessible navigation.
  */
-export function rovingfocus(options?: RovingfocusOptions): Attachment<HTMLElement> {
+export function rovingFocus(options?: RovingFocusOptions): Attachment<HTMLElement> {
     return (node: HTMLElement) => {
         const config = buildConfig(options);
         let currentIndex = -1;
@@ -112,11 +112,21 @@ export function rovingfocus(options?: RovingfocusOptions): Attachment<HTMLElemen
         function onClick(event: MouseEvent): void {
             const target = (event.target as HTMLElement).closest(config.target) as HTMLElement;
 
-            if (target && items.includes(target)) {
+            if (target && node.contains(target) && items.includes(target)) {
                 const index = items.indexOf(target);
                 currentIndex = index;
                 setTabIndexes();
             }
+        }
+
+        /**
+         *
+         * @param event
+         */
+        function onFocusIn(event: FocusEvent) {
+            const target = event.target as HTMLElement;
+            const index = items.indexOf(target);
+            if (index !== -1) currentIndex = index;
         }
 
         /**
@@ -134,6 +144,14 @@ export function rovingfocus(options?: RovingfocusOptions): Attachment<HTMLElemen
             // If items changed, update tabindex
             if (oldLength !== items.length) {
                 setTabIndexes();
+
+                // If the focus was in the group but the element has disappeared, restore it
+                if (
+                    node.contains(document.activeElement) &&
+                    !items.includes(document.activeElement as HTMLElement)
+                ) {
+                    items[currentIndex]?.focus();
+                }
             }
         }
 
@@ -145,6 +163,7 @@ export function rovingfocus(options?: RovingfocusOptions): Attachment<HTMLElemen
 
         node.addEventListener('keydown', onKeydown);
         node.addEventListener('click', onClick);
+        node.addEventListener('focusin', onFocusIn);
 
         // Listen DOM changes
         const mutationObserver = new MutationObserver(onMutate);
@@ -158,6 +177,7 @@ export function rovingfocus(options?: RovingfocusOptions): Attachment<HTMLElemen
         return () => {
             node.removeEventListener('keydown', onKeydown);
             node.removeEventListener('click', onClick);
+            node.removeEventListener('focusin', onFocusIn);
             mutationObserver.disconnect();
         };
     };

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { longpress } from './longpress.svelte.ts';
+import { longPress } from './long-press.svelte.js';
 
-describe('longpress attachment', () => {
+describe('longPress attachment', () => {
     let element: HTMLElement;
     let detach: void | (() => void) | undefined;
 
@@ -19,15 +19,15 @@ describe('longpress attachment', () => {
     });
 
     it('should attach to element without options', () => {
-        const attachment = longpress();
+        const attachment = longPress();
         detach = attachment(element);
 
         expect(detach).toBeTypeOf('function');
     });
 
-    it('should trigger onLongpressStart after delay', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, delay: 500 });
+    it('should trigger onLongPressStart after delay', () => {
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, delay: 500 });
         detach = attachment(element);
 
         const pointerDownEvent = new PointerEvent('pointerdown', {
@@ -37,17 +37,17 @@ describe('longpress attachment', () => {
         });
 
         element.dispatchEvent(pointerDownEvent);
-        expect(onLongpressStart).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
 
         vi.advanceTimersByTime(500);
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
-        expect(onLongpressStart).toHaveBeenCalledWith(pointerDownEvent);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledWith(pointerDownEvent);
     });
 
-    it('should trigger onLongpressEnd when pointer is released after longpress', () => {
-        const onLongpressStart = vi.fn();
-        const onLongpressEnd = vi.fn();
-        const attachment = longpress({ onLongpressStart, onLongpressEnd, delay: 500 });
+    it('should trigger onLongPressEnd when pointer is released after longPress', () => {
+        const onLongPressStart = vi.fn();
+        const onLongPressEnd = vi.fn();
+        const attachment = longPress({ onLongPressStart, onLongPressEnd, delay: 500 });
         detach = attachment(element);
 
         const pointerDownEvent = new PointerEvent('pointerdown', {
@@ -58,7 +58,7 @@ describe('longpress attachment', () => {
         element.dispatchEvent(pointerDownEvent);
 
         vi.advanceTimersByTime(500);
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
 
         const pointerUpEvent = new PointerEvent('pointerup', {
             pointerId: 1,
@@ -66,14 +66,14 @@ describe('longpress attachment', () => {
         });
         window.dispatchEvent(pointerUpEvent);
 
-        expect(onLongpressEnd).toHaveBeenCalledTimes(1);
-        expect(onLongpressEnd).toHaveBeenCalledWith(pointerUpEvent);
+        expect(onLongPressEnd).toHaveBeenCalledTimes(1);
+        expect(onLongPressEnd).toHaveBeenCalledWith(pointerUpEvent);
     });
 
     it('should not trigger callbacks if pointer released before delay', () => {
-        const onLongpressStart = vi.fn();
-        const onLongpressEnd = vi.fn();
-        const attachment = longpress({ onLongpressStart, onLongpressEnd, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const onLongPressEnd = vi.fn();
+        const attachment = longPress({ onLongPressStart, onLongPressEnd, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -95,13 +95,13 @@ describe('longpress attachment', () => {
 
         vi.advanceTimersByTime(200);
 
-        expect(onLongpressStart).not.toHaveBeenCalled();
-        expect(onLongpressEnd).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
+        expect(onLongPressEnd).not.toHaveBeenCalled();
     });
 
     it('should not trigger when enabled is false', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, enabled: false, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, enabled: false, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -114,12 +114,12 @@ describe('longpress attachment', () => {
 
         vi.advanceTimersByTime(500);
 
-        expect(onLongpressStart).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
     });
 
     it('should not trigger for non-left button clicks', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, delay: 500 });
         detach = attachment(element);
 
         // Right click (button: 2)
@@ -133,12 +133,12 @@ describe('longpress attachment', () => {
 
         vi.advanceTimersByTime(500);
 
-        expect(onLongpressStart).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
     });
 
     it('should use default delay of 800ms when not specified', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -150,15 +150,15 @@ describe('longpress attachment', () => {
         );
 
         vi.advanceTimersByTime(799);
-        expect(onLongpressStart).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
 
         vi.advanceTimersByTime(1);
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
     });
 
     it('should respect custom delay', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, delay: 1000 });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, delay: 1000 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -170,16 +170,16 @@ describe('longpress attachment', () => {
         );
 
         vi.advanceTimersByTime(999);
-        expect(onLongpressStart).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
 
         vi.advanceTimersByTime(1);
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
     });
 
     it('should handle pointercancel event', () => {
-        const onLongpressStart = vi.fn();
-        const onLongpressEnd = vi.fn();
-        const attachment = longpress({ onLongpressStart, onLongpressEnd, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const onLongPressEnd = vi.fn();
+        const attachment = longPress({ onLongPressStart, onLongPressEnd, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -201,12 +201,12 @@ describe('longpress attachment', () => {
 
         vi.advanceTimersByTime(200);
 
-        expect(onLongpressStart).not.toHaveBeenCalled();
-        expect(onLongpressEnd).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
+        expect(onLongPressEnd).not.toHaveBeenCalled();
     });
 
-    it('should prevent contextmenu when longpress is active', () => {
-        const attachment = longpress({ delay: 500 });
+    it('should prevent contextmenu when longPress is active', () => {
+        const attachment = longPress({ delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -230,8 +230,8 @@ describe('longpress attachment', () => {
         expect(preventDefaultSpy).toHaveBeenCalled();
     });
 
-    it('should not prevent contextmenu when longpress is not active', () => {
-        const attachment = longpress({ delay: 500 });
+    it('should not prevent contextmenu when longPress is not active', () => {
+        const attachment = longPress({ delay: 500 });
         detach = attachment(element);
 
         const contextMenuEvent = new Event('contextmenu', {
@@ -246,9 +246,9 @@ describe('longpress attachment', () => {
     });
 
     it('should ignore pointerup from different pointer', () => {
-        const onLongpressStart = vi.fn();
-        const onLongpressEnd = vi.fn();
-        const attachment = longpress({ onLongpressStart, onLongpressEnd, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const onLongPressEnd = vi.fn();
+        const attachment = longPress({ onLongPressStart, onLongPressEnd, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -260,7 +260,7 @@ describe('longpress attachment', () => {
         );
 
         vi.advanceTimersByTime(500);
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
 
         // Different pointer
         window.dispatchEvent(
@@ -270,12 +270,12 @@ describe('longpress attachment', () => {
             })
         );
 
-        expect(onLongpressEnd).not.toHaveBeenCalled();
+        expect(onLongPressEnd).not.toHaveBeenCalled();
     });
 
     it('should ignore pointercancel from different pointer', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -298,12 +298,12 @@ describe('longpress attachment', () => {
 
         vi.advanceTimersByTime(200);
 
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
     });
 
     it('should ignore pointerdown when another pointer is already active', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -326,14 +326,14 @@ describe('longpress attachment', () => {
         vi.advanceTimersByTime(500);
 
         // Should only be called once for the first pointer
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
     });
 
     it('should cleanup event listeners on detach', () => {
         const removeEventListenerSpy = vi.spyOn(element, 'removeEventListener');
         const windowRemoveEventListenerSpy = vi.spyOn(window, 'removeEventListener');
 
-        const attachment = longpress();
+        const attachment = longPress();
         detach = attachment(element);
 
         detach?.();
@@ -345,8 +345,8 @@ describe('longpress attachment', () => {
     });
 
     it('should clear timeout on detach', () => {
-        const onLongpressStart = vi.fn();
-        const attachment = longpress({ onLongpressStart, delay: 500 });
+        const onLongPressStart = vi.fn();
+        const attachment = longPress({ onLongPressStart, delay: 500 });
         detach = attachment(element);
 
         element.dispatchEvent(
@@ -363,13 +363,13 @@ describe('longpress attachment', () => {
 
         vi.advanceTimersByTime(200);
 
-        expect(onLongpressStart).not.toHaveBeenCalled();
+        expect(onLongPressStart).not.toHaveBeenCalled();
     });
 
-    it('should reset state after complete longpress cycle', () => {
-        const onLongpressStart = vi.fn();
-        const onLongpressEnd = vi.fn();
-        const attachment = longpress({ onLongpressStart, onLongpressEnd, delay: 500 });
+    it('should reset state after complete longPress cycle', () => {
+        const onLongPressStart = vi.fn();
+        const onLongPressEnd = vi.fn();
+        const attachment = longPress({ onLongPressStart, onLongPressEnd, delay: 500 });
         detach = attachment(element);
 
         // First cycle
@@ -389,8 +389,8 @@ describe('longpress attachment', () => {
             })
         );
 
-        expect(onLongpressStart).toHaveBeenCalledTimes(1);
-        expect(onLongpressEnd).toHaveBeenCalledTimes(1);
+        expect(onLongPressStart).toHaveBeenCalledTimes(1);
+        expect(onLongPressEnd).toHaveBeenCalledTimes(1);
 
         // Second cycle
         element.dispatchEvent(
@@ -409,7 +409,7 @@ describe('longpress attachment', () => {
             })
         );
 
-        expect(onLongpressStart).toHaveBeenCalledTimes(2);
-        expect(onLongpressEnd).toHaveBeenCalledTimes(2);
+        expect(onLongPressStart).toHaveBeenCalledTimes(2);
+        expect(onLongPressEnd).toHaveBeenCalledTimes(2);
     });
 });

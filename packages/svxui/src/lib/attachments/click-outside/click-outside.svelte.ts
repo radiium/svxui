@@ -1,11 +1,11 @@
 import { getHtmlElement, toHTMLElement } from '$lib/internals/elements.js';
 import type { Attachment } from 'svelte/attachments';
-import type { ClickoutsideOptions } from './types.ts';
+import type { ClickOutsideOptions } from './types.js';
 
 /**
  * Detects clicks outside a bound element and triggers a callback. Typically used to close dropdowns, modals, or popovers.
  */
-export function clickoutside(options?: ClickoutsideOptions): Attachment<HTMLElement> {
+export function clickOutside(options?: ClickOutsideOptions): Attachment<HTMLElement> {
     return (node: HTMLElement) => {
         const {
             onClickOutside,

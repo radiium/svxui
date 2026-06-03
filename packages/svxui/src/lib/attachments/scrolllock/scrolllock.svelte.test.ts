@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { scrolllock } from './scrolllock.svelte.ts';
+import { scrolllock } from './scrolllock.svelte.js';
 
 describe('scrolllock attachment', () => {
     let element: HTMLElement;

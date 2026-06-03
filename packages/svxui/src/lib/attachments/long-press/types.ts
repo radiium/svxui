@@ -1,12 +1,12 @@
-export type LongpressOptions = {
+export type LongPressOptions = {
     /**
      * Called when longpress starts (after delay)
      */
-    onLongpressStart?: (event: PointerEvent) => void;
+    onLongPressStart?: (event: PointerEvent) => void;
     /**
      * Called when longpress is released
      */
-    onLongpressEnd?: (event: PointerEvent) => void;
+    onLongPressEnd?: (event: PointerEvent) => void;
     /**
      * Enable/disable longpress
      * @default true
