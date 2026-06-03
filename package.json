@@ -26,11 +26,12 @@
         "url": "https://github.com/radiium/svxui/issues"
     },
     "main": "index.js",
+    "type": "module",
     "engines": {
         "node": ">=22",
         "pnpm": ">=10"
     },
-    "packageManager": "pnpm@11.0.9+sha512.34ce82e6780233cf9cad8685029a8f81d2e06196c5a9bad98879f7424940c6817c4e4524fb7d38b8553ceed48b9758b8ebaf1abd3600c232c4c8cf7366086f38",
+    "packageManager": "pnpm@11.5.1",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "build": "pnpm run build:*",
@@ -47,14 +48,14 @@
     "devDependencies": {
         "@eslint/compat": "^2.1.0",
         "@eslint/js": "^9.39.4",
-        "cz-git": "^1.13.0",
+        "cz-git": "^1.13.1",
         "eslint": "^9.39.4",
         "eslint-config-prettier": "^9.1.2",
-        "eslint-plugin-svelte": "^3.17.1",
+        "eslint-plugin-svelte": "^3.19.0",
         "globals": "^17.6.0",
         "prettier": "latest",
-        "prettier-plugin-svelte": "^3.5.1",
-        "typescript-eslint": "^8.59.2"
+        "prettier-plugin-svelte": "^3.5.2",
+        "typescript-eslint": "^8.60.1"
     },
     "config": {
         "commitizen": {
