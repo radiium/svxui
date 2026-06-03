@@ -91,6 +91,22 @@ export class FloatingEngine {
     }
 
     /**
+     * convenience attachment for registering the reference element
+     */
+    attachReference = (node: HTMLElement) => {
+        this.reference = node;
+        return () => (this.reference = undefined);
+    };
+
+    /**
+     * convenience attachment for registering the floating element
+     */
+    attachFloating = (node: HTMLElement) => {
+        this.floating = node;
+        return () => (this.floating = undefined);
+    };
+
+    /**
      * Build inline styles from options and computed state
      */
     #buildStyle(
