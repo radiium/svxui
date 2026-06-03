@@ -11,6 +11,10 @@ export type SelectionStateValue<Value, Multiple extends boolean = true> =
  */
 export type SelectionStateOptions<Value, Multiple extends boolean> = {
     /**
+     * Dafault value
+     */
+    defaultValue?: SelectionStateValue<Value, Multiple>;
+    /**
      * Current controlled value
      */
     value?: SelectionStateValue<Value, Multiple>;

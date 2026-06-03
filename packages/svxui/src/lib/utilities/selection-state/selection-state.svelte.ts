@@ -6,10 +6,20 @@ import type { SelectionStateOptions, SelectionStateValue } from './types.js';
  */
 export class SelectionState<Value, Multiple extends boolean> {
     #internalValue = $state<SelectionStateValue<Value, Multiple>>();
-    #options: SelectionStateOptions<Value, Multiple>;
+    #opts: SelectionStateOptions<Value, Multiple>;
+    #isControlled: boolean;
 
-    constructor(options: SelectionStateOptions<Value, Multiple>) {
-        this.#options = options;
+    constructor(opts: SelectionStateOptions<Value, Multiple>) {
+        this.#opts = opts;
+        this.#isControlled = 'value' in this.#opts;
+
+        if (opts.defaultValue !== undefined) {
+            if (this.#isControlled) {
+                this.value = opts.defaultValue;
+            } else {
+                this.#internalValue = opts.defaultValue;
+            }
+        }
     }
 
     /**
@@ -18,34 +28,33 @@ export class SelectionState<Value, Multiple extends boolean> {
     get value(): SelectionStateValue<Value, Multiple> {
         // When `multiple` changes, coerce the current value to the correct type:
         // array for multiple mode, undefined for single mode.
-        const raw = 'value' in this.#options ? this.#options.value : this.#internalValue;
-        if (this.#options.multiple && !Array.isArray(raw)) {
+        const raw = this.#isControlled //
+            ? this.#opts.value
+            : this.#internalValue;
+
+        if (this.#opts.multiple && !Array.isArray(raw)) {
             return [] as SelectionStateValue<Value, Multiple>;
         }
-        if (!this.#options.multiple && Array.isArray(raw)) {
+        if (!this.#opts.multiple && Array.isArray(raw)) {
             return undefined as SelectionStateValue<Value, Multiple>;
         }
         return raw;
     }
 
     set value(val: SelectionStateValue<Value, Multiple>) {
-        this.#setValue(val);
-        this.#options.onValueChange?.(val);
-    }
-
-    #setValue(val: SelectionStateValue<Value, Multiple>) {
-        if ('value' in this.#options) {
-            this.#options.value = val;
+        if (this.#isControlled) {
+            this.#opts.value = val;
         } else {
             this.#internalValue = val;
         }
+        this.#opts.onValueChange?.(val);
     }
 
     /**
      * Whether multiple items can be selected simultaneously
      */
     get multiple() {
-        return this.#options.multiple ?? false;
+        return this.#opts.multiple ?? false;
     }
 
     /**
@@ -121,6 +130,6 @@ export class SelectionState<Value, Multiple extends boolean> {
     }
 
     get #isEqual() {
-        return this.#options.compare ?? ((a: Value, b: Value) => a === b);
+        return this.#opts.compare ?? ((a: Value, b: Value) => a === b);
     }
 }
