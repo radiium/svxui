@@ -58,6 +58,10 @@ export type ButtonProps<ElementTag extends keyof ButtonHTMLElements = 'button'> 
      */
     active?: boolean;
     /**
+     * Button highlight state (like hover)
+     */
+    highlight?: boolean;
+    /**
      * Button disabled state
      */
     disabled?: boolean;

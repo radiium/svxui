@@ -1,5 +1,5 @@
 <script lang="ts" generics="ElementTag extends keyof ButtonHTMLElements = 'button'">
-    import type { ButtonHTMLElements, ButtonProps } from '../types.ts';
+    import type { ButtonHTMLElements, ButtonProps } from '../types.js';
 
     let {
         ref = $bindable(),
@@ -11,6 +11,7 @@
         transform = undefined,
         align = 'center',
         active = undefined,
+        highlight = undefined,
         disabled = undefined,
         iconOnly = undefined,
         fullWidth = undefined,
@@ -29,6 +30,7 @@
             [`button-transform-${transform}`]: transform,
             'button-full-width': fullWidth,
             'button-active': active,
+            'button-highlight': highlight,
             'button-disabled': disabled,
             'button-link': as === 'a',
             'button-icon-only': iconOnly
@@ -67,6 +69,7 @@
         bind:this={internalRef}
         class={cssClass}
         aria-disabled={disabled ? 'true' : undefined}
+        disabled={as === 'button' ? disabled : undefined}
         data-color={color}
         data-radius={radius}
     >
@@ -112,7 +115,8 @@
         --button-text-transform: none;
 
         /* States */
-        &:hover {
+        &:hover,
+        &.button-highlight {
             background: var(--button-background-hover);
         }
         &:active,
