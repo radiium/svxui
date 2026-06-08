@@ -34,6 +34,7 @@ export default defineConfig(
         },
         rules: {
             'svelte/prefer-const': 'error',
+            'svelte/prefer-svelte-reactivity': 'off',
             'svelte/no-unused-svelte-ignore': 'warn',
             'svelte/no-unused-props': 'warn',
             'svelte/no-navigation-without-resolve': [
