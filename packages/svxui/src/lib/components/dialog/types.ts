@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 
+/** Visual size of the dialog panel. */
 export type DialogSize = '0' | '1' | '2' | '3' | '4';
 
 /**

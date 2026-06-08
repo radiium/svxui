@@ -1,6 +1,7 @@
 import type { Color, Radius } from '$lib/shared.types.js';
 import type { HTMLTextareaAttributes } from 'svelte/elements';
 
+/** Visual size of the textarea. */
 export type TextareaSize = '1' | '2' | '3';
 
 /**

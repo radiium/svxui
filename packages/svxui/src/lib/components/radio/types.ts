@@ -1,6 +1,7 @@
 import type { Color } from '$lib/shared.types.js';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
+/** Visual size of the radio button. */
 export type RadioSize = '1' | '2' | '3';
 
 /**

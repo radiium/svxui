@@ -1,8 +1,10 @@
 import type { Color, Mode, Radius, Theme } from '$lib/shared.types.js';
 
-// Theme mode keys
+/** The `'system'` mode constant — follows the OS color-scheme preference. */
 export const ThemeSystem = 'system' as const;
+/** The `'dark'` theme constant. */
 export const ThemeDark = 'dark' as const;
+/** The `'light'` theme constant. */
 export const ThemeLight = 'light' as const;
 
 /**
@@ -26,7 +28,7 @@ export const Themes: Theme[] = [ThemeDark, ThemeLight] as const;
 export const Radiuses: Radius[] = ['none', 'small', 'medium', 'large', 'full'] as const;
 
 /**
- * All radix colors value
+ * All supported Radix color values.
  */
 export const AllRadixColors: Color[] = [
     'neutral',

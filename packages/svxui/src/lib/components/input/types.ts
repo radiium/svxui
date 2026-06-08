@@ -1,7 +1,9 @@
 import type { Align, Color, Radius } from '$lib/shared.types.js';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
+/** Visual size of the input. */
 export type InputSize = '1' | '2' | '3';
+/** Allowed `type` attribute values for the underlying `<input>` element. */
 export type InputType =
     | 'text'
     | 'number'

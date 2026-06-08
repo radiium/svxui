@@ -7,7 +7,6 @@
     import Panel from '$lib/components/panel/components/panel.svelte';
     import Portal from '$lib/components/portal/components/portal.svelte';
     import { buildFloatingMiddlewares } from '$lib/internals/build-floating-middlewares.js';
-    import { autoUpdate as floatingAutoUpdate } from '@floating-ui/dom';
     import { untrack } from 'svelte';
     import { fade } from 'svelte/transition';
     import type { FloatingProps } from '../types.js';
@@ -60,7 +59,6 @@
 
     let arrowEl: SVGSVGElement | undefined = $state(undefined);
     const floating = new FloatingBuilder({
-        // pattern: 'popover',
         get open() {
             return open === true;
         },
@@ -74,12 +72,12 @@
             get placement() {
                 return placement;
             },
-            get whileElementsMounted() {
-                return autoUpdate ? floatingAutoUpdate : undefined;
+            get autoUpdate() {
+                return autoUpdate;
             },
             get middleware() {
                 return buildFloatingMiddlewares({
-                    offset, //
+                    offset,
                     flip,
                     shift,
                     hide,

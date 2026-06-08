@@ -18,11 +18,11 @@
     // Update group when checkbox changes
     function onChange(event: Event & { currentTarget: HTMLInputElement }) {
         if (!isNil(group) && !isNil(value)) {
-            group = group.includes(value)
-                ? // Remove value
-                  group.filter((v: string | number) => v !== value)
-                : // Add value
-                  [...group, value];
+            if (group.includes(value)) {
+                group = group.filter((v: string | number) => v !== value);
+            } else {
+                group = [...group, value];
+            }
         }
 
         rest.onchange?.(event);

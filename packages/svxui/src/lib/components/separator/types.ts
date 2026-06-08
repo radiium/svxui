@@ -1,6 +1,7 @@
 import type { Color, Orientation } from '$lib/shared.types.js';
 import type { HTMLAttributes } from 'svelte/elements';
 
+/** Visual thickness of the separator line. */
 export type SeparatorSize = '1' | '2' | '3' | '4';
 
 /**

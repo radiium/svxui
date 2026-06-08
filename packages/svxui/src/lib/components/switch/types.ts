@@ -1,6 +1,7 @@
 import type { Color, Radius } from '$lib/shared.types.js';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
+/** Visual size of the switch toggle. */
 export type SwitchSize = '1' | '2' | '3';
 
 /**

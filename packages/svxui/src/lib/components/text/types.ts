@@ -2,9 +2,13 @@ import type { Align, Color, RefFromHTMLAttributes, TextTransform } from '$lib/sh
 import type { Snippet } from 'svelte';
 import type { SvelteHTMLElements } from 'svelte/elements';
 
+/** Font size scale of the text. */
 export type TextSize = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';
+/** Font weight of the text. */
 export type TextWeight = 'light' | 'regular' | 'medium' | 'bold';
+/** `text-wrap` value controlling how text wraps. */
 export type TextWrap = 'wrap' | 'nowrap' | 'pretty' | 'balance';
+/** Underline decoration mode for the text. */
 export type TextUnderline = 'auto' | 'always' | 'hover' | 'none';
 
 /**

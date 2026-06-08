@@ -1,6 +1,7 @@
 import type { Color, Radius } from '$lib/shared.types.js';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
+/** Visual size of the checkbox. */
 export type CheckboxSize = '1' | '2' | '3';
 
 /**

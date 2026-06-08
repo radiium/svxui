@@ -2,7 +2,9 @@ import type { Color, Radius } from '$lib/shared.types.js';
 import type { Snippet } from 'svelte';
 import type { HTMLOptgroupAttributes, HTMLOptionAttributes, HTMLSelectAttributes } from 'svelte/elements';
 
+/** Visual size of the select element. */
 export type SelectSize = '1' | '2' | '3';
+/** The selected value type — an array when `multiple` is true, otherwise a scalar. */
 export type SelectValue<Value extends string | number = string | number, Multiple extends boolean = false> =
     | (Multiple extends true ? Value[] : Value)
     | null

@@ -1,12 +1,13 @@
 import type { ListboxBuilder, ListboxBuilderOptions } from '$lib/builders/listbox/index.js';
 import type { Snippet } from 'svelte';
 
+/** Snippet props passed to the listbox root slot. */
 export type ListboxRootSnippetProps = {
     readonly rootAttrs: Record<string, unknown>;
 };
 
 /**
- * This type extends all properties from `ListboxBuilderOptions`.
+ * Props for the `<Listbox>` component, extending `ListboxBuilderOptions`.
  */
 export type ListboxProps<Value, Multiple extends boolean> = ListboxBuilderOptions<Value, Multiple> & {
     /**

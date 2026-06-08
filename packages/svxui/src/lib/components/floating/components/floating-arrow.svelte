@@ -16,6 +16,7 @@
         width = 14,
         height = 8,
         tipRadius = 3,
+        style = '',
         ...rest
     }: FloatingArrowProps = $props();
 
@@ -28,7 +29,6 @@
 
     const clipPathId = $props.id();
 
-    // let isRTL = $derived(ref && platform.isRTL(ref));
     let isVerticalSide = $derived(side === 'top' || side === 'bottom');
 
     // Strokes must be double the border width, this ensures the stroke's width works as you'd expect.
@@ -72,13 +72,16 @@
     ]);
 
     let cssStyle = $derived.by(() => {
-        return styleObjectToString({
-            'z-index': zIndex,
-            left: `${arrowX}`,
-            top: `${arrowY}`,
-            [side]: isVerticalSide ? '100%' : `calc(100% - ${halfStrokeWidth}px)`,
-            transform: `${rotateTransform} translateY(${outline ? '-1px' : '0'})`
-        });
+        return (
+            (style ?? '') +
+            styleObjectToString({
+                'z-index': `${zIndex}`,
+                left: `${arrowX}`,
+                top: `${arrowY}`,
+                [side]: isVerticalSide ? '100%' : `calc(100% - ${halfStrokeWidth}px)`,
+                transform: `${rotateTransform} translateY(${outline ? '-1px' : '0'})`
+            })
+        );
     });
 </script>
 

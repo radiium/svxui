@@ -91,6 +91,7 @@ export type ThemeRootStateOptions = {
     };
 };
 
+/** Props for the `<ThemeProvider>` component, extending `ThemeRootStateOptions`. */
 export type ThemeProviderProps = ThemeRootStateOptions & {
     /**
      * Inject the anti-FOUC inline script into `<head>`. Defaults to `true`

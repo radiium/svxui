@@ -1,6 +1,7 @@
 import type { Color, Orientation, Radius } from '$lib/shared.types.js';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
+/** Visual size of the range input. */
 export type InputRangeSize = '1' | '2' | '3';
 
 /**

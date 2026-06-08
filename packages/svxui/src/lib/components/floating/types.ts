@@ -1,9 +1,11 @@
 import type { Color, FloatingPlacement, Radius } from '$lib/shared.types.js';
-import type { FloatingEngineState } from '$lib/utilities/floating-engine/types.js';
+import type { FloatingState } from '$lib/utilities/floating/types.js';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, SVGAttributes } from 'svelte/elements';
 
+/** Visual size of the floating panel. */
 export type FloatingSize = '0' | '1' | '2' | '3' | '4' | '5';
+/** Visual style variant of the floating panel. */
 export type FloatingVariant = 'solid' | 'soft' | 'surface' | 'clear';
 
 /**
@@ -94,7 +96,6 @@ export type FloatingProps = Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'chil
      * Portal target identifier. Only if portal is true
      */
     portalTarget?: string;
-    // portal?: Pick<PortalProps, 'target' | 'disabled'>;
     /**
      * Focus element on open floating
      */
@@ -168,7 +169,7 @@ export type FloatingArrowProps = Omit<SVGAttributes<SVGSVGElement>, 'color' | 'w
     /**
      * Floating positioning state
      */
-    floatingState?: FloatingEngineState;
+    floatingState?: FloatingState;
     /**
      * Z-index of arrow
      */

@@ -2,7 +2,7 @@ import type { AccordionBuilder, AccordionBuilderOptions } from '$lib/builders/ac
 import type { Snippet } from 'svelte';
 
 /**
- * This type extends all properties from `AccordionBuilderOptions`.
+ * Props for the `<Accordion>` component, extending `AccordionBuilderOptions`.
  */
 export type AccordionProps<Value, Multiple extends boolean> = AccordionBuilderOptions<Value, Multiple> & {
     /**

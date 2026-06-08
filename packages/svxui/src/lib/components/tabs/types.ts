@@ -2,7 +2,7 @@ import type { TabsBuilder, TabsBuilderOptions } from '$lib/builders/tabs/index.j
 import type { Snippet } from 'svelte';
 
 /**
- * This type extends all properties from `TabsBuilderOptions`.
+ * Props for the `<Tabs>` component, extending `TabsBuilderOptions`.
  */
 export type TabsProps<Value> = TabsBuilderOptions<Value> & {
     /**

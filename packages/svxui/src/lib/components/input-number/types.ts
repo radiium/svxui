@@ -1,7 +1,9 @@
 import type { Align, Color, Radius } from '$lib/shared.types.js';
 import type { InputGroupProps } from '../input-group/types.js';
 
+/** Visual style variant of the number input. */
 export type InputNumberVariant = 'solid' | 'soft' | 'outline' | 'clear';
+/** Visual size of the number input. */
 export type InputNumberSize = '1' | '2' | '3';
 
 /**

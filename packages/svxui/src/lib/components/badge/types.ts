@@ -2,7 +2,9 @@ import type { Color, Radius } from '$lib/shared.types.js';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 
+/** Visual size of the badge. */
 export type BadgeSize = '1' | '2' | '3';
+/** Visual style variant of the badge. */
 export type BadgeVariant = 'solid' | 'soft' | 'outline';
 
 /**

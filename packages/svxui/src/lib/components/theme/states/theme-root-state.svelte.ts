@@ -11,9 +11,7 @@ const stringSerializer = {
 };
 
 /**
- * ThemeRootState
- *
- * @description Manages root theme state — mode, color, radius — and syncs them
+ * Manages root theme state — mode, color, radius — and syncs them
  * to `localStorage` and the `<html>` element. Implements {@link ThemeRootContext}.
  */
 export class ThemeRootState implements ThemeRootContext {
@@ -31,21 +29,17 @@ export class ThemeRootState implements ThemeRootContext {
     constructor(options: ThemeRootStateOptions) {
         this.#props = options;
 
-        this.#persistedMode = new PersistedState<Mode>(
-            this.#modeKey, //
-            options.mode ?? ThemeSystem,
-            { serializer: stringSerializer }
-        );
+        this.#persistedMode = new PersistedState<Mode>(this.#modeKey, options.mode ?? ThemeSystem, {
+            serializer: stringSerializer
+        });
         this.#persistedColor = new PersistedState<Color>(
-            this.#colorKey, //
+            this.#colorKey,
             (options.color ?? 'neutral') as Color,
             { serializer: stringSerializer }
         );
-        this.#persistedRadius = new PersistedState<Radius>(
-            this.#radiusKey, //
-            options.radius ?? 'medium',
-            { serializer: stringSerializer }
-        );
+        this.#persistedRadius = new PersistedState<Radius>(this.#radiusKey, options.radius ?? 'medium', {
+            serializer: stringSerializer
+        });
 
         onDestroy(
             $effect.root(() => {
@@ -97,82 +91,66 @@ export class ThemeRootState implements ThemeRootContext {
         );
     }
 
-    /**
-     * Get the current mode key used for storage
-     */
+    /** localStorage key used to persist the mode. */
     get modeKey(): string {
         return this.#modeKey;
     }
 
-    /**
-     * Get the current color key used for storage
-     */
+    /** localStorage key used to persist the accent color. */
     get colorKey(): string {
         return this.#colorKey;
     }
 
-    /**
-     * Get the current radius key used for storage
-     */
+    /** localStorage key used to persist the border-radius scale. */
     get radiusKey(): string {
         return this.#radiusKey;
     }
 
-    /**
-     * Get the current mode
-     */
+    /** Active display mode (`system`, `light`, or `dark`). */
     get mode(): Mode {
         return this.#persistedMode.current;
     }
 
-    /**
-     * Get the current color
-     */
+    /** Active accent color. */
     get color(): Color {
         return this.#persistedColor.current;
     }
 
-    /**
-     * Get the current radius
-     */
+    /** Active border-radius scale. */
     get radius(): Radius {
         return this.#persistedRadius.current;
     }
 
-    /**
-     * Get the current systeme theme
-     */
+    /** OS color-scheme detected via `prefers-color-scheme`, or `undefined` on SSR. */
     get system(): Theme | undefined {
         return this.#system;
     }
 
-    /**
-     * Get the current resolved theme
-     */
+    /** Resolved theme — always `light` or `dark`, never `system`. */
     get theme(): Theme {
         const m = this.mode;
         return m === ThemeSystem ? (this.#system ?? ThemeLight) : m;
     }
 
     /**
-     * Update the current mode
-     * @param value new mode to set
+     * Set the active display mode and persist it to storage.
+     * @param value - New mode value.
      */
     setMode(value: Mode): void {
         this.#persistedMode.current = value;
     }
 
     /**
-     * Update the color mode
-     * @param value new color to set
+     * Set the active accent color and persist it to storage.
+     * @param value - New color value.
      */
     setColor(value: Color): void {
         this.#persistedColor.current = value;
     }
 
     /**
-     * Update the radius mode
-     * @param value new radius to set
+     * Set the active border-radius scale and persist it to storage.
+     * @param value - New radius value.
      */
     setRadius(value: Radius): void {
         this.#persistedRadius.current = value;

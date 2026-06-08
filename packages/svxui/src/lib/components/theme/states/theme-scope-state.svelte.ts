@@ -3,10 +3,8 @@ import { ThemeLight, ThemeSystem } from '../constants.js';
 import { type ThemeContext, type ThemeScopeAttributes, type ThemeScopeStateOptions } from '../types.js';
 
 /**
- * ThemeScopeState
- *
- * @description Manages a nested theme scope. Each value falls back to the
- * parent {@link ThemeContext} when not explicitly overridden. Implements {@link ThemeContext}.
+ * Manages a nested theme scope. Each value falls back to the parent
+ * {@link ThemeContext} when not explicitly overridden. Implements {@link ThemeContext}.
  */
 export class ThemeScopeState implements ThemeContext {
     #props: ThemeScopeStateOptions = $state({});
@@ -17,52 +15,38 @@ export class ThemeScopeState implements ThemeContext {
         this.#parent = parent;
     }
 
-    /**
-     * Get the current mode
-     */
+    /** Active display mode, falling back to the parent scope. */
     get mode(): Mode {
         return this.#props.mode ?? this.#parent.mode;
     }
 
-    /**
-     * Get the current color
-     */
+    /** Active accent color, falling back to the parent scope. */
     get color(): Color {
         return this.#props.color ?? this.#parent.color;
     }
 
-    /**
-     * Get the current radius
-     */
+    /** Active border-radius scale, falling back to the parent scope. */
     get radius(): Radius {
         return this.#props.radius ?? this.#parent.radius;
     }
 
-    /**
-     * Get the current systeme theme
-     */
+    /** OS color-scheme, delegated to the root context. */
     get system(): Theme | undefined {
         return this.#parent.system;
     }
 
-    /**
-     * Get the current resolved theme
-     */
+    /** Resolved theme — always `light` or `dark`, never `system`. */
     get theme(): Theme {
         const m = this.mode;
         return m === ThemeSystem ? (this.system ?? ThemeLight) : m;
     }
 
-    /**
-     * Get the current value of hasBackground to apply to the internal HTML element of the ThemeScope component
-     */
+    /** Whether to apply the background color token to the scope element. */
     get hasBackground(): boolean {
         return this.#props.hasBackground ?? true;
     }
 
-    /**
-     * Get the HTML data-attributes written to the ThemeScope element
-     */
+    /** Data-attributes written to the `ThemeScope` DOM element. */
     get attrs(): ThemeScopeAttributes {
         return {
             'data-theme-scope': '',

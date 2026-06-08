@@ -19,19 +19,13 @@
         ...rest
     }: SelectProps<Value, Multiple> = $props();
 
-    /**
-     * Emit onValueChange when select change
-     */
     function onChange(event: Event & { currentTarget: HTMLSelectElement }): void {
         rest.onchange?.(event);
         onValueChange?.(value);
     }
 
-    /**
-     * Update the 'multiple' property of the select element via an attachment
-     * to avoid the attribute_invalid_multiple error (https://svelte.dev/e/attribute_invalid_multiple)
-     * @param el
-     */
+    // Update the 'multiple' property of the select element via an attachment
+    // to avoid the attribute_invalid_multiple error (https://svelte.dev/e/attribute_invalid_multiple)
     function updateMultiple(el: HTMLSelectElement) {
         $effect(() => {
             if (multiple && !el.hasAttribute('multiple')) {

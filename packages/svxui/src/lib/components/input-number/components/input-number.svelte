@@ -49,7 +49,6 @@
         }
     });
 
-    // Input css classes
     let cssClass = $derived([
         rest.class,
         'input-number',

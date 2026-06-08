@@ -1,16 +1,17 @@
-// Original Source: https://reemus.dev/article/disable-css-transition-color-scheme-change#heading-ultimate-solution-for-changing-color-scheme-without-transitions
+// Source: https://reemus.dev/article/disable-css-transition-color-scheme-change#heading-ultimate-solution-for-changing-color-scheme-without-transitions
 
 let timeoutAction: number;
 let timeoutEnable: number;
 
-// Perform a task without any css transitions
+/**
+ * Execute `action` with all CSS transitions disabled to avoid flash-of-transition on theme change.
+ */
 export function withoutTransition(action: () => void) {
     if (typeof document === 'undefined') return;
-    // Clear fallback timeouts
+
     clearTimeout(timeoutAction);
     clearTimeout(timeoutEnable);
 
-    // Create style element to disable transitions
     const style = document.createElement('style');
     const css = document.createTextNode(`* {
      -webkit-transition: none !important;
@@ -21,7 +22,6 @@ export function withoutTransition(action: () => void) {
   }`);
     style.appendChild(css);
 
-    // Functions to insert and remove style element
     const disable = () => document.head.appendChild(style);
     const enable = () => document.head.removeChild(style);
 

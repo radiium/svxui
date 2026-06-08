@@ -9,8 +9,11 @@ import type {
 import type { Snippet } from 'svelte';
 import type { SvelteHTMLElements } from 'svelte/elements';
 
+/** Visual size of the button. */
 export type ButtonSize = '1' | '2' | '3' | '4';
+/** Visual style variant of the button. */
 export type ButtonVariant = 'solid' | 'soft' | 'outline' | 'clear';
+/** Subset of HTML elements the button can render as. */
 export type ButtonHTMLElements = Pick<SvelteHTMLElements, 'button' | 'a'>;
 
 /**
@@ -50,7 +53,7 @@ export type ButtonProps<ElementTag extends keyof ButtonHTMLElements = 'button'> 
      */
     transform?: TextTransform;
     /**
-     * Text Align
+     * Text align
      */
     align?: Align;
     /**
