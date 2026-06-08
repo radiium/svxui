@@ -5,9 +5,12 @@ import type { HTMLAttributes } from 'svelte/elements';
 // ─── Theme ───────────────────────────────────────────────────────────────────
 
 /**
- * Theme & theme mode.
+ * Display mode — includes `system` to follow the OS preference.
  */
 export type Mode = 'dark' | 'light' | 'system';
+/**
+ * Resolved theme — always `light` or `dark`, never `system`.
+ */
 export type Theme = 'dark' | 'light';
 
 // ─── Color & Radius ──────────────────────────────────────────────────────────

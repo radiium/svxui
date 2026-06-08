@@ -3,9 +3,11 @@ export * from './attachments/active-descendant/index.js';
 export * from './attachments/click-outside/index.js';
 export * from './attachments/focus-trap/index.js';
 export * from './attachments/intersection-observer/index.js';
+export * from './attachments/keydown/index.js';
 export * from './attachments/long-press/index.js';
 export * from './attachments/mutation-observer/index.js';
 export * from './attachments/portal/index.js';
+export * from './attachments/resize-observer/index.js';
 export * from './attachments/roving-focus/index.js';
 export * from './attachments/scrolllock/index.js';
 
@@ -51,12 +53,12 @@ export * from './layouts/switcher/index.js';
 // Utilities
 export * from './utilities/clipboard/index.js';
 export * from './utilities/context/index.js';
-export * from './utilities/floating-engine/index.js';
-export * from './utilities/hotkeys/index.js';
+export * from './utilities/floating/index.js';
+export * from './utilities/id/index.js';
+export * from './utilities/keyboard-state/index.js';
 export * from './utilities/persisted-state/index.js';
 export * from './utilities/selection-state/index.js';
 export * from './utilities/sync-state/index.js';
-export * from './utilities/use-id/index.js';
 
 // Shared
 export type * from './extensible.types.d.js';
