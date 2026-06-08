@@ -21,11 +21,6 @@ export class PersistedState<T> {
     #proxies = new WeakMap();
     #storageCleanup?: VoidFunction;
 
-    /**
-     * @param key The unique key used to store the state in the storage.
-     * @param initialValue The initial value of the state if not already present in the storage.
-     * @param options Configuration options including storage type, serializer for complex data types, and whether to sync state changes across tabs.
-     */
     constructor(key: string, initialValue?: T, options?: PersistedStateOptions<T>) {
         const {
             storageType = 'local',
@@ -57,7 +52,8 @@ export class PersistedState<T> {
     }
 
     /**
-     * get current state value
+     * Current persisted value. Reads from storage when connected, from memory otherwise.
+     * On write, serializes to storage and triggers reactive subscribers.
      */
     get current(): T {
         this.#subscribe?.();
@@ -81,30 +77,17 @@ export class PersistedState<T> {
         );
     }
 
-    /**
-     * Set current state value
-     */
     set current(newValue: T) {
         this.#serialize(newValue);
         this.#update?.();
     }
 
-    /**
-     *  Handle event from storage change
-     * @param event
-     * @returns
-     */
     #handleStorageEvent = (event: StorageEvent): void => {
         if (event.key !== this.#key || event.newValue === null) return;
         this.#current = this.#deserialize(event.newValue);
         this.#update?.();
     };
 
-    /**
-     * Deserialize value from storage
-     * @param value
-     * @returns Deserialized value
-     */
     #deserialize = (value: string): T | undefined => {
         try {
             return this.#serializer.deserialize(value);
@@ -114,13 +97,8 @@ export class PersistedState<T> {
         }
     };
 
-    /**
-     * Serialize value to storage
-     * @param value
-     */
     #serialize = (value: T | undefined): void => {
         if (!this.#connected) {
-            // when we're not connected to storage, we only update the value in memory
             this.#current = value;
             return;
         }
@@ -138,10 +116,10 @@ export class PersistedState<T> {
     };
 
     /**
-     * Setup sync state to storage listeners
+     * Set up the reactive subscriber and optional cross-tab storage event listener.
      */
     #setupStorageListener = (): void => {
-        if (!window || !this.#connected) return;
+        if (!isBrowser() || !this.#connected) return;
 
         this.#subscribe = createSubscriber((update) => {
             this.#update = update;
@@ -160,7 +138,7 @@ export class PersistedState<T> {
     };
 
     /**
-     * Clean listeners
+     * Tear down the reactive subscriber and storage event listener.
      */
     #teardownStorageListener = (): void => {
         this.#storageCleanup?.();
@@ -169,14 +147,14 @@ export class PersistedState<T> {
     };
 
     /**
-     * Is sync state storage enabled or not
+     * Whether the instance is currently connected to storage.
      */
     get connected(): boolean {
         return this.#connected;
     }
 
     /**
-     * Disconnect sync state to storage
+     * Disconnect from storage, preserving the current value in memory.
      */
     disconnect = (): void => {
         if (!this.#connected) return;
@@ -191,7 +169,7 @@ export class PersistedState<T> {
     };
 
     /**
-     * Connect sync state to storage
+     * Reconnect to storage and persist the current in-memory value.
      */
     connect = (): void => {
         if (this.#connected) return;

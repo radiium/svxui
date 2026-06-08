@@ -45,51 +45,47 @@ describe('Clipboard', () => {
     });
 
     describe('constructor / availability', () => {
-        it('is supported and available in a secure browser context', () => {
+        it('is available in a secure browser context', () => {
             const cb = new Clipboard();
-            expect(cb.isSupported).toBe(true);
             expect(cb.isAvailable).toBe(true);
         });
 
-        it('is not supported when isBrowser returns false', () => {
+        it('is not available when isBrowser returns false', () => {
             vi.mocked(isBrowser).mockReturnValue(false);
             const cb = new Clipboard();
-            expect(cb.isSupported).toBe(false);
             expect(cb.isAvailable).toBe(false);
         });
 
-        it('is not supported when navigator.clipboard is missing', () => {
+        it('is not available when navigator.clipboard is missing', () => {
             Object.defineProperty(navigator, 'clipboard', {
                 value: undefined,
                 configurable: true
             });
             const cb = new Clipboard();
-            expect(cb.isSupported).toBe(false);
             expect(cb.isAvailable).toBe(false);
         });
 
-        it('is not supported when writeText is not a function', () => {
+        it('is not available when writeText is not a function', () => {
             Object.defineProperty(navigator, 'clipboard', {
                 value: { writeText: 'not-a-function', readText: vi.fn() },
                 configurable: true
             });
             const cb = new Clipboard();
-            expect(cb.isSupported).toBe(false);
+            expect(cb.isAvailable).toBe(false);
         });
 
-        it('is not supported when readText is not a function', () => {
+        it('is not available when readText is not a function', () => {
             Object.defineProperty(navigator, 'clipboard', {
                 value: { writeText: vi.fn(), readText: 'not-a-function' },
                 configurable: true
             });
             const cb = new Clipboard();
-            expect(cb.isSupported).toBe(false);
+            expect(cb.isAvailable).toBe(false);
         });
 
-        it('is supported but not available in an insecure context', () => {
+        it('is not available in an insecure context', () => {
             setSecureContext(false);
             const cb = new Clipboard();
-            expect(cb.isSupported).toBe(true);
             expect(cb.isAvailable).toBe(false);
         });
 

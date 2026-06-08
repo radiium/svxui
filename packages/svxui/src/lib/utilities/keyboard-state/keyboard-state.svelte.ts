@@ -1,18 +1,15 @@
 import { on } from 'svelte/events';
 import { createSubscriber } from 'svelte/reactivity';
 import { MODIFIERS_KEYS } from './internals/modifiers-keys.js';
-import type { HotkeysBinding } from './types.js';
+import type { KeyboardBinding } from './types.js';
 
 /**
  * Tracks active keyboard keys and handles hotkey combinations with callback bindings.
  */
-export class Hotkeys {
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+export class KeyboardState {
     readonly #pressedKeys = new Set<string>();
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    readonly #bindings = new Set<HotkeysBinding>();
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    readonly #activeBindings = new Set<HotkeysBinding>();
+    readonly #bindings = new Set<KeyboardBinding>();
+    readonly #activeBindings = new Set<KeyboardBinding>();
 
     readonly #subscribe?: () => void;
 
@@ -20,34 +17,19 @@ export class Hotkeys {
         if (typeof window === 'undefined') return;
 
         this.#subscribe = createSubscriber((update) => {
-            const offKeydown = on(window, 'keydown', (event) => {
-                this.#onKeydown(update, event);
-            });
-            const offKeyup = on(window, 'keyup', (event) => {
-                this.#onKeyup(update, event);
-            });
-            const offBlur = on(window, 'blur', () => {
-                this.#onBlur(update);
-            });
-            const offVisibilitychange = on(document, 'visibilitychange', () => {
-                this.#onVisibilitychange(update);
-            });
+            const offs = [
+                on(window, 'keydown', (event) => this.#onKeydown(update, event)),
+                on(window, 'keyup', (event) => this.#onKeyup(update, event)),
+                on(window, 'blur', () => this.#onBlur(update)),
+                on(document, 'visibilitychange', () => this.#onVisibilitychange(update))
+            ];
 
             return () => {
-                offKeydown();
-                offKeyup();
-                offBlur();
-                offVisibilitychange();
+                offs.forEach((off) => off());
             };
         });
     }
 
-    /**
-     * Keydown event listener
-     * @param update
-     * @param event
-     * @returns
-     */
     #onKeydown = (update: () => void, event: KeyboardEvent) => {
         if (event.repeat) return;
 
@@ -89,11 +71,6 @@ export class Hotkeys {
         }
     };
 
-    /**
-     * Keyup event listener
-     * @param update
-     * @param event
-     */
     #onKeyup = (update: () => void, event: KeyboardEvent) => {
         let changed = false;
         const key = event.key.toLowerCase();
@@ -114,7 +91,7 @@ export class Hotkeys {
             changed = true;
         }
 
-        for (const binding of this.#activeBindings) {
+        for (const binding of [...this.#activeBindings]) {
             if (!binding.combo.every((k) => this.#pressedKeys.has(k))) {
                 this.#activeBindings.delete(binding);
             }
@@ -125,33 +102,22 @@ export class Hotkeys {
         }
     };
 
-    /**
-     * Blur event listener
-     * @param update
-     */
     #onBlur = (update: () => void) => {
+        const hadState = this.#pressedKeys.size > 0 || this.#activeBindings.size > 0;
         this.#pressedKeys.clear();
         this.#activeBindings.clear();
-        update();
+        if (hadState) update();
     };
 
-    /**
-     * Visibilitychange event listener
-     * @param update
-     */
     #onVisibilitychange = (update: () => void) => {
+        const hadState = this.#pressedKeys.size > 0 || this.#activeBindings.size > 0;
         if (document.visibilityState === 'hidden') {
             this.#pressedKeys.clear();
         }
         this.#activeBindings.clear();
-        update();
+        if (hadState) update();
     };
 
-    /**
-     * Normalize key(s) bindings
-     * @param keys
-     * @returns
-     */
     #normalize = (keys: string | string[]) => {
         const combo = Array.isArray(keys) ? keys : keys.split('+');
         return combo.map((key) => {
@@ -170,9 +136,8 @@ export class Hotkeys {
     }
 
     /**
-     * Check if a key combinaison is active or not
-     * @param keys
-     * @returns
+     * Check if a key combination is active or not
+     * @param keys Key or key combination (e.g. `'ctrl+z'` or `['ctrl', 'z']`)
      */
     has = (keys: string | string[]) => {
         this.#subscribe?.();
@@ -184,10 +149,9 @@ export class Hotkeys {
     };
 
     /**
-     * Listen key combinaison
-     * @param keys
-     * @param callback
-     * @returns
+     * Register a listener for a key combination
+     * @param keys Key or key combination (e.g. `'ctrl+z'` or `['ctrl', 'z']`)
+     * @param callback Called once when the combination becomes active
      */
     on = (keys: string | string[], callback: (event: KeyboardEvent) => void) => {
         this.#subscribe?.();

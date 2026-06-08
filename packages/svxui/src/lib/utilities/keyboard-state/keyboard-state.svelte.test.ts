@@ -1,18 +1,18 @@
 import { flushSync } from 'svelte';
 import { beforeEach, describe, expect, vi } from 'vitest';
 import { itWithEffect } from '../../../tests/util.svelte.js';
-import { Hotkeys } from './hotkeys.svelte.js';
+import { KeyboardState } from './keyboard-state.svelte.js';
 
-describe('Hotkeys', () => {
-    let hotkeys!: Hotkeys;
+describe('KeyboardState', () => {
+    let keyboard!: KeyboardState;
 
     /**
-     * Forces the initialization of the Hotkeys instance's reactivity
+     * Forces the initialization of the KeyboardState instance's reactivity
      */
     function initReactivity() {
         $effect(() => {
             // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-            hotkeys.all;
+            keyboard.all;
         });
     }
 
@@ -53,17 +53,17 @@ describe('Hotkeys', () => {
     }
 
     beforeEach(() => {
-        hotkeys = new Hotkeys();
+        keyboard = new KeyboardState();
     });
 
     itWithEffect('registers a single key', () => {
         initReactivity();
 
         keydown('a');
-        expect(hotkeys.all).toContain('a');
+        expect(keyboard.all).toContain('a');
 
         keyup('a');
-        expect(hotkeys.all).not.toContain('a');
+        expect(keyboard.all).not.toContain('a');
     });
 
     itWithEffect('keeps only one non-modifier key at a time', () => {
@@ -72,8 +72,8 @@ describe('Hotkeys', () => {
         keydown('a');
         keydown('b');
 
-        expect(hotkeys.all).toContain('b');
-        expect(hotkeys.all).not.toContain('a');
+        expect(keyboard.all).toContain('b');
+        expect(keyboard.all).not.toContain('a');
     });
 
     itWithEffect('keeps modifiers with a regular key', () => {
@@ -82,7 +82,7 @@ describe('Hotkeys', () => {
         keydown('Shift');
         keydown('a');
 
-        expect(hotkeys.all).toEqual(expect.arrayContaining(['shift', 'a']));
+        expect(keyboard.all).toEqual(expect.arrayContaining(['shift', 'a']));
     });
 
     itWithEffect('removes regular keys when a modifier is released', () => {
@@ -92,15 +92,15 @@ describe('Hotkeys', () => {
         keydown('a');
         keyup('Shift');
 
-        expect(hotkeys.all).not.toContain('a');
-        expect(hotkeys.all).not.toContain('shift');
+        expect(keyboard.all).not.toContain('a');
+        expect(keyboard.all).not.toContain('shift');
     });
 
     itWithEffect('triggers a callback when a combo is pressed', () => {
         initReactivity();
 
         const cb = vi.fn();
-        hotkeys.on('control+a', cb);
+        keyboard.on('control+a', cb);
 
         keydown('Control');
         keydown('a');
@@ -112,7 +112,7 @@ describe('Hotkeys', () => {
         initReactivity();
 
         const cb = vi.fn();
-        hotkeys.on('control+a', cb);
+        keyboard.on('control+a', cb);
 
         keydown('Control');
         keydown('a');
@@ -125,7 +125,7 @@ describe('Hotkeys', () => {
         initReactivity();
 
         const cb = vi.fn();
-        hotkeys.on('control+a', cb);
+        keyboard.on('control+a', cb);
 
         keydown('Control');
         keydown('a');
@@ -141,19 +141,19 @@ describe('Hotkeys', () => {
         keydown('Alt');
         keydown('b');
 
-        expect(hotkeys.has('alt+b')).toBe(true);
-        expect(hotkeys.has('alt+c')).toBe(false);
+        expect(keyboard.has('alt+b')).toBe(true);
+        expect(keyboard.has('alt+c')).toBe(false);
     });
 
     itWithEffect('resets everything on blur', () => {
         initReactivity();
 
         keydown('a');
-        expect(hotkeys.all.length).toBe(1);
+        expect(keyboard.all.length).toBe(1);
 
         window.dispatchEvent(new Event('blur'));
 
-        expect(hotkeys.all.length).toBe(0);
+        expect(keyboard.all.length).toBe(0);
     });
 
     itWithEffect('resets when visibility becomes hidden', () => {
@@ -166,12 +166,12 @@ describe('Hotkeys', () => {
 
         document.dispatchEvent(new Event('visibilitychange'));
 
-        expect(hotkeys.all.length).toBe(0);
+        expect(keyboard.all.length).toBe(0);
     });
 
     itWithEffect('unregisters a binding', () => {
         const cb = vi.fn();
-        const off = hotkeys.on('a', cb);
+        const off = keyboard.on('a', cb);
         off();
 
         keydown('a');
@@ -182,7 +182,7 @@ describe('Hotkeys', () => {
         initReactivity();
 
         const cb = vi.fn();
-        hotkeys.on('SHIFT + Space', cb);
+        keyboard.on('SHIFT + Space', cb);
 
         keydown('Shift');
         keydown(' ');

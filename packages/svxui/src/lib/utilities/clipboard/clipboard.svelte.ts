@@ -6,9 +6,8 @@ import type { ClipBoardOptions } from './types.js';
  */
 export class Clipboard {
     #isSupported = $state(false);
-    #isAvailable = $state(false);
     #isCopying = $state(false);
-    #isCopyingDuration: number = $state(2500);
+    readonly #isCopyingDuration: number;
     #isCopyingTimeout: ReturnType<typeof setTimeout> | undefined = undefined;
     #error = $state<string | null>(null);
 
@@ -20,22 +19,16 @@ export class Clipboard {
     }
 
     /**
-     * Indicates whether the Clipboard API is supported by the current environment.
-     */
-    get isSupported() {
-        return this.#isSupported;
-    }
-
-    /**
-     * Indicates whether the clipboard can be used in the current context (e.g. secure context).
+     * Indicates whether the clipboard can be used in the current context.
+     * Requires both API support and a secure context (HTTPS or localhost).
      */
     get isAvailable() {
-        return this.#isAvailable;
+        return this.#isSupported && (isBrowser() ? window.isSecureContext : false);
     }
 
     /**
      * Indicates whether a copy operation is active.
-     * This state remains true for the configured copiedDuration.
+     * This state remains true for the configured copyingDuration.
      */
     get isCopying() {
         return this.#isCopying;
@@ -48,9 +41,6 @@ export class Clipboard {
         return this.#error;
     }
 
-    /**
-     * Check if the clipboard is available
-     */
     #checkAvailability(): void {
         this.#isSupported = !!(
             isBrowser() &&
@@ -58,19 +48,19 @@ export class Clipboard {
             typeof navigator.clipboard.writeText === 'function' &&
             typeof navigator.clipboard.readText === 'function'
         );
-
-        this.#isAvailable = this.#isSupported && window.isSecureContext;
     }
 
     /**
-     * Copy text to the clipboard
+     * Copy text to the clipboard.
+     * @param text The text to write to the clipboard
+     * @returns `true` on success, `false` if the clipboard is unavailable or the write fails
      */
     async copy(text: string): Promise<boolean> {
         this.#error = null;
         this.#isCopying = true;
 
         try {
-            if (!this.#isAvailable) {
+            if (!this.isAvailable) {
                 throw new Error('Clipboard not available');
             }
 
@@ -87,13 +77,14 @@ export class Clipboard {
     }
 
     /**
-     * Read text from the clipboard
+     * Read text from the clipboard.
+     * @returns The clipboard text, or `null` if unavailable or the read fails
      */
     async read(): Promise<string | null> {
         this.#error = null;
 
         try {
-            if (!this.#isAvailable) {
+            if (!this.isAvailable) {
                 throw new Error('Clipboard not available');
             }
 
@@ -107,7 +98,7 @@ export class Clipboard {
     }
 
     /**
-     * Reset error
+     * Clear the last clipboard error.
      */
     clearError(): void {
         this.#error = null;

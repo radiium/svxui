@@ -1,3 +1,4 @@
+/** Storage backend to use: `'local'` for `localStorage`, `'session'` for `sessionStorage`. */
 export type PersistedStateType = 'local' | 'session';
 
 /**

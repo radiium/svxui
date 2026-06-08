@@ -1,7 +1,7 @@
 /**
- * Proxify value
+ * Wrap a value in a reactive Proxy that tracks property reads via `subscribe` and writes via `update` + `serialize`.
  * @param value     The initial value to wrap in a proxy
- * @param root      The root persisted-state instance owning this proxy
+ * @param root      The root value to serialize on nested writes
  * @param proxies   WeakMap cache of already-proxied objects to avoid cycles
  * @param subscribe Callback fired when a nested property is read
  * @param update    Callback fired when a nested property is written
@@ -31,8 +31,8 @@ export function proxy<T>(
                 return proxy(Reflect.get(target, property), root, proxies, subscribe, update, serialize);
             },
             set: (target, property, value) => {
-                update?.();
                 Reflect.set(target, property, value);
+                update?.();
                 serialize(root);
                 return true;
             }

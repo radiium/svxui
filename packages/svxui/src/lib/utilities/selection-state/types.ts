@@ -11,7 +11,7 @@ export type SelectionStateValue<Value, Multiple extends boolean = true> =
  */
 export type SelectionStateOptions<Value, Multiple extends boolean> = {
     /**
-     * Dafault value
+     * Default value
      */
     defaultValue?: SelectionStateValue<Value, Multiple>;
     /**
@@ -19,7 +19,7 @@ export type SelectionStateOptions<Value, Multiple extends boolean> = {
      */
     value?: SelectionStateValue<Value, Multiple>;
     /**
-     * Can select single or multiple value
+     * Whether multiple items can be selected simultaneously.
      */
     multiple?: Multiple;
     /**

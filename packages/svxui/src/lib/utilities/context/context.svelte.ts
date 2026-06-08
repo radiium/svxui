@@ -7,23 +7,14 @@ export class Context<TContext> {
     readonly #name: string;
     readonly #key: symbol;
 
-    /**
-     * @param name The name of the context.
-     */
     constructor(name: string) {
         this.#name = name;
         this.#key = Symbol(name);
     }
 
     /**
-     * The key used to get and set the context.
-     *
-     * @remarks
-     * **Warning:** It is not recommended to use this value directly.
-     * Using the raw key bypasses the type-safe API provided by this class.
-     * Prefer using `exists()`, `get()`, `getOr()`, and `set()` methods instead.
-     *
-     * @internal Exposed for advanced use cases only.
+     * Raw context symbol key. Prefer `exists()`, `get()`, `getOr()`, and `set()` — using it directly bypasses type safety.
+     * @internal
      */
     get key(): symbol {
         return this.#key;
@@ -58,6 +49,8 @@ export class Context<TContext> {
      * or the given fallback value if the context does not exist.
      *
      * Must be called during component initialisation.
+     *
+     * @param fallback Value returned when the context does not exist.
      */
     getOr<TFallback>(fallback: TFallback): TContext | TFallback {
         const context: TContext | undefined = getContext(this.#key);
@@ -71,6 +64,8 @@ export class Context<TContext> {
      * Associates the given value with the current component and returns it.
      *
      * Must be called during component initialisation.
+     *
+     * @param context Value to store in the context.
      */
     set(context: TContext): TContext {
         return setContext(this.#key, context);

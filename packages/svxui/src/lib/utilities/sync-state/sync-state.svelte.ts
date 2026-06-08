@@ -1,20 +1,17 @@
 import type { SyncStateOptions } from './types';
 
 /**
- * A utility class that manages a single reactive value supporting both controlled and uncontrolled modes.
+ * A utility that manages a single reactive value supporting both controlled and uncontrolled modes.
  * In controlled mode, reads and writes delegate to external `get`/`set` functions.
  * In uncontrolled mode, state is managed internally.
  */
 export class SyncState<T> {
     #isControlled: boolean;
+    #internalValue = $state<T>();
     #get: (() => T) | undefined;
     #set: ((next: T) => void) | undefined;
-    #internalValue = $state<T>();
     #onChange?: (next: T) => void;
 
-    /**
-     * @param opts - Configuration options. Pass both `get` and `set` to enable controlled mode.
-     */
     constructor(opts: SyncStateOptions<T>) {
         this.#isControlled = 'get' in opts && 'set' in opts;
         this.#internalValue = opts.default;

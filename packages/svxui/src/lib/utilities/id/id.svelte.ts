@@ -1,18 +1,16 @@
 const urlAlphabet = 'useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict';
 
 /**
- * @description Generates a random id
+ * Generates a random URL-safe ID string.
  * Credit: {@link https://github.com/ai/nanoid}
  *
- * @param size id size
- * @returns generated id
+ * @param size Number of characters in the generated ID
+ * @returns Random ID string of the given length
  */
 export function useId(size = 10): string {
     let id = '';
-    // A compact alternative for `for (var i = 0; i < step; i++)`.
     let i = size;
     while (i--) {
-        // `| 0` is more compact and faster than `Math.floor()`.
         id += urlAlphabet[(Math.random() * 64) | 0];
     }
     return id;
