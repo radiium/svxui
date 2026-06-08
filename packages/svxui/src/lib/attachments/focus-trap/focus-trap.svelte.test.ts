@@ -157,4 +157,26 @@ describe('focusTrap attachment', () => {
 
         cleanup?.();
     });
+
+    it('deactivates on cleanup — Tab no longer cycles focus', () => {
+        const first = document.createElement('button');
+        const last = document.createElement('button');
+
+        container.append(first, last);
+        const attachment = focusTrap();
+        const cleanup = attachment(container);
+
+        cleanup?.();
+
+        last.focus();
+        const event = new KeyboardEvent('keydown', {
+            key: 'Tab',
+            bubbles: true,
+            cancelable: true
+        });
+        last.dispatchEvent(event);
+
+        // Focus trap is deactivated — Tab is not intercepted, focus stays on last
+        expect(document.activeElement).toStrictEqual(last);
+    });
 });

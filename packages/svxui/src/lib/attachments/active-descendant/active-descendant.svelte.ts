@@ -1,23 +1,23 @@
 import { kbd } from '$lib/internals/kbd.js';
-import { useId } from '$lib/utilities/use-id/use-id.svelte.js';
+import { useId } from '$lib/utilities/id/id.svelte.js';
 import { flushSync } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
-import { buildActiveDescendantConfig } from './internals/build-active-descendant-config.js';
+import { buildActiveDescendantOptions } from './internals/build-active-descendant-options.js';
 import type { ActiveDescendantOptions } from './types.js';
 
 /**
  * Manages keyboard navigation using the aria-activedescendant pattern.
  * Focus stays on the container while a virtual cursor moves between items.
  */
-export function activeDescendant(options?: ActiveDescendantOptions): Attachment<HTMLElement> {
+export function activeDescendant(rawOptions?: ActiveDescendantOptions): Attachment<HTMLElement> {
     return (node: HTMLElement) => {
-        const config = buildActiveDescendantConfig(options);
+        const options = buildActiveDescendantOptions(rawOptions);
         let currentIndex = -1;
         let items: HTMLElement[] = [];
 
         /** Get navigable items within the group, excluding disabled and hidden elements. */
         function getItems(): HTMLElement[] {
-            return Array.from(node.querySelectorAll<HTMLElement>(config.target)).filter((el) => {
+            return Array.from(node.querySelectorAll<HTMLElement>(options.target)).filter((el) => {
                 return (
                     !el.hasAttribute('disabled') &&
                     el.getAttribute('aria-disabled') !== 'true' &&
@@ -45,9 +45,9 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
          */
         function getInitialIndex(): number {
             if (items.length === 0) return -1;
-            if (typeof config.initialIndex === 'number') {
-                return Math.min(Math.max(0, config.initialIndex), items.length - 1);
-            } else if (config.initialIndex === 'last') {
+            if (typeof options.initialIndex === 'number') {
+                return Math.min(Math.max(0, options.initialIndex), items.length - 1);
+            } else if (options.initialIndex === 'last') {
                 return items.length - 1;
             }
             return 0; // 'first' or default
@@ -78,7 +78,7 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
             currentIndex = index;
             setActiveItem(currentIndex);
 
-            if (config.activateOnNavigate) {
+            if (options.activateOnNavigate) {
                 items[index].click();
             }
         }
@@ -88,24 +88,24 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
          */
         function onKeydown(event: KeyboardEvent): void {
             if (items.length === 0) return;
-            if (!config.allowedKeys.includes(event.key)) return;
+            if (!options.allowedKeys.includes(event.key)) return;
 
             let newIndex = currentIndex;
 
             switch (event.key) {
-                case config.nextKey:
+                case options.nextKey:
                     event.preventDefault();
                     newIndex = currentIndex + 1;
                     if (newIndex >= items.length) {
-                        newIndex = config.loop ? 0 : items.length - 1;
+                        newIndex = options.loop ? 0 : items.length - 1;
                     }
                     break;
 
-                case config.prevKey:
+                case options.prevKey:
                     event.preventDefault();
                     newIndex = currentIndex - 1;
                     if (newIndex < 0) {
-                        newIndex = config.loop ? items.length - 1 : 0;
+                        newIndex = options.loop ? items.length - 1 : 0;
                     }
                     break;
 
@@ -127,7 +127,7 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
          * Update the current index when an item is clicked.
          */
         function onClick(event: MouseEvent): void {
-            const target = (event.target as HTMLElement).closest(config.target) as HTMLElement;
+            const target = (event.target as HTMLElement).closest(options.target) as HTMLElement;
 
             if (target && node.contains(target) && items.includes(target)) {
                 const index = items.indexOf(target);
@@ -145,7 +145,7 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
             ensureItemIds();
 
             if (currentIndex >= items.length) {
-                currentIndex = Math.max(0, items.length - 1);
+                currentIndex = items.length === 0 ? -1 : items.length - 1;
             }
 
             if (oldLength !== items.length) {
@@ -153,14 +153,13 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
             }
         }
 
-        // Initialisation
+        // Setup
         flushSync();
         items = getItems();
         ensureItemIds();
         currentIndex = getInitialIndex();
         setActiveItem(currentIndex);
 
-        // Le container doit pouvoir recevoir le focus
         if (!node.hasAttribute('tabindex')) {
             node.setAttribute('tabindex', '0');
         }
@@ -173,7 +172,7 @@ export function activeDescendant(options?: ActiveDescendantOptions): Attachment<
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ['disabled', 'aria-disabled']
+            attributeFilter: ['disabled', 'aria-disabled', 'aria-hidden']
         });
 
         return () => {

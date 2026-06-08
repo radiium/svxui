@@ -1,10 +1,10 @@
 import { isNil } from '$lib/internals/is.js';
 import { kbd } from '$lib/internals/kbd.js';
-import type { ActiveDescendantConfigInternal, ActiveDescendantOptions } from '../types.js';
+import type { ActiveDescendantOptions, ActiveDescendantOptionsInternal } from '../types.js';
 
-export function buildActiveDescendantConfig(
+export function buildActiveDescendantOptions(
     options?: ActiveDescendantOptions
-): Readonly<ActiveDescendantConfigInternal> {
+): Readonly<ActiveDescendantOptionsInternal> {
     const target = options?.target ?? '[data-activedescendant-item]';
     const loop = options?.loop ?? false;
     const orientation = options?.orientation ?? 'vertical';

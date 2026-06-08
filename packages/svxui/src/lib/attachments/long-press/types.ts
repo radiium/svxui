@@ -1,19 +1,19 @@
 export type LongPressOptions = {
     /**
-     * Called when longpress starts (after delay)
+     * Called when the long press threshold is reached.
      */
     onLongPressStart?: (event: PointerEvent) => void;
     /**
-     * Called when longpress is released
+     * Called when the pointer is released after a long press.
      */
     onLongPressEnd?: (event: PointerEvent) => void;
     /**
-     * Enable/disable longpress
+     * Enable/disable long press detection.
      * @default true
      */
     enabled?: boolean;
     /**
-     * Time in milliseconds before start longpress
+     * Delay in milliseconds before the long press is triggered.
      * @default 800
      */
     delay?: number;

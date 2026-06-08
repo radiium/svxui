@@ -25,7 +25,7 @@ export function scrolllock(options: ScrolllockOptions = {}): Attachment<HTMLElem
 
             const offsetWidth = target === document.body ? window.innerWidth : target.offsetWidth;
             const currentPaddingRight = parseInt(window.getComputedStyle(target).paddingRight, 10) || 0;
-            const scrollbarWidth = offsetWidth - target.scrollWidth;
+            const scrollbarWidth = Math.max(0, offsetWidth - target.scrollWidth);
             target.style.paddingRight = `${scrollbarWidth + currentPaddingRight}px`;
             target.style.overflow = 'hidden';
         }
@@ -42,7 +42,6 @@ export function scrolllock(options: ScrolllockOptions = {}): Attachment<HTMLElem
             lock();
         }
 
-        // Cleanup function
         return () => {
             unlock();
         };

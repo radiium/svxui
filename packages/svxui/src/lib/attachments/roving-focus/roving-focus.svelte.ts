@@ -119,14 +119,13 @@ export function rovingFocus(options?: RovingFocusOptions): Attachment<HTMLElemen
             }
         }
 
-        /**
-         *
-         * @param event
-         */
         function onFocusIn(event: FocusEvent) {
             const target = event.target as HTMLElement;
             const index = items.indexOf(target);
-            if (index !== -1) currentIndex = index;
+            if (index !== -1) {
+                currentIndex = index;
+                setTabIndexes();
+            }
         }
 
         /**
@@ -155,7 +154,7 @@ export function rovingFocus(options?: RovingFocusOptions): Attachment<HTMLElemen
             }
         }
 
-        // Initialisation
+        // Setup
         flushSync();
         items = getItems();
         currentIndex = getInitialIndex();
@@ -165,13 +164,13 @@ export function rovingFocus(options?: RovingFocusOptions): Attachment<HTMLElemen
         node.addEventListener('click', onClick);
         node.addEventListener('focusin', onFocusIn);
 
-        // Listen DOM changes
+        // Observe DOM changes
         const mutationObserver = new MutationObserver(onMutate);
         mutationObserver.observe(node, {
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ['disabled', 'aria-disabled']
+            attributeFilter: ['disabled', 'aria-disabled', 'aria-hidden']
         });
 
         return () => {

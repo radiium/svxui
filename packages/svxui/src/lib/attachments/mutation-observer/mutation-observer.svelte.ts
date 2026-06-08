@@ -8,6 +8,9 @@ const defaultObserverOptions: MutationObserverInit = {
     characterData: false
 };
 
+/**
+ * Observes DOM changes on a bound element and triggers a callback when child nodes, attributes, or character data are mutated.
+ */
 export function mutationObserver(options: MutationObserverOptions) {
     return (node: HTMLElement) => {
         const enabled = options.enabled ?? true;
@@ -19,6 +22,6 @@ export function mutationObserver(options: MutationObserverOptions) {
 
         observer.observe(node, { ...defaultObserverOptions, ...options.observerOptions });
 
-        return () => observer?.disconnect();
+        return () => observer.disconnect();
     };
 }

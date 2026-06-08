@@ -2,27 +2,27 @@ import type { Orientation } from '$lib/shared.types.js';
 
 export type RovingFocusOptions = {
     /**
-     * Item selector
+     * CSS selector for navigable items within the group.
      * @default '[data-roving-item]'
      */
     target?: string;
     /**
-     * Loop roving focus
+     * Cycles focus back to the start or end when boundaries are reached.
      * @default false
      */
     loop?: boolean;
     /**
-     * Orientation ("vertical" | "horizontal")
-     * @default vertical
+     * Navigation orientation.
+     * @default 'vertical'
      */
     orientation?: Orientation;
     /**
-     * Initial item focus when wrapper is focused
+     * Initial focused item index.
      * @default 'first'
      */
     initialIndex?: number | 'first' | 'last';
     /**
-     * Activate item when focused
+     * Triggers a click on the item when it receives focus.
      * @default false
      */
     activateOnFocus?: boolean;

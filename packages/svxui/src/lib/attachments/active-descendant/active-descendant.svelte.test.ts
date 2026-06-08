@@ -288,7 +288,7 @@ describe('activeDescendant attachment', () => {
         expect(items[0].getAttribute('aria-selected')).toBe('true');
     });
 
-    it('reacts to DOM mutations — item ajouté', async () => {
+    it('reacts to DOM mutations — item added', async () => {
         const destroy = setup(container);
 
         const newItem = document.createElement('button');
@@ -304,7 +304,7 @@ describe('activeDescendant attachment', () => {
         destroy?.();
     });
 
-    it('reacts to DOM mutations — item supprimé', async () => {
+    it('reacts to DOM mutations — item removed', async () => {
         const destroy = setup(container, { initialIndex: 'last' });
 
         expect(items[2].getAttribute('aria-selected')).toBe('true');

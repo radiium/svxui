@@ -13,10 +13,6 @@ export function focusTrap(options: FocusTrapOptions = {}): Attachment<HTMLElemen
 
         let isActive = false;
 
-        /**
-         * Get focusable elements
-         * @returns
-         */
         function getFocusableElements(): HTMLElement[] {
             return Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)).filter((el) => {
                 // Already in the selectors, but defensive
@@ -44,9 +40,6 @@ export function focusTrap(options: FocusTrapOptions = {}): Attachment<HTMLElemen
             });
         }
 
-        /**
-         * Handle node keydown event
-         */
         function handleKeydown(e: KeyboardEvent): void {
             if (e.key !== 'Tab') return;
 
@@ -98,10 +91,6 @@ export function focusTrap(options: FocusTrapOptions = {}): Attachment<HTMLElemen
             }
         }
 
-        /**
-         * Activate focusTrap
-         * @returns
-         */
         function activate(): void {
             if (isActive) return;
             isActive = true;
@@ -127,9 +116,6 @@ export function focusTrap(options: FocusTrapOptions = {}): Attachment<HTMLElemen
             node.addEventListener('keydown', handleKeydown);
         }
 
-        /**
-         * Deactivate focusTrap
-         */
         function deactivate(): void {
             if (!isActive) return;
             isActive = false;

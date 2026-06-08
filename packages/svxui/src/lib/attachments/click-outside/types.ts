@@ -4,7 +4,7 @@ export type ClickOutsideOptions = {
      */
     onClickOutside?: (event: MouseEvent | PointerEvent) => void;
     /**
-     * Enable/disable click outside
+     * Enable/disable click outside.
      * @default true
      */
     enabled?: boolean;

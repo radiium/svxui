@@ -2,33 +2,33 @@ import type { Orientation } from '$lib/shared.types';
 
 export type ActiveDescendantOptions = {
     /**
-     * Item selector
+     * CSS selector for navigable items within the group.
      * @default '[data-activedescendant-item]'
      */
     target?: string;
     /**
-     * Loop navigation
+     * Cycles navigation back to the start or end when boundaries are reached.
      * @default false
      */
     loop?: boolean;
     /**
-     * Orientation ("vertical" | "horizontal")
+     * Navigation orientation.
      * @default 'vertical'
      */
     orientation?: Orientation;
     /**
-     * Initial active item
+     * Initial active item index.
      * @default 'first'
      */
     initialIndex?: number | 'first' | 'last';
     /**
-     * Activate item when navigating
+     * Triggers a click on the item when navigating to it via keyboard.
      * @default false
      */
     activateOnNavigate?: boolean;
 };
 
-export type ActiveDescendantConfigInternal = {
+export type ActiveDescendantOptionsInternal = {
     target: string;
     loop: boolean;
     orientation: Orientation;

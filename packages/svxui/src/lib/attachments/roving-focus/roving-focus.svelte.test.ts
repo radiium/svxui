@@ -29,10 +29,7 @@ function dispatchKey(el: HTMLElement, key: string) {
     el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
 }
 
-/**
- * L'attachment appelle flushSync() à l'init — on l'encapsule dans flushSync
- * pour s'assurer que l'initialisation est synchrone et complète.
- */
+// The attachment calls flushSync() on init — wrap in flushSync to ensure setup is synchronous.
 function setup(container: HTMLElement, props?: RovingFocusOptions) {
     let destroy: (() => void) | undefined;
     flushSync(() => {
@@ -115,7 +112,7 @@ describe('rovingFocus attachment', () => {
 
         dispatchKey(container, kbd.ARROW_DOWN);
         dispatchKey(container, kbd.ARROW_DOWN);
-        dispatchKey(container, kbd.ARROW_DOWN); // au-delà de la limite
+        dispatchKey(container, kbd.ARROW_DOWN); // beyond last
 
         expect(items[2].tabIndex).toBe(0);
 
@@ -125,7 +122,7 @@ describe('rovingFocus attachment', () => {
     it('does not go before the first item when loop=false', () => {
         const destroy = setup(container, { loop: false });
 
-        dispatchKey(container, kbd.ARROW_UP); // déjà au début
+        dispatchKey(container, kbd.ARROW_UP); // already at start
 
         expect(items[0].tabIndex).toBe(0);
 
@@ -199,20 +196,46 @@ describe('rovingFocus attachment', () => {
     it('updates currentIndex on mouse click', () => {
         const destroy = setup(container);
 
-        // Clic sur items[2] — doit devenir l'item actif
         items[2].dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
         expect(items[2].tabIndex).toBe(0);
         expect(items[0].tabIndex).toBe(-1);
 
-        // ArrowDown depuis items[2] sans loop → reste sur items[2]
+        // ArrowDown from items[2] without loop — stays on items[2]
         dispatchKey(container, kbd.ARROW_DOWN);
         expect(items[2].tabIndex).toBe(0);
 
         destroy?.();
     });
 
-    it('reacts to DOM mutations — item ajouté', async () => {
+    it('uses ArrowLeft/ArrowRight for horizontal orientation', () => {
+        const destroy = setup(container, { orientation: 'horizontal' });
+
+        dispatchKey(container, kbd.ARROW_RIGHT);
+
+        expect(items[1].tabIndex).toBe(0);
+        expect(items[0].tabIndex).toBe(-1);
+
+        dispatchKey(container, kbd.ARROW_LEFT);
+
+        expect(items[0].tabIndex).toBe(0);
+        expect(items[1].tabIndex).toBe(-1);
+
+        destroy?.();
+    });
+
+    it('ignores ArrowUp/ArrowDown for horizontal orientation', () => {
+        const destroy = setup(container, { orientation: 'horizontal' });
+
+        dispatchKey(container, kbd.ARROW_DOWN);
+        dispatchKey(container, kbd.ARROW_UP);
+
+        expect(items[0].tabIndex).toBe(0);
+
+        destroy?.();
+    });
+
+    it('reacts to DOM mutations — item added', async () => {
         const destroy = setup(container);
 
         const newItem = document.createElement('button');
@@ -221,17 +244,15 @@ describe('rovingFocus attachment', () => {
         mockOffsetParent(newItem);
         container.appendChild(newItem);
 
-        await tick(); // laisse le MutationObserver reagir
+        await tick();
 
-        // Le nouvel item doit avoir tabIndex=-1
         expect(newItem.tabIndex).toBe(-1);
-        // L'item actif (index 0) reste inchangé
         expect(items[0].tabIndex).toBe(0);
 
         destroy?.();
     });
 
-    it('reacts to DOM mutations — item supprimé', async () => {
+    it('reacts to DOM mutations — item removed', async () => {
         const destroy = setup(container, { initialIndex: 'last' });
 
         expect(items[2].tabIndex).toBe(0);
@@ -239,7 +260,7 @@ describe('rovingFocus attachment', () => {
         items[2].remove();
         await tick();
 
-        // currentIndex (2) >= nouvelle longueur (2) → clampé à 1
+        // currentIndex (2) >= new length (2) — clamped to 1
         expect(items[1].tabIndex).toBe(0);
 
         destroy?.();
@@ -264,7 +285,6 @@ describe('rovingFocus attachment', () => {
         dispatchKey(container, 'Enter');
         dispatchKey(container, ' ');
 
-        // Aucun changement
         expect(items[0].tabIndex).toBe(0);
 
         destroy?.();
