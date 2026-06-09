@@ -54,7 +54,6 @@
             merge: true
         });
 
-        // eslint-disable-next-line svelte/prefer-svelte-reactivity
         const seen = new Set<string>();
         const deduped: SearchEntry[] = [];
 
