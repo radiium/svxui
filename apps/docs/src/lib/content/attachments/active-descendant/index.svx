@@ -1,0 +1,44 @@
+---
+title: ActiveDescendant
+description: Manages keyboard navigation using the aria-activedescendant pattern. Focus stays on the container while a virtual cursor moves between items.
+category: attachments
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+    import SectionDemo from '$lib/components/markdown/components/SectionDemo.svelte';
+    import { examples } from './examples/index.js'
+</script>
+
+<SectionDemo {...examples.overview} />
+
+## Usage
+
+```svelte
+<script>
+    import { activeDescendant } from 'svxui';
+</script>
+
+<ul
+    role="listbox"
+    {@attach activeDescendant({
+        // CSS selector for navigable items
+        target: '[role="option"]',
+        // Wrap around at list boundaries
+        loop: true,
+        // Navigation orientation
+        orientation: 'vertical',
+        // Initially active item
+        initialIndex: 'first',
+        // Trigger click on keyboard navigate
+        activateOnNavigate: false
+    })}
+>
+    <li role="option" data-activedescendant-item>Item 1</li>
+    <li role="option" data-activedescendant-item>Item 2</li>
+</ul>
+```
+
+## API Reference
+
+<ApiReference category="attachments" names={['active-descendant']}/>

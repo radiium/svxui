@@ -15,7 +15,7 @@ The library is organized into five layers:
 - **Components** — Pre-built, styled UI components ready to use
 - **Builders** — Headless state managers: use these when you need full control over markup and style
 - **Attachments** — Composable behaviors (focus trap, click outside, scroll lock...) usable in any component
-- **Utilities** — Standalone helper modules (hotkeys, persisted state, clipboard...)
+- **Utilities** — Standalone helper modules (keyboard state, persisted state, clipboard...)
 
 Start with Layouts and Components. Reach for Builders when the pre-built markup doesn't fit your design.
 

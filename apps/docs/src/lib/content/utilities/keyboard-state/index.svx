@@ -1,6 +1,6 @@
 ---
-title: Floating Engine
-description: Low-level utility for managing floating-ui state. Used internally by the FloatingBuilder class.
+title: KeyboardState
+description: Tracks active keyboard keys and handles hotkey combinations with callback bindings.
 category: utilities
 ---
 
@@ -14,4 +14,8 @@ category: utilities
 
 ## Type Definition
 
-<ApiReference category="utilities" names={['floating-engine']}/>
+<ApiReference category="utilities" names={['keyboard-state']}/>
+
+## Credits
+
+[Runed](https://github.com/svecosystem/runed/blob/main/packages/runed/src/lib/utilities/pressed-keys/pressed-keys.svelte.ts)

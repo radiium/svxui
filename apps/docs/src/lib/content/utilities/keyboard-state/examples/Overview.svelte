@@ -1,14 +1,14 @@
 <script lang="ts">
     import { onDestroy } from 'svelte';
-    import { Hotkeys, Text } from 'svxui';
+    import { KeyboardState, Text } from 'svxui';
 
-    const hotkeys = new Hotkeys();
+    const keyboard = new KeyboardState();
 
-    let isCtrla = $derived(hotkeys.has('Control+a'));
-    let isMetaE = $derived(hotkeys.has(['Meta', 'e']));
+    let isCtrla = $derived(keyboard.has('Control+a'));
+    let isMetaE = $derived(keyboard.has(['Meta', 'e']));
 
     let count = $state(0);
-    const offMetaZ = hotkeys.on(['meta', 'z'], (event) => {
+    const offMetaZ = keyboard.on(['meta', 'z'], (event) => {
         event.preventDefault();
         count++;
     });
@@ -19,7 +19,7 @@
 <ul>
     <li>
         <Text align="end">All pressed keys :</Text>
-        <Text muted>{hotkeys.all}</Text>
+        <Text muted>{keyboard.all}</Text>
     </li>
     <li>
         <Text align="end">Ctrl+a :</Text>

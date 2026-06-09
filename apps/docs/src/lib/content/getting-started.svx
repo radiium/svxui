@@ -77,6 +77,6 @@ import { clickOutside } from 'svxui/attachments/click-outside';
 import { focusTrap } from 'svxui/attachments/focus-trap';
 
 // Utilities
-import { hotkeys } from 'svxui/utilities/hotkeys';
+import { KeyboardState } from 'svxui/utilities/keyboard-state';
 import { PersistedState } from 'svxui/utilities/persisted-state';
 ```

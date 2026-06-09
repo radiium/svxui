@@ -1,6 +1,6 @@
 ---
-title: Hotkeys
-description: Tracks active keyboard keys and handles hotkey combinations with callback bindings.
+title: useFloating
+description: Low-level utility for managing floating-ui state. Used internally by the FloatingBuilder class.
 category: utilities
 ---
 
@@ -14,8 +14,4 @@ category: utilities
 
 ## Type Definition
 
-<ApiReference category="utilities" names={['hotkeys']}/>
-
-## Credits
-
-[Runed](https://github.com/svecosystem/runed/blob/main/packages/runed/src/lib/utilities/pressed-keys/pressed-keys.svelte.ts)
+<ApiReference category="utilities" names={['use-floating']}/>

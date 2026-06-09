@@ -1,0 +1,44 @@
+---
+title: ResizeObserver
+description: Observes size changes on a bound element and triggers a callback whenever its dimensions change.
+category: attachments
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+    import SectionDemo from '$lib/components/markdown/components/SectionDemo.svelte';
+    import { examples } from './examples/index.js'
+</script>
+
+<SectionDemo {...examples.overview} />
+
+## Usage
+
+```svelte
+<script>
+    import { resizeObserver } from 'svxui';
+
+    let width = $state(0);
+    let height = $state(0);
+</script>
+
+<div
+    {@attach resizeObserver({
+        // Handle resize events
+        onResize: ([entry]) => {
+            width = entry.contentRect.width;
+            height = entry.contentRect.height;
+        },
+        // Enable/disable observer
+        enabled: true,
+        // Customize observer options
+        observerOptions: { box: 'border-box' }
+    })}
+>
+    {width} × {height}
+</div>
+```
+
+## API Reference
+
+<ApiReference category="attachments" names={['resize-observer']}/>
