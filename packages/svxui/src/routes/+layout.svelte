@@ -34,15 +34,23 @@
                 'accordion', //
                 'badge',
                 'button',
+                'checkbox',
                 'dialog',
                 'floating',
+                'input',
+                'input-group',
                 'input-number',
+                'input-range',
                 'listbox',
                 'panel',
                 'portal',
+                'radio',
                 'select',
+                'separator',
+                'switch',
                 'tabs',
                 'text',
+                'textarea',
                 'theme-scope'
             ]
         },
@@ -64,8 +72,12 @@
                 'active-descendant', //
                 'click-outside',
                 'focus-trap',
+                'intersection-observer',
+                'keydown',
                 'long-press',
+                'mutation-observer',
                 'portal',
+                'resize-observer',
                 'roving-focus',
                 'scrolllock'
             ]
@@ -73,9 +85,11 @@
         {
             name: 'utilities',
             items: [
-                'hotkeys', //
-                'persistedstate',
-                'selection'
+                'clipboard', //
+                'keyboard-state',
+                'persisted-state',
+                'selection-state',
+                'sync-state'
             ]
         },
         {
@@ -215,6 +229,8 @@
             border-right: 1px solid var(--accent-7);
             padding: var(--space-3);
             position: relative;
+            height: 100%;
+            overflow: auto;
 
             .box {
                 position: absolute;

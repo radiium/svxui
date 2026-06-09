@@ -1,16 +1,7 @@
 <script lang="ts" generics="Value, Multiple extends boolean">
     /* eslint-disable no-console */
-    import {
-        autoUpdate,
-        Button,
-        clickOutside,
-        Flex,
-        flip,
-        FloatingEngine,
-        Listbox,
-        offset,
-        Panel
-    } from '$lib/index.js';
+    import { Button, clickOutside, Flex, flip, Listbox, offset, Panel } from '$lib/index.js';
+    import { useFloating } from '$lib/utilities/use-floating/use-floating.svelte.js';
     import type { SelectFloatProps } from './SelectFloat.types.js';
 
     let {
@@ -47,10 +38,9 @@
     //     value = newValue;
     // };
 
-    const floating = new FloatingEngine({
+    const floating = useFloating({
         strategy: 'fixed',
         transform: true,
-        whileElementsMounted: autoUpdate,
         placement: 'bottom-start',
         middleware: [offset(10), flip({ fallbackPlacements: ['top'] })]
     });

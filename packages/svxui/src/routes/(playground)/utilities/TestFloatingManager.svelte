@@ -2,7 +2,7 @@
     import FloatingArrow from '$lib/components/floating/components/floating-arrow.svelte';
     import Input from '$lib/components/input/components/input.svelte';
     import { Button, Flex, FloatingBuilder, Panel } from '$lib/index.js';
-    import { arrow, autoUpdate, offset, size, type Middleware } from '@floating-ui/dom';
+    import { arrow, offset, size, type Middleware } from '@floating-ui/dom';
     import { fade } from 'svelte/transition';
 
     let open = $state(false);
@@ -18,7 +18,7 @@
         engineOptions: {
             placement: 'top',
             strategy: 'absolute',
-            whileElementsMounted: autoUpdate,
+            autoUpdate: true,
             get middleware(): Array<Middleware | undefined | null | false> {
                 return [
                     offset(30), //,
