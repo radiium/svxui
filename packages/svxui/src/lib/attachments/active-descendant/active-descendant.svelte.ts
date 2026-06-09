@@ -1,5 +1,5 @@
 import { kbd } from '$lib/internals/kbd.js';
-import { useId } from '$lib/utilities/id/id.svelte.js';
+import { useId } from '$lib/utilities/use-id/use-id.svelte.js';
 import { flushSync } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { buildActiveDescendantOptions } from './internals/build-active-descendant-options.js';

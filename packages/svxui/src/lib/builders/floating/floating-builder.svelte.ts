@@ -2,7 +2,7 @@ import { clickOutside } from '$lib/attachments/click-outside/index.js';
 import { focusTrap } from '$lib/attachments/focus-trap/index.js';
 import { getHtmlElement } from '$lib/internals/elements.js';
 import { kbd } from '$lib/internals/kbd.js';
-import { FloatingEngine, type FloatingEngineOptions } from '$lib/utilities/floating-engine/index.js';
+import { useFloating, type FloatingOptions } from '$lib/utilities/use-floating/index.js';
 import { useId } from '$lib/utilities/use-id/index.js';
 import { flushSync } from 'svelte';
 import { createAttachmentKey } from 'svelte/attachments';
@@ -29,12 +29,12 @@ export class FloatingBuilder {
     /**
      * Floating positioning engine instance
      */
-    #engine: FloatingEngine;
+    #engine: ReturnType<typeof useFloating>;
 
     /**
      * Reactive engine configuration
      */
-    #engineOptions: FloatingEngineOptions = $derived.by(() => this.#options.engineOptions ?? {});
+    #engineOptions: FloatingOptions = $derived.by(() => this.#options.engineOptions ?? {});
 
     /**
      * Resolved ARIA pattern attributes (tooltip or popover)
@@ -55,7 +55,7 @@ export class FloatingBuilder {
 
     constructor(options: FloatingBuilderOptions) {
         this.#options = options;
-        this.#engine = new FloatingEngine(this.#engineOptions);
+        this.#engine = useFloating(this.#engineOptions);
     }
 
     /**

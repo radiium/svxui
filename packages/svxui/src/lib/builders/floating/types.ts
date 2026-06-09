@@ -1,8 +1,4 @@
-import type {
-    FloatingAlignment,
-    FloatingEngineOptions,
-    FloatingSide
-} from '$lib/utilities/floating-engine/types.js';
+import type { FloatingAlignment, FloatingOptions, FloatingSide } from '$lib/utilities/use-floating/types.js';
 
 export type FloatingBuilderOptions = {
     /**
@@ -16,7 +12,7 @@ export type FloatingBuilderOptions = {
     /**
      * Configuration options for the floating positioning engine
      */
-    engineOptions?: FloatingEngineOptions | undefined;
+    engineOptions?: FloatingOptions | undefined;
     /**
      * Element to focus when the floating content opens
      */

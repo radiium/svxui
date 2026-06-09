@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { useId } from './id.svelte.js';
+import { useId } from './use-id.svelte.js';
 
 describe('useId', () => {
     describe('output format', () => {

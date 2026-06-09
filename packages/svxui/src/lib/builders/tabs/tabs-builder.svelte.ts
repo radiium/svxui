@@ -28,9 +28,7 @@ export class TabsBuilder<Value> {
     #selection!: SelectionState<Value, false>;
     #attachmentKey = createAttachmentKey();
 
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     #valueToTriggerId = new Map<Value, string>();
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     #valueToContentId = new Map<Value, string>();
 
     /**

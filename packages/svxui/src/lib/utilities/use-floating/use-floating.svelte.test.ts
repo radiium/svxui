@@ -2,7 +2,7 @@ import { flushSync } from 'svelte';
 import { beforeEach, describe, vi } from 'vitest';
 import { expect } from 'vitest';
 import { itWithEffect } from '../../../tests/util.svelte.js';
-import { useFloating } from './floating.svelte.js';
+import { useFloating } from './use-floating.svelte.js';
 
 vi.mock('@floating-ui/dom', () => ({
     computePosition: vi.fn().mockResolvedValue({

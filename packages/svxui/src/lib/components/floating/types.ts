@@ -1,5 +1,5 @@
 import type { Color, FloatingPlacement, Radius } from '$lib/shared.types.js';
-import type { FloatingState } from '$lib/utilities/floating/types.js';
+import type { FloatingState } from '$lib/utilities/use-floating/types.js';
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, SVGAttributes } from 'svelte/elements';
 

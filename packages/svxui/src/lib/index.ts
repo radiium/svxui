@@ -53,12 +53,12 @@ export * from './layouts/switcher/index.js';
 // Utilities
 export * from './utilities/clipboard/index.js';
 export * from './utilities/context/index.js';
-export * from './utilities/floating/index.js';
-export * from './utilities/id/index.js';
 export * from './utilities/keyboard-state/index.js';
 export * from './utilities/persisted-state/index.js';
 export * from './utilities/selection-state/index.js';
 export * from './utilities/sync-state/index.js';
+export * from './utilities/use-floating/index.js';
+export * from './utilities/use-id/index.js';
 
 // Shared
 export type * from './extensible.types.d.js';
