@@ -17,9 +17,9 @@ export type DialogProps = Omit<HTMLAttributes<HTMLDivElement>, 'open' | 'childre
      */
     open?: boolean;
     /**
-     * Callback when dialog is closed
+     * Called when the open state changes.
      */
-    onClose?: (reason?: 'escape' | 'backdrop') => void;
+    onOpenChange?: (open: boolean) => void;
     /**
      * Manage dialog layout
      *  - 'fixed'      => Centered in viewport, overflow hidden
@@ -30,15 +30,15 @@ export type DialogProps = Omit<HTMLAttributes<HTMLDivElement>, 'open' | 'childre
     /**
      * Close dialog on backdrop click
      */
-    closeOnBackdropClick?: boolean;
+    closeOnOutsideClick?: boolean;
     /**
      * Close dialog on escape key
      */
     closeOnEscape?: boolean;
     /**
-     * Trap focus inside dialog content
+     * Mark as modal dialog: enables focus trap and `aria-modal`
      */
-    focusTrap?: boolean;
+    modal?: boolean;
     /**
      * Lock body scroll when open
      */

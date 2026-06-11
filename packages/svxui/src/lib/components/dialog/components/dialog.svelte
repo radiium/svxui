@@ -1,7 +1,5 @@
 <script lang="ts">
-    import { scrolllock } from '$lib/attachments/scrolllock/index.js';
-    import { DialogBuilder } from '$lib/builders/dialog/index.js';
-    import { onDestroy } from 'svelte';
+    import { useDialog } from '$lib/builders/experimental/dialog/index.js';
     import { cubicOut } from 'svelte/easing';
     import { fade, scale } from 'svelte/transition';
     import type { DialogProps } from '../types.js';
@@ -9,12 +7,12 @@
     let {
         ref = $bindable(),
         open = $bindable(),
-        onClose,
+        onOpenChange,
         layout = 'fixed',
-        closeOnBackdropClick = true,
+        closeOnOutsideClick = true,
         closeOnEscape = true,
         lockScroll = true,
-        focusTrap = true,
+        modal = true,
         blurBackdrop = false,
         keepMounted = false,
         transitionDelay = 0,
@@ -23,44 +21,27 @@
         ...rest
     }: DialogProps = $props();
 
-    const dialog = new DialogBuilder({
+    const dialog = useDialog({
         get open() {
             return open;
         },
-        set open(newOpen) {
-            open = newOpen;
+        set open(next) {
+            open = next;
         },
-        get onClose() {
-            return onClose;
+        get onOpenChange() {
+            return onOpenChange;
         },
-        get closeOnBackdropClick() {
-            return closeOnBackdropClick;
+        get closeOnOutsideClick() {
+            return closeOnOutsideClick;
         },
         get closeOnEscape() {
             return closeOnEscape;
         },
-        get focusTrap() {
-            return focusTrap;
-        }
-    });
-    onDestroy(() => dialog.destroy());
-
-    let lockScrollEnabled = $derived(dialog.active && dialog.open && lockScroll);
-    let previouslyFocusedElement: HTMLElement | null = null;
-
-    $effect(() => {
-        if (dialog.open) {
-            previouslyFocusedElement = document.activeElement as HTMLElement;
-            if (focusTrap) {
-                requestAnimationFrame(() => {
-                    ref?.focus({ preventScroll: true });
-                });
-            }
-        } else {
-            requestAnimationFrame(() => {
-                previouslyFocusedElement?.focus();
-                previouslyFocusedElement = null;
-            });
+        get lockScroll() {
+            return lockScroll;
+        },
+        get modal() {
+            return modal;
         }
     });
 
@@ -88,27 +69,24 @@
     ]);
 </script>
 
-<svelte:body {@attach scrolllock({ enabled: lockScrollEnabled })} />
-
 {#if keepMounted}
     <div
-        {...dialog.backdropAttrs}
+        {...dialog.backdrop}
         class={backdropCssClass}
-        style:--z-index={dialog.index + 1}
+        style:--z-index={dialog.stackIndex + 1}
         style:--transitionDelay={transitionDelay + 'ms'}
         style:--transitionDuration={transitionDuration + 'ms'}
     >
-        <div {...dialog.contentAttrs} {...rest} bind:this={ref} class={dialogCssClass}>
+        <div {...dialog.content} {...rest} bind:this={ref} class={dialogCssClass}>
             {@render children?.()}
         </div>
     </div>
 {:else}
-    <!--  -->
     {#if dialog.open}
         <div
-            {...dialog.backdropAttrs}
+            {...dialog.backdrop}
             class={backdropCssClass}
-            style:--z-index={dialog.index + 1}
+            style:--z-index={dialog.stackIndex + 1}
             transition:fade={{
                 delay: transitionDelay,
                 duration: transitionDuration,
@@ -116,7 +94,7 @@
             }}
         >
             <div
-                {...dialog.contentAttrs}
+                {...dialog.content}
                 {...rest}
                 bind:this={ref}
                 class={dialogCssClass}

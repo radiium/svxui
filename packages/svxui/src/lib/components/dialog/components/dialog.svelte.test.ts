@@ -114,32 +114,32 @@ describe('Dialog component', () => {
             expect(backdrop?.classList.contains('dialog-blurbackdrop')).toBe(false);
         });
 
-        test('closes dialog on backdrop click when closeOnBackdropClick is true', async () => {
-            const onClose = vi.fn();
+        test('closes dialog on backdrop click when closeOnOutsideClick is true', async () => {
+            const onOpenChange = vi.fn();
             const { container } = renderWithWrapper(Dialog, {
                 open: true,
-                closeOnBackdropClick: true,
-                onClose
+                closeOnOutsideClick: true,
+                onOpenChange
             });
             const backdrop = container.querySelector('.dialog-backdrop') as HTMLElement;
 
             await userEvent.click(backdrop);
 
-            expect(onClose).toHaveBeenCalledOnce();
+            expect(onOpenChange).toHaveBeenCalledOnce();
         });
 
-        test('does not close dialog on backdrop click when closeOnBackdropClick is false', async () => {
-            const onClose = vi.fn();
+        test('does not close dialog on backdrop click when closeOnOutsideClick is false', async () => {
+            const onOpenChange = vi.fn();
             const { container } = renderWithWrapper(Dialog, {
                 open: true,
-                closeOnBackdropClick: false,
-                onClose
+                closeOnOutsideClick: false,
+                onOpenChange
             });
             const backdrop = container.querySelector('.dialog-backdrop') as HTMLElement;
 
             await userEvent.click(backdrop);
 
-            expect(onClose).not.toHaveBeenCalled();
+            expect(onOpenChange).not.toHaveBeenCalled();
         });
     });
 
@@ -149,29 +149,29 @@ describe('Dialog component', () => {
 
     describe('Keyboard interactions', () => {
         test('closes dialog on Escape key when closeOnEscape is true', async () => {
-            const onClose = vi.fn();
+            const onOpenChange = vi.fn();
             renderWithWrapper(Dialog, {
                 open: true,
                 closeOnEscape: true,
-                onClose
+                onOpenChange
             });
 
             await userEvent.keyboard('{Escape}');
 
-            expect(onClose).toHaveBeenCalledOnce();
+            expect(onOpenChange).toHaveBeenCalledOnce();
         });
 
         test('does not close dialog on Escape key when closeOnEscape is false', async () => {
-            const onClose = vi.fn();
+            const onOpenChange = vi.fn();
             renderWithWrapper(Dialog, {
                 open: true,
                 closeOnEscape: false,
-                onClose
+                onOpenChange
             });
 
             await userEvent.keyboard('{Escape}');
 
-            expect(onClose).not.toHaveBeenCalled();
+            expect(onOpenChange).not.toHaveBeenCalled();
         });
     });
 
