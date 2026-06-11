@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useAccordion } from '$lib/builders/experimental/accordion/accordion-builder.svelte';
+    import { useAccordion } from '$lib/builders/experimental/accordion/index.js';
     import Button from '$lib/components/button/components/button.svelte';
     import Flex from '$lib/layouts/flex/components/flex.svelte';
     import { slide } from 'svelte/transition';

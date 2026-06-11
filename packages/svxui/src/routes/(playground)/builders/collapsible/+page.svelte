@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useCollapsible } from '$lib/builders/experimental/collapsible/collapsible-builder.svelte';
+    import { useCollapsible } from '$lib/builders/experimental/collapsible/index.js';
     import Button from '$lib/components/button/components/button.svelte';
     import Flex from '$lib/layouts/flex/components/flex.svelte';
     import { slide } from 'svelte/transition';

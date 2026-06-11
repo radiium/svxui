@@ -1,6 +1,7 @@
 <script lang="ts">
-    import { useTabs } from '$lib/builders/experimental/tabs/tabs-builder.svelte';
+    import { useTabs } from '$lib/builders/experimental/tabs/index.js';
     import Button from '$lib/components/button/components/button.svelte';
+    import Panel from '$lib/components/panel/components/panel.svelte';
     import Flex from '$lib/layouts/flex/components/flex.svelte';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import Playground from '../../controls/Playground.svelte';
@@ -40,19 +41,30 @@
         <ControlCheckbox label="activateOnFocus" bind:checked={activateOnFocus} />
     {/snippet}
 
-    <Flex direction="column" gap="4" {...tabs.root}>
-        <Flex direction="row" gap="2" {...tabs.triggerlist}>
-            {#each items as { value, label, disabled } (value)}
-                {@const trigger = tabs.trigger(value, { disabled })}
-                <Button size="3" variant="outline" {...trigger}>{label}</Button>
+    <Panel variant="solid" p="2" radius="large">
+        <Flex direction="column" gap="4" {...tabs.root}>
+            <Panel variant="surface" p="1">
+                <Flex direction="row" gap="1" {...tabs.triggerlist}>
+                    {#each items as { value, label, disabled } (value)}
+                        {@const trigger = tabs.trigger(value, { disabled })}
+                        <Button
+                            size="2"
+                            radius="medium"
+                            variant={tabs.isActive(value) ? 'soft' : 'clear'}
+                            {...trigger}
+                        >
+                            {label}
+                        </Button>
+                    {/each}
+                </Flex>
+            </Panel>
+
+            {#each items as { value, label } (value)}
+                {#if tabs.isActive(value)}
+                    {@const content = tabs.content(value, { disabled })}
+                    <div {...content}>{label} content</div>
+                {/if}
             {/each}
         </Flex>
-
-        {#each items as { value, label } (value)}
-            {#if tabs.isActive(value)}
-                {@const content = tabs.content(value, { disabled })}
-                <div {...content}>{label} content</div>
-            {/if}
-        {/each}
-    </Flex>
+    </Panel>
 </Playground>

@@ -7,8 +7,10 @@
 
     const items = ['1', '2', '3', '4'];
 
-    const props: AccordionProps<string, boolean> = $state({
+    const props: AccordionProps<boolean> = $state({
         multiple: false,
+        loop: false,
+        collapsible: false,
         disabled: false,
         value: undefined
     });
@@ -42,28 +44,24 @@
     {#snippet controls()}
         <ControlCheckbox label="disabled" bind:checked={props.disabled} />
         <ControlCheckbox label="multiple" bind:checked={props.multiple} />
+        <ControlCheckbox label="loop" bind:checked={props.loop} />
+        <ControlCheckbox label="collapsible" bind:checked={props.collapsible} />
         <ControlButton onclick={() => selectValue()}>select value (controlled)</ControlButton>
     {/snippet}
 
     <Accordion {...props} bind:value={props.value}>
         {#snippet children(accordion)}
             <Panel variant="clear" outline p="0" fullWidth style="max-width: 300px;">
-                <Flex justify="start" direction="column" {...accordion.rootAttrs}>
+                <Flex justify="start" direction="column" {...accordion.root}>
                     {#each items as value, i (value)}
-                        {@const item = accordion.getItem(value)}
+                        {const item = accordion.item(value)}
                         <!-- Item -->
-                        <Flex justify="start" direction="column" {...item.itemAttrs}>
+                        <Flex justify="start" direction="column" {...item.item}>
                             <!-- Heading -->
-                            <Flex
-                                as="header"
-                                justify="between"
-                                align="center"
-                                class="p-4"
-                                {...item.headingAttrs}
-                            >
+                            <Flex as="header" justify="between" align="center" class="p-4">
                                 <Text disabled={item.disabled}>Title {value}</Text>
                                 <!-- Trigger -->
-                                <Button size="1" variant="soft" {...item.triggerAttrs}>
+                                <Button size="1" variant="soft" {...item.trigger}>
                                     {item.expanded ? 'close' : 'open'}
                                 </Button>
                             </Flex>
@@ -73,7 +71,7 @@
                                 <div
                                     transition:slide={{ duration: 150 }}
                                     style="padding: var(--space-4)"
-                                    {...item.contentAttrs}
+                                    {...item.content}
                                 >
                                     Content {value}
                                 </div>

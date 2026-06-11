@@ -60,9 +60,13 @@
                 'accordion', //
                 'collapsible',
                 'combobox',
+                'dialog',
+                'dropdown-menu',
+                'popover',
                 'tabs',
                 'toggle',
                 'toggle-group',
+                'tooltip',
                 'experimental'
             ]
         },
@@ -208,6 +212,7 @@
         width: 100vw;
         max-width: 100vw;
         height: 100vh;
+        overflow: hidden;
 
         header {
             grid-area: 1 / 1 / 2 / 3;
@@ -276,6 +281,7 @@
             grid-area: 2 / 2 / 3 / 3;
             padding: var(--space-6);
             width: calc(100vw - 250px);
+            overflow: auto;
         }
     }
 </style>

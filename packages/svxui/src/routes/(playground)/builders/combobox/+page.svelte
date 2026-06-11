@@ -1,12 +1,6 @@
 <script lang="ts">
-    import { useCombobox } from '$lib/builders/experimental/combobox/combobox-builder.svelte';
-    import Badge from '$lib/components/badge/components/badge.svelte';
-    import Button from '$lib/components/button/components/button.svelte';
-    import Input from '$lib/components/input/components/input.svelte';
-    import Panel from '$lib/components/panel/components/panel.svelte';
-    import Portal from '$lib/components/portal/components/portal.svelte';
-    import Text from '$lib/components/text/components/text.svelte';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { useCombobox } from '$lib/builders/experimental2/combobox/index.js';
+    import { Badge, Button, Flex, Input, Panel, Portal, Text } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import Playground from '../../controls/Playground.svelte';
 
@@ -111,20 +105,20 @@
                             {:else}
                                 {#each filtered as { value, label, disabled } (value)}
                                     {@const item = combobox.item(value, { disabled })}
-                                    {@const selected = combobox.isSelectedItem(value)}
-                                    {@const active = combobox.isActive(value)}
+                                    {@const selected = combobox.isSelected(value)}
+                                    {@const highlight = combobox.isHighlighted(value)}
 
                                     <Button
                                         size="4"
                                         fullWidth
                                         variant={selected ? 'soft' : 'clear'}
-                                        highlight={active}
+                                        {highlight}
                                         {disabled}
                                         {...item}
                                     >
                                         <Flex align="center" justify="between" width="100%">
                                             <span>{label}</span>
-                                            {#if combobox.isSelectedItem(value)}
+                                            {#if selected}
                                                 <span>✓</span>
                                             {/if}
                                         </Flex>
