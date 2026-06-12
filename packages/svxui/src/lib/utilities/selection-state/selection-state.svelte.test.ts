@@ -4,7 +4,7 @@ import { SelectionState } from './selection-state.svelte.js';
 describe('Selection – single mode', () => {
     it('initializes with a single value', () => {
         const selection = new SelectionState<string, false>({
-            value: 'a',
+            default: 'a',
             multiple: false
         });
 
@@ -15,15 +15,15 @@ describe('Selection – single mode', () => {
     });
 
     it('handles null and undefined values', () => {
-        const selectionNull = new SelectionState<string, false>({ value: null });
-        const selectionUndefined = new SelectionState<string, false>({ value: undefined });
+        const selectionNull = new SelectionState<string, false>({ default: null });
+        const selectionUndefined = new SelectionState<string, false>({ default: undefined });
 
         expect(selectionNull.count).toBe(0);
         expect(selectionUndefined.count).toBe(0);
     });
 
     it('select replaces the current value', () => {
-        const selection = new SelectionState<string, false>({ value: null });
+        const selection = new SelectionState<string, false>({ default: null });
 
         selection.select('a');
 
@@ -31,8 +31,8 @@ describe('Selection – single mode', () => {
         expect(selection.has('a')).toBe(true);
     });
 
-    it('deselect sets value to null if item is selected', () => {
-        const selection = new SelectionState<string, false>({ value: 'a' });
+    it('deselect clears the value if item is selected', () => {
+        const selection = new SelectionState<string, false>({ default: 'a' });
 
         selection.deselect('a');
 
@@ -41,7 +41,7 @@ describe('Selection – single mode', () => {
     });
 
     it('toggle selects and then deselects an item', () => {
-        const selection = new SelectionState<string, false>({ value: null });
+        const selection = new SelectionState<string, false>({ default: null });
 
         selection.toggle('a');
         expect(selection.has('a')).toBe(true);
@@ -50,8 +50,8 @@ describe('Selection – single mode', () => {
         expect(selection.has('a')).toBe(false);
     });
 
-    it('clear resets the value to null', () => {
-        const selection = new SelectionState<string, false>({ value: 'a' });
+    it('clear resets the value to undefined', () => {
+        const selection = new SelectionState<string, false>({ default: 'a' });
 
         selection.clear();
 
@@ -62,7 +62,7 @@ describe('Selection – single mode', () => {
 describe('Selection – multiple mode', () => {
     it('initializes with an array of values', () => {
         const selection = new SelectionState<string, true>({
-            value: ['a', 'b'],
+            default: ['a', 'b'],
             multiple: true
         });
 
@@ -74,7 +74,7 @@ describe('Selection – multiple mode', () => {
 
     it('select adds a unique item', () => {
         const selection = new SelectionState<string, true>({
-            value: ['a'],
+            default: ['a'],
             multiple: true
         });
 
@@ -88,7 +88,7 @@ describe('Selection – multiple mode', () => {
 
     it('deselect removes only the targeted item', () => {
         const selection = new SelectionState<string, true>({
-            value: ['a', 'b', 'c'],
+            default: ['a', 'b', 'c'],
             multiple: true
         });
 
@@ -102,7 +102,7 @@ describe('Selection – multiple mode', () => {
 
     it('toggle adds and then removes an item', () => {
         const selection = new SelectionState<string, true>({
-            value: [],
+            default: [],
             multiple: true
         });
 
@@ -116,7 +116,7 @@ describe('Selection – multiple mode', () => {
 
     it('clear empties the array', () => {
         const selection = new SelectionState<string, true>({
-            value: ['a', 'b'],
+            default: ['a', 'b'],
             multiple: true
         });
 
@@ -129,7 +129,7 @@ describe('Selection – multiple mode', () => {
 describe('Selection – edge cases', () => {
     it('returns count = 0 when multiple=true and value is undefined', () => {
         const selection = new SelectionState<string, true>({
-            value: undefined,
+            default: undefined,
             multiple: true
         });
 
@@ -138,7 +138,7 @@ describe('Selection – edge cases', () => {
 
     it('has returns false when value is not an array in multiple mode', () => {
         const selection = new SelectionState<string, true>({
-            value: null,
+            default: null,
             multiple: true
         });
 
