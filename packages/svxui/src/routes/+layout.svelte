@@ -62,9 +62,9 @@
                 'combobox',
                 'dialog',
                 'dropdown-menu',
+                'input-number',
                 'popover',
                 'tabs',
-                'toggle',
                 'toggle-group',
                 'tooltip',
                 'experimental'

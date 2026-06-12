@@ -17,8 +17,8 @@
     let loop = $state(false);
 
     const group = useToggleGroup({
-        get type() {
-            return multiple ? 'multiple' : 'single';
+        get multiple() {
+            return multiple;
         },
         get disabled() {
             return disabled;

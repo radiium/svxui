@@ -6,7 +6,7 @@
 
     const items = ['1', '2', '3', '4'];
 
-    const props: TabsProps<string> = $state({
+    const props: TabsProps = $state({
         disabled: false,
         loop: false,
         activateOnFocus: false,
@@ -40,20 +40,20 @@
 
     <Tabs {...props} bind:value={props.value}>
         {#snippet children(tabs)}
-            <Flex justify="start" direction="column" gap="3" {...tabs.rootAttrs}>
-                <Flex justify="start" gap="2" {...tabs.triggerListAttrs}>
+            <Flex justify="start" direction="column" gap="3" {...tabs.root}>
+                <Flex justify="start" gap="2" {...tabs.triggerlist}>
                     {#each items as option, i (i)}
-                        {@const trigger = tabs.getTrigger(option)}
-                        <Button {...trigger.attrs} variant={trigger.active ? 'solid' : 'outline'}>
+                        {@const trigger = tabs.trigger(option)}
+                        <Button {...trigger} variant={tabs.isActive(option) ? 'solid' : 'outline'}>
                             Trigger {option}
                         </Button>
                     {/each}
                 </Flex>
                 {#each items as option, i (i)}
-                    {@const content = tabs.getContent(option)}
+                    {@const content = tabs.content(option)}
 
-                    {#if content.active}
-                        <Panel variant="clear" outline {...content.attrs}>
+                    {#if tabs.isActive(option)}
+                        <Panel variant="clear" outline {...content}>
                             <Flex justify="start" direction="column">
                                 Content {option}
                             </Flex>
