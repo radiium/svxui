@@ -1,13 +1,13 @@
-import type { TabsBuilder, TabsBuilderOptions } from '$lib/builders/tabs/index.js';
+import type { TabsOptions, TabsReturn } from '$lib/builders/experimental/tabs';
 import type { Snippet } from 'svelte';
 
 /**
- * Props for the `<Tabs>` component, extending `TabsBuilderOptions`.
+ * Props for the `<Tabs>` component, extending `TabsOptions`.
  */
-export type TabsProps<Value> = TabsBuilderOptions<Value> & {
+export type TabsProps = TabsOptions & {
     /**
      * Tab content to render
-     * The snippet receives the TabsBuilder instance as parameter.
+     * The snippet receives the useTabs instance as parameter.
      */
-    children?: Snippet<[TabsBuilder<Value>]>;
+    children?: Snippet<[TabsReturn]>;
 };

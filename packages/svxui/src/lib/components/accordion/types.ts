@@ -1,13 +1,13 @@
-import type { AccordionBuilder, AccordionBuilderOptions } from '$lib/builders/accordion/index.js';
+import type { AccordionOptions, AccordionReturn } from '$lib/builders/experimental/accordion';
 import type { Snippet } from 'svelte';
 
 /**
- * Props for the `<Accordion>` component, extending `AccordionBuilderOptions`.
+ * Props for the `<Accordion>` component, extending `AccordionOptions`.
  */
-export type AccordionProps<Value, Multiple extends boolean> = AccordionBuilderOptions<Value, Multiple> & {
+export type AccordionProps<Multiple extends boolean> = AccordionOptions<Multiple> & {
     /**
      * Accordion content to render.
-     * The snippet receives the AccordionBuilder instance as parameter.
+     * The snippet receives the useAccordion instance as parameter.
      */
-    children?: Snippet<[AccordionBuilder<Value, Multiple>]>;
+    children?: Snippet<[AccordionReturn<Multiple>]>;
 };

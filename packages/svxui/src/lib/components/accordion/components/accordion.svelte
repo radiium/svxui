@@ -1,26 +1,40 @@
-<script lang="ts" generics="Value, Multiple extends boolean">
-    import { AccordionBuilder } from '$lib/builders/accordion/index.js';
+<script lang="ts" generics="Multiple extends boolean">
+    import { useAccordion } from '$lib/builders/experimental/accordion/accordion.svelte.js';
     import type { AccordionProps } from '../types.js';
 
     let {
         value = $bindable(),
         onValueChange,
-        multiple = false as Multiple,
-        disabled = false,
-        orientation = 'vertical',
+        defaultValue,
+        multiple,
+        disabled,
+        orientation,
+        collapsible,
+        loop,
         children
-    }: AccordionProps<Value, Multiple> = $props();
+    }: AccordionProps<Multiple> = $props();
 
-    const accordion = new AccordionBuilder<Value, Multiple>({
+    const accordion = useAccordion<Multiple>({
         get value() {
             return value;
         },
         set value(newValue) {
             value = newValue;
-            onValueChange?.(newValue);
+        },
+        get onValueChange() {
+            return onValueChange;
         },
         get multiple() {
             return multiple;
+        },
+        get defaultValue() {
+            return defaultValue;
+        },
+        get collapsible() {
+            return collapsible;
+        },
+        get loop() {
+            return loop;
         },
         get disabled() {
             return disabled;

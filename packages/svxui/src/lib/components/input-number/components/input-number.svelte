@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { InputNumberBuilder } from '$lib/builders/input-number/input-number-builder.svelte.js';
+    import { useInputNumber } from '$lib/builders/experimental/input-number/input-number.svelte.js';
     import { Button } from '../../button/index.js';
     import { InputGroup } from '../../input-group/index.js';
     import { Input } from '../../input/index.js';
@@ -25,7 +25,7 @@
         ...rest
     }: InputNumberProps = $props();
 
-    const inputNumber = new InputNumberBuilder({
+    const inputNumber = useInputNumber({
         get value() {
             return value;
         },
@@ -62,7 +62,7 @@
 </script>
 
 <InputGroup {...rest} class={cssClass} aria-disabled={disabled ? 'true' : undefined} bind:ref>
-    <Button {...inputNumber.decrementAttrs} {variant} {size} {radius} {color} {disabled} iconOnly>-</Button>
+    <Button {...inputNumber.decrementButton} {variant} {size} {radius} {color} {disabled} iconOnly>-</Button>
     <Input
         inputmode="numeric"
         class="input-number-in-group"
@@ -74,7 +74,7 @@
         {disabled}
         {required}
         {readonly}
-        {...inputNumber.inputAttrs}
+        {...inputNumber.input}
     />
-    <Button {...inputNumber.incrementAttrs} {variant} {size} {radius} {color} {disabled} iconOnly>+</Button>
+    <Button {...inputNumber.incrementButton} {variant} {size} {radius} {color} {disabled} iconOnly>+</Button>
 </InputGroup>

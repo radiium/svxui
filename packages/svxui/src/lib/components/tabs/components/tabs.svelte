@@ -1,24 +1,26 @@
-<script lang="ts" generics="Value">
-    import { TabsBuilder } from '$lib/builders/tabs/index.js';
+<script lang="ts">
+    import { useTabs } from '$lib/builders/experimental/tabs/tabs.svelte.js';
     import type { TabsProps } from '../types.js';
 
     let {
         value = $bindable(),
         onValueChange = undefined,
-        disabled = false,
-        orientation = 'horizontal',
-        activateOnFocus = false,
-        loop = false,
+        disabled,
+        orientation,
+        activateOnFocus,
+        loop,
         children
-    }: TabsProps<Value> = $props();
+    }: TabsProps = $props();
 
-    const tabs = new TabsBuilder<Value>({
+    const tabs = useTabs({
         get value() {
-            return value as Value;
+            return value;
         },
-        set value(newValue: Value) {
+        set value(newValue) {
             value = newValue;
-            onValueChange?.(newValue);
+        },
+        get onValueChange() {
+            return onValueChange;
         },
         get disabled() {
             return disabled;
