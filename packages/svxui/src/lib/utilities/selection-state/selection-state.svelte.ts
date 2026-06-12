@@ -13,22 +13,20 @@ export class SelectionState<Value, Multiple extends boolean> {
     constructor(opts: SelectionStateOptions<Value, Multiple>) {
         this.#opts = opts;
         this.#state = new SyncState<SelectionStateValue<Value, Multiple>>({
-            default: opts.defaultValue,
-            ...('value' in opts && {
-                get: () => opts.value,
-                set: (next) => (opts.value = next)
-            }),
-            onChange: opts.onValueChange
+            default: opts.default,
+            get: opts.get,
+            set: opts.set,
+            onChange: opts.onChange
         });
         this.#isEqual = opts.compare ?? ((a, b) => a === b);
     }
 
     /**
-     * Current selection value. Reads from external value when controlled.
+     * Current selection value. Reads from the external getter when controlled, from internal state otherwise.
+     * On write, delegates to the external setter when controlled, or updates internal state.
+     * `onChange` is always called after every write.
      */
     get value(): SelectionStateValue<Value, Multiple> {
-        // When `multiple` changes, coerce the current value to the correct type:
-        // array for multiple mode, undefined for single mode.
         const raw = this.#state.current;
 
         if (this.multiple && !Array.isArray(raw)) {
@@ -40,15 +38,12 @@ export class SelectionState<Value, Multiple extends boolean> {
         return raw;
     }
 
-    /**
-     * Set the current selection, delegating to the controlled setter when applicable.
-     */
     set value(val: SelectionStateValue<Value, Multiple>) {
         this.#state.current = val;
     }
 
     /**
-     * Whether multiple items can be selected simultaneously
+     * Whether multiple items can be selected simultaneously.
      */
     get multiple(): Multiple {
         return (this.#opts.multiple ?? false) as Multiple;

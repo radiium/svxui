@@ -127,12 +127,9 @@ export class DialogBuilder {
             [`data-${DIALOG_CONTENT_KEY}`]: '',
             'data-state': this.open ? 'open' : 'closed',
             // Attachments
-            [this.#contentAttachmentKey]:
-                this.#active && this.open && this.#options.focusTrap
-                    ? focusTrap({
-                          enabled: this.#active && this.open && this.#options.focusTrap
-                      })
-                    : undefined
+            [this.#contentAttachmentKey]: focusTrap({
+                enabled: this.#active && this.open && this.#options.focusTrap
+            })
         } as const;
     }
 

@@ -35,13 +35,11 @@ export class AccordionBuilder<Value, Multiple extends boolean> {
         this.#options = options;
 
         this.#selection = new SelectionState<Value, Multiple>({
-            get value() {
-                return options.value;
-            },
-            set value(newValue) {
+            get: () => options.value,
+            set: (newValue) => {
                 options.value = newValue;
             },
-            get onValueChange() {
+            get onChange() {
                 return options.onValueChange;
             },
             get multiple() {

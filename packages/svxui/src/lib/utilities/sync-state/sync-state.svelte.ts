@@ -5,14 +5,14 @@ import type { SyncStateOptions } from './types';
  * In controlled mode, reads and writes delegate to external `get`/`set` functions.
  * In uncontrolled mode, state is managed internally.
  */
-export class SyncState<T> {
+export class SyncState<Value> {
     #isControlled: boolean;
-    #internalValue = $state<T>();
-    #get: (() => T) | undefined;
-    #set: ((next: T) => void) | undefined;
-    #onChange?: (next: T) => void;
+    #internalValue = $state<Value>();
+    #get: (() => Value) | undefined;
+    #set: ((next: Value) => void) | undefined;
+    #onChange?: (next: Value) => void;
 
-    constructor(opts: SyncStateOptions<T>) {
+    constructor(opts: SyncStateOptions<Value>) {
         this.#isControlled = 'get' in opts && 'set' in opts;
         this.#internalValue = opts.default;
         this.#get = opts.get;
@@ -28,7 +28,7 @@ export class SyncState<T> {
     get current() {
         return this.#isControlled && this.#get //
             ? this.#get()
-            : (this.#internalValue as T);
+            : (this.#internalValue as Value);
     }
 
     set current(next) {

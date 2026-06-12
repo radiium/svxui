@@ -7,28 +7,34 @@ export type SelectionStateValue<Value, Multiple extends boolean = true> =
     | undefined;
 
 /**
- * Selection state options including the value state to manage single or multiple selection
+ * Options for configuring a `SelectionState` instance.
+ * Provide both `get` and `set` to enable controlled mode.
  */
 export type SelectionStateOptions<Value, Multiple extends boolean> = {
     /**
-     * Default value
+     * Initial value for uncontrolled mode.
+     * In controlled mode, the external getter takes precedence.
      */
-    defaultValue?: SelectionStateValue<Value, Multiple>;
+    default?: SelectionStateValue<Value, Multiple>;
     /**
-     * Current controlled value
+     * External getter. Required alongside `set` to enable controlled mode.
      */
-    value?: SelectionStateValue<Value, Multiple>;
+    get?: () => SelectionStateValue<Value, Multiple>;
+    /**
+     * External setter. Required alongside `get` to enable controlled mode.
+     */
+    set?: (next: SelectionStateValue<Value, Multiple>) => void;
     /**
      * Whether multiple items can be selected simultaneously.
      */
     multiple?: Multiple;
     /**
-     * Callback called on value change
-     * @param newValue
+     * Callback called after every write, in both controlled and uncontrolled modes.
      */
-    onValueChange?: (newValue: SelectionStateValue<Value, Multiple>) => void;
+    onChange?: (newValue: SelectionStateValue<Value, Multiple>) => void;
     /**
-     * Determines equality between two values. Defaults to `===`
+     * Custom equality function used to compare values.
+     * @default (a, b) => a === b
      */
     compare?: (a: Value, b: Value) => boolean;
 };

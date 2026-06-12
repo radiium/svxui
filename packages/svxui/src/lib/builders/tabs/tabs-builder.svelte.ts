@@ -43,13 +43,11 @@ export class TabsBuilder<Value> {
         this.#options = options;
 
         this.#selection = new SelectionState<Value, false>({
-            get value() {
-                return options.value;
-            },
-            set value(newValue) {
+            get: () => options.value,
+            set: (newValue) => {
                 options.value = newValue;
             },
-            get onValueChange() {
+            get onChange() {
                 return options.onValueChange;
             },
             multiple: false
