@@ -1,5 +1,5 @@
-<script lang="ts" generics="Value, Multiple extends boolean">
-    import { ListboxBuilder } from '$lib/builders/listbox/index.js';
+<script lang="ts" generics="Multiple extends boolean">
+    import { useListbox } from '$lib/builders/listbox/listbox.svelte.js';
     import type { ListboxProps } from '../types.js';
 
     let {
@@ -10,11 +10,10 @@
         loop = false,
         activateOnFocus = false,
         orientation = 'vertical',
-        compare,
         children
-    }: ListboxProps<Value, Multiple> = $props();
+    }: ListboxProps<Multiple> = $props();
 
-    const listbox = new ListboxBuilder<Value, Multiple>({
+    const listbox = useListbox<Multiple>({
         get value() {
             return value;
         },
@@ -23,9 +22,6 @@
         },
         get onValueChange() {
             return onValueChange;
-        },
-        get compare() {
-            return compare;
         },
         get multiple() {
             return multiple;

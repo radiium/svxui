@@ -2,14 +2,11 @@ import { keydown } from '$lib/attachments/keydown/keydown.svelte.js';
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
 import { useFloating } from '$lib/utilities/use-floating/use-floating.svelte.js';
 import { arrow, flip, offset, shift } from '@floating-ui/dom';
-import { Anatomy } from '../shared/anatomy.svelte.js';
-import { combineAttachments } from '../shared/combine-attachment.js';
-import { overlayStack } from '../shared/overlay-stack.svelte.js';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
+import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
+import { overlayStack } from '$lib/internals/overlay-stack.svelte.js';
 import type { TooltipOptions, TooltipReturn } from './types.js';
 
-/**
- * Manages tooltip visibility triggered by hover and focus, with configurable delays and floating positioning.
- */
 export function useTooltip(opts: TooltipOptions = {}): TooltipReturn {
     const anatomy = new Anatomy('tooltip', ['trigger', 'content', 'arrow']);
     const triggerPart = anatomy.parts.trigger();
@@ -141,8 +138,6 @@ export function useTooltip(opts: TooltipOptions = {}): TooltipReturn {
 
         show,
         hide,
-
-        // ---- Anatomy ----
 
         get trigger() {
             return {

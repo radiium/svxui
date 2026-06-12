@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useInputNumber } from '$lib/builders/experimental/input-number/input-number.svelte.js';
+    import { useInputNumber } from '$lib/builders/input-number/input-number.svelte.js';
     import { Button } from '../../button/index.js';
     import { InputGroup } from '../../input-group/index.js';
     import { Input } from '../../input/index.js';

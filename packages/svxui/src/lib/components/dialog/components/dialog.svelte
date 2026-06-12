@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useDialog } from '$lib/builders/experimental/dialog/index.js';
+    import { useDialog } from '$lib/builders/dialog/dialog.svelte.js';
     import { cubicOut } from 'svelte/easing';
     import { fade, scale } from 'svelte/transition';
     import type { DialogProps } from '../types.js';

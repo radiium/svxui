@@ -1,4 +1,4 @@
-import type { TabsOptions, TabsReturn } from '$lib/builders/experimental/tabs';
+import type { TabsOptions, TabsReturn } from '$lib/builders/tabs/index.js';
 import type { Snippet } from 'svelte';
 
 /**

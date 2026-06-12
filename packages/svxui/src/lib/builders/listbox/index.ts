@@ -1,8 +1,2 @@
-export { ListboxBuilder } from './listbox-builder.svelte.js';
-export type {
-    ListboxBuilderOptions,
-    ListboxItem,
-    ListboxItemAttributes,
-    ListboxItemOptions,
-    ListboxRootAttributes
-} from './types.js';
+export { useListbox } from './listbox.svelte.js';
+export type { ListboxOptions, ListboxReturn } from './types.js';

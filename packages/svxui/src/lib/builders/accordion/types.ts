@@ -1,133 +1,116 @@
-import type { Orientation } from '$lib/shared.types.js';
-import type { SelectionStateOptions } from '$lib/utilities/selection-state/index.js';
+import type { Orientation } from '$lib/shared.types';
+import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
 
-export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-
-/**
- * Accordion builder options
- *
- * @template Value - Value of single or multiple selection.
- * @template Multiple - Boolean indicating if multiple selection is enabled.
- */
-export type AccordionBuilderOptions<Value, Multiple extends boolean> = SelectionStateOptions<
-    Value,
-    Multiple
-> & {
+export type AccordionOptions<Multiple extends boolean> = {
     /**
-     * Accordion orientation
+     * Controlled selection value.
+     */
+    value?: SelectionStateValue<string, Multiple>;
+    /**
+     * Called when the selection changes.
+     */
+    onValueChange?: (value: SelectionStateValue<string, Multiple>) => void;
+    /**
+     * Initial selection for uncontrolled usage.
+     */
+    defaultValue?: SelectionStateValue<string, Multiple>;
+    /**
+     * Allows multiple items to be expanded simultaneously.
+     * @default false
+     */
+    multiple?: Multiple;
+    /**
+     * Disables all accordion items.
+     * @default false
+     */
+    disabled?: boolean;
+    /**
+     * The orientation for keyboard navigation.
+     * @default 'vertical'
      */
     orientation?: Orientation;
     /**
-     * Accordion must be disabled or not
+     * Cycles keyboard navigation back to start/end.
+     * @default true
      */
-    disabled?: boolean;
+    loop?: boolean;
+    /**
+     * Allows the active item to be collapsed when clicked again.
+     * @default false
+     */
+    collapsible?: boolean;
 };
 
-/**
- * Accordion item customization
- */
-export type AccordionItemOptions = {
+export type AccordionItemReturn = {
     /**
-     * Custom accordion item id
-     */
-    id?: string;
-    /**
-     * Disable or not accordion item
-     */
-    disabled?: boolean;
-    /**
-     * Custom accordion item heading level
-     */
-    headingLevel?: AccordionHeadingLevel;
-};
-
-/**
- * Accordion item state
- */
-export type AccordionItem = {
-    /**
-     * Accordion item is expanded
+     * Whether this item is currently expanded.
      */
     readonly expanded: boolean;
     /**
-     * Accordion item is disabled
+     * Whether this item is disabled (own or inherited from root).
      */
     readonly disabled: boolean;
     /**
-     * Accordion item wrapper attributes
+     * Spread onto the item wrapper element.
      */
-    readonly itemAttrs: AccordionItemAttributes;
+    readonly item: Record<string, unknown>;
     /**
-     * Accordion item heading attributes
+     * Spread onto the trigger button element.
      */
-    readonly headingAttrs: AccordionHeadingAttributes;
+    readonly trigger: Record<string, unknown>;
     /**
-     * Accordion item trigger attributes
+     * Spread onto the content panel element.
      */
-    readonly triggerAttrs: AccordionTriggerAttributes;
+    readonly content: Record<string, unknown>;
+};
+
+export type AccordionReturn<Multiple extends boolean> = {
     /**
-     * Accordion item content attributes
+     * Current selection value.
      */
-    readonly contentAttrs: AccordionContentAttributes;
-};
-
-/**
- * HTML data-attributes written to the root wrapper element
- */
-export type AccordionRootAttributes = {
-    readonly id: string;
-    readonly tabindex: number;
-    readonly 'data-disabled': string | undefined;
-    readonly 'data-orientation': Orientation;
-};
-
-/**
- * HTML data-attributes written to the accordion item element
- */
-export type AccordionItemAttributes = {
-    readonly id: string;
-    readonly 'data-state': string;
-    readonly 'data-disabled'?: string;
-    readonly 'data-orientation': Orientation;
-};
-
-/**
- * HTML data-attributes written to the accordion heading element
- */
-export type AccordionHeadingAttributes = {
-    readonly id: string;
-    readonly 'data-state': string;
-    readonly 'data-disabled'?: string;
-    readonly 'data-orientation': Orientation;
-    readonly 'data-heading-level'?: AccordionHeadingLevel;
-    readonly 'aria-level'?: AccordionHeadingLevel;
-    readonly role: string;
-};
-
-/**
- * HTML data-attributes written to the accordion trigger element
- */
-export type AccordionTriggerAttributes = {
-    readonly id: string;
-    readonly tabindex: number;
+    value: SelectionStateValue<string, Multiple>;
+    /**
+     * Whether multiple items can be expanded simultaneously.
+     */
+    readonly multiple: Multiple;
+    /**
+     * Whether all items are disabled.
+     */
     readonly disabled: boolean;
-    readonly 'data-state': string;
-    readonly 'data-disabled': string | undefined;
-    readonly 'data-orientation': Orientation;
-    readonly 'aria-disabled': boolean | undefined;
-    readonly 'aria-expanded': boolean;
-    readonly 'aria-controls': string;
-    readonly onclick: (e: MouseEvent) => void;
-};
-
-/**
- * HTML data-attributes written to the accordion content element
- */
-export type AccordionContentAttributes = {
-    readonly id: string;
-    readonly role: string;
-    readonly 'data-state': string;
-    readonly 'data-disabled': string | undefined;
-    readonly 'data-orientation': Orientation;
-    readonly 'aria-labelledby': string;
+    /**
+     * The accordion orientation.
+     */
+    readonly orientation: Orientation;
+    /**
+     * Whether keyboard navigation loops.
+     */
+    readonly loop: boolean;
+    /**
+     * Whether the active item can be collapsed.
+     */
+    readonly collapsible: boolean;
+    /**
+     * Returns whether a given item is currently expanded.
+     */
+    isExpanded: (value: string) => boolean;
+    /**
+     * Toggle an item's expanded state. No-op when disabled or collapsible is false.
+     */
+    toggle: (value: string) => void;
+    /**
+     * Expand an item. No-op when disabled.
+     */
+    expand: (value: string) => void;
+    /**
+     * Collapse an item. No-op when disabled or collapsible is false.
+     */
+    collapse: (value: string) => void;
+    /**
+     * Spread onto the accordion root element.
+     */
+    readonly root: Record<string, unknown>;
+    /**
+     * Returns attrs and state for a specific accordion item.
+     */
+    item: (value: string, opts?: { disabled?: boolean }) => AccordionItemReturn;
 };

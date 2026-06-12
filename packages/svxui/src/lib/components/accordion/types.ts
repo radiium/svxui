@@ -1,4 +1,4 @@
-import type { AccordionOptions, AccordionReturn } from '$lib/builders/experimental/accordion';
+import type { AccordionOptions, AccordionReturn } from '$lib/builders/accordion/index.js';
 import type { Snippet } from 'svelte';
 
 /**

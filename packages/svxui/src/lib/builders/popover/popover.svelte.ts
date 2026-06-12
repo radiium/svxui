@@ -3,21 +3,21 @@ import { focusTrap } from '$lib/attachments/focus-trap/focus-trap.svelte.js';
 import { keydown } from '$lib/attachments/keydown/keydown.svelte.js';
 import { scrolllock } from '$lib/attachments/scrolllock/scrolllock.svelte.js';
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
+import { useFloating } from '$lib/utilities/use-floating/use-floating.svelte.js';
+import { arrow, flip, offset, shift } from '@floating-ui/dom';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
+import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
+import { overlayStack } from '$lib/internals/overlay-stack.svelte.js';
 import { useId } from '$lib/utilities/use-id/index.js';
 import { untrack } from 'svelte';
-import { Anatomy } from '../shared/anatomy.svelte.js';
-import { combineAttachments } from '../shared/combine-attachment.js';
-import { overlayStack } from '../shared/overlay-stack.svelte.js';
-import type { DialogOptions, DialogReturn } from './types.js';
+import type { PopoverOptions, PopoverReturn } from './types.js';
 
-/**
- * Manages dialog visibility with optional focus trap, scroll lock, and backdrop handling.
- */
-export function useDialog(opts: DialogOptions = {}): DialogReturn {
-    const anatomy = new Anatomy('dialog', ['trigger', 'backdrop', 'content']);
+export function usePopover(opts: PopoverOptions = {}): PopoverReturn {
+    const anatomy = new Anatomy('popover', ['trigger', 'content', 'backdrop', 'arrow']);
     const triggerPart = anatomy.parts.trigger();
     const contentPart = anatomy.parts.content();
     const backdropPart = anatomy.parts.backdrop();
+    const arrowPart = anatomy.parts.arrow();
 
     const stackId = useId();
 
@@ -33,32 +33,65 @@ export function useDialog(opts: DialogOptions = {}): DialogReturn {
     const disabled = $derived(opts.disabled ?? false);
     const closeOnOutsideClick = $derived(opts.closeOnOutsideClick ?? true);
     const closeOnEscape = $derived(opts.closeOnEscape ?? true);
-    const lockScroll = $derived(opts.lockScroll ?? true);
-    const modal = $derived(opts.modal ?? true);
+    const modal = $derived(opts.modal ?? false);
+    const lockScroll = $derived(opts.lockScroll ?? false);
     const active = $derived(overlayStack.isActive(stackId));
     const stackIndex = $derived(overlayStack.indexOf(stackId));
 
-    function show(): void {
+    let arrowEl = $state<Element | undefined>();
+    function attachArrow(node: Element) {
+        arrowEl = node;
+        return () => (arrowEl = undefined);
+    }
+
+    const floating = useFloating({
+        get transform() {
+            return opts?.transform;
+        },
+        get strategy() {
+            return opts?.strategy;
+        },
+        get placement() {
+            return opts?.placement ?? 'bottom';
+        },
+        get middleware() {
+            return (
+                opts?.middleware ?? [
+                    offset(opts.offset ?? 8),
+                    flip(),
+                    shift(),
+                    arrowEl && arrow({ element: arrowEl })
+                ]
+            );
+        },
+        get platform() {
+            return opts?.platform;
+        },
+        get autoUpdate() {
+            return opts?.autoUpdate;
+        }
+    });
+
+    function show() {
         if (disabled) return;
         openState.current = true;
     }
 
-    function hide(): void {
-        if (!openState.current) return;
+    function hide() {
         openState.current = false;
     }
 
-    function toggle(): void {
-        if (openState.current) {
-            hide();
-        } else {
-            show();
-        }
+    function toggle() {
+        if (openState.current) hide();
+        else show();
     }
+
+    const triggerAttachments = combineAttachments(triggerPart.attachRef, floating.attachReference);
 
     const contentAttachments = $derived(
         combineAttachments(
             contentPart.attachRef,
+            floating.attachFloating,
             clickOutside({
                 enabled: closeOnOutsideClick,
                 ignoreElements: [triggerPart.ref],
@@ -68,11 +101,12 @@ export function useDialog(opts: DialogOptions = {}): DialogReturn {
                 }
             }),
             focusTrap({
-                enabled: modal && active,
+                enabled: modal,
                 initialFocus: opts.initialFocus
             })
         )
     );
+    const arrowAttachments = combineAttachments(arrowPart.attachRef, attachArrow);
 
     $effect(() => {
         if (!openState.current) return;
@@ -121,7 +155,7 @@ export function useDialog(opts: DialogOptions = {}): DialogReturn {
         get trigger() {
             return {
                 [triggerPart.dataAttr]: '',
-                [triggerPart.attachKey]: triggerPart.attachRef,
+                [triggerPart.attachKey]: triggerAttachments,
                 type: 'button' as const,
                 'aria-expanded': openState.current,
                 'aria-haspopup': 'dialog' as const,
@@ -133,15 +167,6 @@ export function useDialog(opts: DialogOptions = {}): DialogReturn {
             };
         },
 
-        get backdrop() {
-            return {
-                [backdropPart.dataAttr]: '',
-                [backdropPart.attachKey]: backdropPart.attachRef,
-                'data-state': openState.current ? 'open' : 'closed',
-                inert: active ? undefined : true
-            };
-        },
-
         get content() {
             return {
                 [contentPart.dataAttr]: '',
@@ -149,6 +174,25 @@ export function useDialog(opts: DialogOptions = {}): DialogReturn {
                 role: 'dialog' as const,
                 id: contentPart.id,
                 'aria-modal': modal || undefined,
+                'data-state': openState.current ? 'open' : 'closed',
+                inert: active ? undefined : true,
+                style: floating.style
+            };
+        },
+
+        get arrow() {
+            return {
+                [arrowPart.dataAttr]: '',
+                [arrowPart.attachKey]: arrowAttachments,
+                floatingState: floating.state,
+                zIndex: 1
+            };
+        },
+
+        get backdrop() {
+            return {
+                [backdropPart.dataAttr]: '',
+                [backdropPart.attachKey]: backdropPart.attachRef,
                 'data-state': openState.current ? 'open' : 'closed',
                 inert: active ? undefined : true
             };

@@ -1,2 +1,2 @@
-export { DialogBuilder } from './dialog-builder.svelte.js';
-export type { DialogBackdropAttributes, DialogBuilderOptions, DialogContentAttributes } from './types.js';
+export { useDialog } from './dialog.svelte.js';
+export type { DialogOptions, DialogReturn } from './types.js';

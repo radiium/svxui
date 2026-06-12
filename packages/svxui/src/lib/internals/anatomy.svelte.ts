@@ -11,7 +11,7 @@ export type PartData<Name extends string, Part extends string> = {
 };
 
 type AnatomyParts<Name extends string, Parts extends readonly string[]> = {
-    [P in Parts[number]]: (key?: string) => PartData<Name, P>;
+    [P in Parts[number]]: (key?: string | number) => PartData<Name, P>;
 };
 
 const toKebabCase = (value: string) =>
@@ -34,7 +34,7 @@ export class Anatomy<Name extends string, const Parts extends readonly string[]>
 
         this.parts = parts.reduce<AnatomyParts<Name, Parts>>(
             (acc, p) => {
-                (acc as Record<string, (key?: string) => PartData<Name, string>>)[p] = (key?: string) =>
+                (acc as Record<string, (key?: string | number) => PartData<Name, string>>)[p] = (key?: string | number) =>
                     this.#buildPart(p, key);
                 return acc;
             },
@@ -42,8 +42,8 @@ export class Anatomy<Name extends string, const Parts extends readonly string[]>
         );
     }
 
-    #buildPart<P extends Parts[number]>(part: P, rawKey?: string): PartData<Name, P> {
-        const key = rawKey ? toKebabCase(rawKey) : rawKey;
+    #buildPart<P extends Parts[number]>(part: P, rawKey?: string | number): PartData<Name, P> {
+        const key = typeof rawKey === 'string' ? toKebabCase(rawKey) : rawKey;
         const attachKey = createAttachmentKey();
         const dataAttr = `data-${this.#name}-${String(part)}`;
         const resolvedId =

@@ -1,8 +1,8 @@
 import { longPress } from '$lib/attachments/long-press';
 import { isNil } from '$lib/internals/is';
 import { SyncState } from '$lib/utilities/sync-state';
-import { Anatomy } from '../shared/anatomy.svelte';
-import { combineAttachments } from '../shared/combine-attachment';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
+import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
 import type { InputNumberOptions, InputNumberReturn } from './types';
 
 export function useInputNumber(opts: InputNumberOptions = {}): InputNumberReturn {
@@ -145,7 +145,7 @@ export function useInputNumber(opts: InputNumberOptions = {}): InputNumberReturn
                 min: isNil(min) ? undefined : min,
                 max: isNil(max) ? undefined : max,
                 step: isNil(step) ? undefined : step,
-                oninput: (event: Event): void => {
+                onchange: (event: Event): void => {
                     const el = event.target as HTMLInputElement;
                     if (el.value === '') {
                         valueState.current = null;

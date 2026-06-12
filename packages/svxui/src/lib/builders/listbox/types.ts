@@ -1,87 +1,93 @@
-import type { Orientation } from '$lib/shared.types.js';
-import type { SelectionStateOptions } from '$lib/utilities/selection-state/index.js';
+import type { Orientation } from '$lib/shared.types';
+import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
 
-/**
- * Listbox builder options
- */
-export type ListboxBuilderOptions<Value, Multiple extends boolean> = SelectionStateOptions<
-    Value,
-    Multiple
-> & {
+export type ListboxOptions<Multiple extends boolean> = {
     /**
-     * Listbox orientation
+     * Controlled selection value.
+     */
+    value?: SelectionStateValue<string | number, Multiple>;
+    /**
+     * Called when the selection changes.
+     */
+    onValueChange?: (value: SelectionStateValue<string | number, Multiple>) => void;
+    /**
+     * Initial selection for uncontrolled usage.
+     */
+    defaultValue?: SelectionStateValue<string | number, Multiple>;
+    /**
+     * Allows multiple items to be selected simultaneously.
+     * @default false
+     */
+    multiple?: Multiple;
+    /**
+     * Disables all listbox items.
+     * @default false
+     */
+    disabled?: boolean;
+    /**
+     * The orientation for keyboard navigation.
+     * @default 'vertical'
      */
     orientation?: Orientation;
     /**
-     * Listbox must be disabled or not
-     */
-    disabled?: boolean;
-    /**
-     * Loop focus on keyboard navigation
-     */
-    loop?: boolean;
-    /**
-     * Activate item on focus
+     * Selects the focused item on keyboard navigation.
+     * @default false
      */
     activateOnFocus?: boolean;
+    /**
+     * Cycles keyboard navigation back to start/end.
+     * @default true
+     */
+    loop?: boolean;
 };
 
-/**
- * Listbox item customization
- */
-export type ListboxItemOptions = {
+export type ListboxReturn<Multiple extends boolean> = {
     /**
-     * Custom listbox item id
+     * Current selection value.
      */
-    id?: string;
+    value: SelectionStateValue<string | number, Multiple>;
     /**
-     * Disable or not listbox item
-     */
-    disabled?: boolean;
-};
-
-/**
- * Listbox item state
- */
-export type ListboxItem = {
-    /**
-     * Listbox item is expanded
-     */
-    readonly selected: boolean;
-    /**
-     * Listbox item is disabled
+     * Whether all items are disabled.
      */
     readonly disabled: boolean;
     /**
-     * Listbox item attributes
+     * Whether multiple items can be selected simultaneously.
      */
-    readonly attrs: ListboxItemAttributes;
-};
-
-/**
- * HTML data-attributes written to the root wrapper element
- */
-export type ListboxRootAttributes = {
-    readonly id: string;
-    readonly 'data-disabled': string | undefined;
-    readonly 'data-orientation': Orientation;
-    readonly tabindex: number;
-    readonly role: string;
-    readonly 'aria-multiselectable': boolean;
-};
-
-/**
- * HTML data-attributes written to the item element
- */
-export type ListboxItemAttributes = {
-    readonly id: string;
-    readonly 'data-state': 'selected' | 'unselected';
-    readonly 'data-disabled'?: string;
-    readonly 'data-orientation': Orientation;
-    readonly tabindex: number;
-    readonly role: string;
-    readonly 'aria-selected'?: boolean;
-    readonly 'aria-disabled': boolean;
-    readonly disabled: boolean;
-    onclick: (event: MouseEvent) => void;
+    readonly multiple: Multiple;
+    /**
+     * The listbox orientation.
+     */
+    readonly orientation: Orientation;
+    /**
+     * Whether keyboard navigation loops.
+     */
+    readonly loop: boolean;
+    /**
+     * Whether the focused item is selected on keyboard navigation.
+     */
+    readonly activateOnFocus: boolean;
+    /**
+     * Returns whether a given item is currently selected.
+     */
+    isSelected: (value: string | number) => boolean;
+    /**
+     * Select an item. No-op when disabled.
+     */
+    select: (value: string | number) => void;
+    /**
+     * Deselect an item. No-op when disabled.
+     */
+    deselect: (value: string | number) => void;
+    /**
+     * Toggle an item's selected state. No-op when disabled.
+     */
+    toggle: (value: string | number) => void;
+    /**
+     * Spread onto the listbox root element.
+     */
+    readonly root: Record<string, unknown>;
+    /**
+     * Returns attrs for a specific listbox item.
+     */
+    item: (value: string | number, opts?: { disabled?: boolean }) => Record<string, unknown>;
 };

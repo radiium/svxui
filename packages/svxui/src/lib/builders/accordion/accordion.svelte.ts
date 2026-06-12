@@ -1,6 +1,6 @@
 import { SelectionState } from '$lib/utilities/selection-state/selection-state.svelte.js';
 import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
-import { Anatomy } from '../shared/anatomy.svelte.js';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import type { AccordionOptions, AccordionReturn } from './types.js';
 
 export function useAccordion<Multiple extends boolean>(
@@ -53,7 +53,6 @@ export function useAccordion<Multiple extends boolean>(
     }
 
     return {
-        // State
         get value() {
             return selection.value;
         },
@@ -79,7 +78,7 @@ export function useAccordion<Multiple extends boolean>(
         toggle,
         expand,
         collapse,
-        // Anatomy
+
         get root() {
             return {
                 [rootPart.dataAttr]: '',
@@ -89,27 +88,27 @@ export function useAccordion<Multiple extends boolean>(
             };
         },
 
-        item: (value: string, opts: { disabled?: boolean } = {}) => {
-            const itemPart = anatomy.parts.item(value as string);
-            const triggerPart = anatomy.parts.trigger(value as string);
-            const contentPart = anatomy.parts.content(value as string);
+        item: (value: string, itemOpts: { disabled?: boolean } = {}) => {
+            const itemPart = anatomy.parts.item(value);
+            const triggerPart = anatomy.parts.trigger(value);
+            const contentPart = anatomy.parts.content(value);
 
             return {
                 get expanded() {
                     return isExpanded(value);
                 },
                 get disabled() {
-                    return disabled || (opts.disabled ?? false);
+                    return disabled || (itemOpts.disabled ?? false);
                 },
                 get item() {
                     return {
                         [itemPart.dataAttr]: '',
                         'data-state': isExpanded(value) ? 'open' : 'closed',
-                        'data-disabled': disabled ? '' : undefined
+                        'data-disabled': disabled || (itemOpts.disabled ?? false) ? '' : undefined
                     };
                 },
                 get trigger() {
-                    const itemDisabled = disabled || (opts.disabled ?? false);
+                    const itemDisabled = disabled || (itemOpts.disabled ?? false);
                     return {
                         [triggerPart.dataAttr]: '',
                         [triggerPart.attachKey]: triggerPart.attachRef,
@@ -127,7 +126,7 @@ export function useAccordion<Multiple extends boolean>(
                     };
                 },
                 get content() {
-                    const itemDisabled = disabled || (opts.disabled ?? false);
+                    const itemDisabled = disabled || (itemOpts.disabled ?? false);
                     return {
                         [contentPart.dataAttr]: '',
                         [contentPart.attachKey]: contentPart.attachRef,

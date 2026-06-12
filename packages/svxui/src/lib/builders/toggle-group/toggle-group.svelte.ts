@@ -1,8 +1,8 @@
 import { rovingFocus } from '$lib/attachments/roving-focus/roving-focus.svelte.js';
 import { SelectionState } from '$lib/utilities/selection-state/selection-state.svelte.js';
 import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
-import { Anatomy } from '../shared/anatomy.svelte.js';
-import { combineAttachments } from '../shared/combine-attachment.js';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
+import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
 import type { ToggleGroupOptions, ToggleGroupReturn } from './types.js';
 
 export function useToggleGroup<Multiple extends boolean>(
@@ -15,7 +15,7 @@ export function useToggleGroup<Multiple extends boolean>(
     const disabled = $derived(opts.disabled ?? false);
     const orientation = $derived(opts.orientation ?? 'horizontal');
     const loop = $derived(opts.loop ?? true);
-    const rovingocus = $derived(opts.rovingFocus ?? true);
+    const rovingFocusEnabled = $derived(opts.rovingFocus ?? true);
 
     const selection = new SelectionState<string, Multiple>({
         default: opts.defaultValue,
@@ -23,7 +23,7 @@ export function useToggleGroup<Multiple extends boolean>(
             return multiple;
         },
         get onChange() {
-            return opts.onValueChange as (newValue: SelectionStateValue<string, Multiple>) => void;
+            return opts.onValueChange;
         },
         ...('value' in opts && {
             get: () => opts.value,
@@ -51,7 +51,6 @@ export function useToggleGroup<Multiple extends boolean>(
     }
 
     return {
-        // State
         get value() {
             return selection.value;
         },
@@ -71,20 +70,19 @@ export function useToggleGroup<Multiple extends boolean>(
             return loop;
         },
         get rovingFocus() {
-            return rovingocus;
+            return rovingFocusEnabled;
         },
         isPressed,
         press,
         unpress,
         toggle,
 
-        // Anatomy
         get root() {
             return {
                 [rootPart.dataAttr]: '',
                 [rootPart.attachKey]: combineAttachments(
                     rootPart.attachRef,
-                    rovingocus
+                    rovingFocusEnabled
                         ? rovingFocus({
                               target: `[${anatomy.parts.item().dataAttr}]`,
                               loop,
@@ -98,7 +96,7 @@ export function useToggleGroup<Multiple extends boolean>(
             };
         },
 
-        item(value: string, opts: { disabled?: boolean } = {}) {
+        item(value: string, itemOpts: { disabled?: boolean } = {}) {
             const itemPart = anatomy.parts.item(value);
 
             return {
@@ -107,10 +105,10 @@ export function useToggleGroup<Multiple extends boolean>(
                 type: 'button' as const,
                 'aria-pressed': isPressed(value),
                 'data-state': isPressed(value) ? 'on' : 'off',
-                'data-disabled': disabled || (opts.disabled ?? false) ? '' : undefined,
-                disabled: disabled || (opts.disabled ?? false),
+                'data-disabled': disabled || (itemOpts.disabled ?? false) ? '' : undefined,
+                disabled: disabled || (itemOpts.disabled ?? false),
                 onclick: (e: MouseEvent) => {
-                    if (disabled || (opts.disabled ?? false)) return;
+                    if (disabled || (itemOpts.disabled ?? false)) return;
                     if (e.button !== 0) {
                         e.preventDefault();
                         return;

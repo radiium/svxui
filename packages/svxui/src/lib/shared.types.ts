@@ -160,6 +160,7 @@ export type Align = 'start' | 'center' | 'end';
  * Component layout orientation.
  */
 export type Orientation = 'horizontal' | 'vertical';
+export type NavigationOrientation = 'horizontal' | 'vertical' | 'both';
 
 /**
  * CSS text-transform values.

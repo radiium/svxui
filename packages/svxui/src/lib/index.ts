@@ -13,11 +13,15 @@ export * from './attachments/scrolllock/index.js';
 
 // Builders
 export * from './builders/accordion/index.js';
+export * from './builders/collapsible/index.js';
 export * from './builders/dialog/index.js';
 export * from './builders/floating/index.js';
 export * from './builders/input-number/index.js';
 export * from './builders/listbox/index.js';
+export * from './builders/popover/index.js';
 export * from './builders/tabs/index.js';
+export * from './builders/toggle-group/index.js';
+export * from './builders/tooltip/index.js';
 
 // Components
 export * from './components/accordion/index.js';
@@ -52,6 +56,7 @@ export * from './layouts/switcher/index.js';
 
 // Utilities
 export * from './utilities/clipboard/index.js';
+export * from './utilities/combine-attachments/index.js';
 export * from './utilities/context/index.js';
 export * from './utilities/keyboard-state/index.js';
 export * from './utilities/persisted-state/index.js';

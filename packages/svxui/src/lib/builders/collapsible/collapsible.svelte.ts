@@ -1,5 +1,5 @@
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
-import { Anatomy } from '../shared/anatomy.svelte.js';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import type { CollapsibleOptions, CollapsibleReturn } from './types.js';
 
 export function useCollapsible(opts: CollapsibleOptions = {}): CollapsibleReturn {
@@ -18,8 +18,12 @@ export function useCollapsible(opts: CollapsibleOptions = {}): CollapsibleReturn
 
     const disabled = $derived(opts.disabled ?? false);
 
+    function toggle() {
+        if (disabled) return;
+        openState.current = !openState.current;
+    }
+
     return {
-        // State
         get open(): boolean {
             return openState.current;
         },
@@ -29,11 +33,8 @@ export function useCollapsible(opts: CollapsibleOptions = {}): CollapsibleReturn
         get disabled() {
             return disabled;
         },
-        toggle: () => {
-            if (disabled) return;
-            openState.current = !openState.current;
-        },
-        // Anatomy
+        toggle,
+
         get trigger() {
             return {
                 [triggerPart.dataAttr]: '',
@@ -41,12 +42,13 @@ export function useCollapsible(opts: CollapsibleOptions = {}): CollapsibleReturn
                 type: 'button' as const,
                 'aria-expanded': openState.current,
                 'aria-controls': contentPart.id,
-                'aria-disabled': this.disabled ? true : undefined,
+                'aria-disabled': disabled ? true : undefined,
                 'data-state': openState.current ? 'open' : 'closed',
-                'data-disabled': this.disabled ? '' : undefined,
-                onclick: this.toggle
+                'data-disabled': disabled ? '' : undefined,
+                onclick: toggle
             };
         },
+
         get content() {
             return {
                 [contentPart.dataAttr]: '',

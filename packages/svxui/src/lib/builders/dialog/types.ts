@@ -1,51 +1,84 @@
-/**
- * Input-number state options
- */
-export type DialogBuilderOptions = {
+export type DialogOptions = {
+    /**
+     * Controlled open state.
+     */
     open?: boolean;
     /**
-     * Close dialog on backdrop click
+     * Called when the open state changes.
      */
-    closeOnBackdropClick?: boolean;
+    onOpenChange?: (open: boolean) => void;
     /**
-     * Close dialog on escape key
+     * Initial open state for uncontrolled usage.
+     * @default false
+     */
+    defaultOpen?: boolean;
+    /**
+     * Prevents the dialog from opening.
+     * @default false
+     */
+    disabled?: boolean;
+    /**
+     * If `true`, clicking outside the content closes the dialog.
+     * @default true
+     */
+    closeOnOutsideClick?: boolean;
+    /**
+     * If `true`, pressing Escape closes the dialog and returns focus to the trigger.
+     * @default true
      */
     closeOnEscape?: boolean;
     /**
-     * Enable focustrap
+     * If `true`, prevents body scroll while the dialog is open.
+     * @default true
      */
-    focusTrap?: boolean;
+    lockScroll?: boolean;
     /**
-     * Callback called on open change
-     * @param newValue
-     * @returns
+     * Element to focus when the dialog opens. Only applies when `modal` is `true`.
+     * Accepts a CSS selector or an `HTMLElement`.
      */
-    onOpen?: () => void;
+    initialFocus?: HTMLElement | string;
     /**
-     * Callback called on open change
-     * @param newValue
-     * @returns
+     * If `true`, marks the content as a modal dialog (`aria-modal`) and enables focus trap.
+     * @default true
      */
-    onClose?: (reason?: 'escape' | 'backdrop') => void;
+    modal?: boolean;
 };
 
-/**
- * HTML data-attributes written to the dialog backdrop element
- */
-export type DialogBackdropAttributes = {
-    readonly role: 'presentation';
-    readonly inert?: true | undefined;
-    readonly 'data-state': 'open' | 'closed';
-    readonly onclick?: (e: MouseEvent) => void;
-};
-
-/**
- * HTML data-attributes written to the dialog content element
- */
-export type DialogContentAttributes = {
-    readonly tabindex: number;
-    readonly role: 'dialog';
-    readonly inert?: true | undefined;
-    readonly 'aria-modal': true;
-    readonly 'data-state': 'open' | 'closed';
+export type DialogReturn = {
+    /**
+     * Whether the dialog is open.
+     */
+    open: boolean;
+    /**
+     * Whether this dialog is the topmost active overlay.
+     */
+    readonly active: boolean;
+    /**
+     * Position of this dialog in the overlay stack (0-based).
+     */
+    readonly stackIndex: number;
+    /**
+     * Open the dialog. No-op when disabled.
+     */
+    show: () => void;
+    /**
+     * Close the dialog.
+     */
+    hide: () => void;
+    /**
+     * Toggle the dialog open state.
+     */
+    toggle: () => void;
+    /**
+     * Spread onto the trigger element.
+     */
+    readonly trigger: Record<string, unknown>;
+    /**
+     * Spread onto the backdrop element.
+     */
+    readonly backdrop: Record<string, unknown>;
+    /**
+     * Spread onto the dialog content element.
+     */
+    readonly content: Record<string, unknown>;
 };

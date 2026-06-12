@@ -1,7 +1,7 @@
 import { rovingFocus } from '$lib/attachments/roving-focus/roving-focus.svelte.js';
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
-import { Anatomy } from '../shared/anatomy.svelte.js';
-import { combineAttachments } from '../shared/combine-attachment.js';
+import { Anatomy } from '$lib/internals/anatomy.svelte.js';
+import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
 import type { TabsOptions, TabsReturn } from './types.js';
 
 export function useTabs(opts: TabsOptions = {}): TabsReturn {
@@ -33,7 +33,6 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
     }
 
     return {
-        // State
         get value(): string | undefined {
             return valueState.current;
         },
@@ -54,7 +53,6 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
         },
         isActive,
         activate,
-        // Anatomy
 
         get root() {
             return {
@@ -77,12 +75,12 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
                     })
                 ),
                 role: 'tablist' as const,
-                'data-orientation': this.orientation,
-                'data-disabled': this.disabled ? '' : undefined
+                'data-orientation': orientation,
+                'data-disabled': disabled ? '' : undefined
             };
         },
 
-        trigger: (value: string, opts: { disabled?: boolean } = {}) => {
+        trigger: (value: string, itemOpts: { disabled?: boolean } = {}) => {
             const triggerPart = anatomy.parts.trigger(value);
             const contentPart = anatomy.parts.content(value);
 
@@ -102,13 +100,13 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
                 },
                 'data-orientation': orientation,
                 get 'data-disabled'() {
-                    return disabled || (opts.disabled ?? false) ? '' : undefined;
+                    return disabled || (itemOpts.disabled ?? false) ? '' : undefined;
                 },
                 get disabled() {
-                    return disabled || (opts.disabled ?? false);
+                    return disabled || (itemOpts.disabled ?? false);
                 },
                 onclick: (e: MouseEvent) => {
-                    if (disabled || (opts.disabled ?? false)) return;
+                    if (disabled || (itemOpts.disabled ?? false)) return;
                     if (e.button !== 0) {
                         e.preventDefault();
                         return;
@@ -118,7 +116,7 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
             };
         },
 
-        content: (value: string, opts: { disabled?: boolean } = {}) => {
+        content: (value: string, itemOpts: { disabled?: boolean } = {}) => {
             const triggerPart = anatomy.parts.trigger(value);
             const contentPart = anatomy.parts.content(value);
 
@@ -133,7 +131,7 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
                 'aria-labelledby': triggerPart.id,
                 'data-orientation': orientation,
                 get 'data-disabled'() {
-                    return disabled || (opts.disabled ?? false) ? '' : undefined;
+                    return disabled || (itemOpts.disabled ?? false) ? '' : undefined;
                 }
             };
         }

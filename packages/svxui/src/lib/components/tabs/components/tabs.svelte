@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useTabs } from '$lib/builders/experimental/tabs/tabs.svelte.js';
+    import { useTabs } from '$lib/builders/tabs/tabs.svelte.js';
     import type { TabsProps } from '../types.js';
 
     let {

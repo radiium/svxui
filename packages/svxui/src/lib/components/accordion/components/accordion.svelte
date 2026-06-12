@@ -1,5 +1,5 @@
 <script lang="ts" generics="Multiple extends boolean">
-    import { useAccordion } from '$lib/builders/experimental/accordion/accordion.svelte.js';
+    import { useAccordion } from '$lib/builders/accordion/accordion.svelte.js';
     import type { AccordionProps } from '../types.js';
 
     let {

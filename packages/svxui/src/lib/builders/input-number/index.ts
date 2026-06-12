@@ -1,7 +1,2 @@
-export { InputNumberBuilder } from './input-number-builder.svelte.js';
-export type {
-    InputNumberBuilderOptions,
-    InputNumberDecrementAttributes,
-    InputNumberIncrementAttributes,
-    InputNumberInputAttributes
-} from './types.js';
+export { useInputNumber } from './input-number.svelte.js';
+export type { InputNumberOptions, InputNumberReturn } from './types.js';

@@ -1,5 +1,5 @@
+import type { Orientation } from '$lib/shared.types';
 import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
-import type { Orientation } from '../shared/types.js';
 
 export type ToggleGroupOptions<Multiple extends boolean> = {
     /**
@@ -9,7 +9,7 @@ export type ToggleGroupOptions<Multiple extends boolean> = {
     /**
      * Called when the selection changes.
      */
-    onValueChange?: (value: SelectionStateValue<string, Multiple> | null | undefined) => void;
+    onValueChange?: (value: SelectionStateValue<string, Multiple>) => void;
     /**
      * Initial selection for uncontrolled usage.
      */
@@ -45,13 +45,13 @@ export type ToggleGroupReturn<Multiple extends boolean> = {
     /**
      * Current selection value.
      */
-    value: SelectionStateValue<string, boolean>;
+    value: SelectionStateValue<string, Multiple>;
     /**
      * Whether all items are disabled.
      */
     readonly disabled: boolean;
     /**
-     * Whether multiple items can be expanded simultaneously.
+     * Whether multiple items can be selected simultaneously.
      */
     readonly multiple: Multiple;
     /**

@@ -1,141 +1,89 @@
-import type { Orientation } from '$lib/shared.types.js';
-import type { SelectionStateOptions } from '$lib/utilities/selection-state/index.js';
+import type { Orientation } from '$lib/shared.types';
 
-/**
- * Tabs state options
- */
-export type TabsBuilderOptions<Value> = Omit<SelectionStateOptions<Value, false>, 'multiple'> & {
+export type TabsOptions = {
     /**
-     * Tabs orientation
+     * Controlled active tab value.
+     */
+    value?: string;
+    /**
+     * Called when the active tab changes.
+     */
+    onValueChange?: (value: string | undefined) => void;
+    /**
+     * Initial active tab for uncontrolled usage.
+     */
+    defaultValue?: string;
+    /**
+     * The orientation for keyboard navigation.
+     * @default 'horizontal'
      */
     orientation?: Orientation;
     /**
-     * Tabs must be disabled or not
-     */
-    disabled?: boolean;
-    /**
-     * Loop focus on keyboard navigation
+     * Cycles keyboard navigation back to start/end.
+     * @default true
      */
     loop?: boolean;
     /**
-     * Activate item on focus
+     * Activates the tab on keyboard focus.
+     * @default true
      */
     activateOnFocus?: boolean;
-};
-
-/**
- * HTML data-attributes written to the tabs root wrapper element
- */
-export type TabsRootAttributes = {
-    readonly id: `tabs-root-${string}`;
-    readonly 'data-disabled': '' | undefined;
-    readonly 'data-orientation': Orientation;
-};
-
-/**
- * HTML data-attributes written to the tabs triggers wrapper element
- */
-export type TabsItemTriggerListAttributes = {
-    readonly [x: string]: '' | Orientation | `tabs-list-${string}` | 'tablist' | undefined;
-    readonly id: `tabs-list-${string}`;
-    readonly 'data-disabled': '' | undefined;
-    readonly 'data-orientation': Orientation;
-    readonly role: 'tablist';
-};
-
-/**
- * Tabs item trigger part customization
- */
-export type TabsItemTriggerOptions = {
     /**
-     * Custom tab item triggert part id
-     */
-    id?: string;
-    /**
-     * Disable or not tab item
+     * Disables all tabs.
+     * @default false
      */
     disabled?: boolean;
 };
 
-/**
- * Tabs item trigger part state
- */
-export type TabsItemTrigger = {
+export type TabsReturn = {
     /**
-     * Tab item is activated or not
+     * Currently active tab value.
      */
-    readonly active: boolean;
+    value: string | undefined;
     /**
-     * Tab item is disabled or not
+     * Whether all tabs are disabled.
      */
-    readonly disabled?: boolean;
-    /**
-     * Tab trigger part attributes
-     */
-    readonly attrs: TabsItemTriggerAttributes;
-};
-
-/**
- * HTML data-attributes written to the tab trigger element
- */
-export type TabsItemTriggerAttributes = {
-    readonly id: string;
-    readonly tabindex: 0 | -1;
     readonly disabled: boolean;
-    readonly 'data-state': 'active' | 'inactive';
-    readonly 'data-orientation': Orientation;
-    readonly 'data-disabled': '' | undefined;
-    readonly role: 'tab';
-    readonly 'aria-selected'?: boolean;
-    readonly 'aria-controls': string | undefined;
-    readonly onfocus: () => void;
-    readonly onclick: (e: MouseEvent) => void;
-    // readonly onkeydown: (e: KeyboardEvent) => void;
-};
-
-/**
- * Tabs item content part customization
- */
-export type TabsItemContentOptions = {
     /**
-     * Custom tab item content part id
+     * The tabs orientation.
      */
-    id?: string;
+    readonly orientation: Orientation;
     /**
-     * Disable or not tab item
+     * Whether a tab activates on keyboard focus.
      */
-    disabled?: boolean;
-};
-
-/**
- * Tab item content part state
- */
-export type TabsItemContent = {
+    readonly activateOnFocus: boolean;
     /**
-     * Tab item is activated or not
+     * Whether keyboard navigation loops.
      */
-    readonly active: boolean;
+    readonly loop: boolean;
     /**
-     * Tab item is disabled or not
+     * Returns whether a given tab is active.
      */
-    readonly disabled?: boolean;
+    isActive: (value: string) => boolean;
     /**
-     * Tab content part attributes
+     * Activate a tab by value. No-op when disabled.
      */
-    readonly attrs: TabsItemContentAttributes;
-};
-
-/**
- * HTML data-attributes written to the tab content element
- */
-export type TabsItemContentAttributes = {
-    readonly id: string;
-    readonly disabled: boolean;
-    readonly tabindex: 0;
-    readonly hidden: true | undefined;
-    readonly 'data-state': 'active' | 'inactive';
-    readonly 'data-orientation': Orientation;
-    readonly 'data-disabled'?: '';
-    readonly role: 'tabpanel';
-    readonly 'aria-labelledby'?: string;
+    activate: (value: string) => void;
+    /**
+     * Spread onto the tabs root element.
+     */
+    readonly root: Record<string, unknown>;
+    /**
+     * Spread onto the tab trigger list element.
+     */
+    readonly triggerlist: Record<string, unknown>;
+    /**
+     * Returns attrs and state for a specific tab trigger button.
+     */
+    trigger: (
+        value: string,
+        opts?: { disabled?: boolean }
+    ) => Record<string, unknown> & { readonly active: boolean };
+    /**
+     * Returns attrs and state for a specific tab content panel.
+     */
+    content: (
+        value: string,
+        opts?: { disabled?: boolean }
+    ) => Record<string, unknown> & { readonly active: boolean };
 };
