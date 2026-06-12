@@ -8,31 +8,26 @@
 <Panel variant="clear" outline p="0">
     <Accordion orientation="vertical">
         {#snippet children(accordion)}
-            <Flex justify="start" direction="column" {...accordion.rootAttrs} width="300px">
+            <Flex justify="start" direction="column" {...accordion.root} width="300px">
                 {#each items as value, i (value)}
                     <!-- Item -->
-                    {@const item = accordion.getItem(value, { id: value })}
+                    {@const accordionItem = accordion.item(value)}
 
-                    <Flex justify="start" direction="column" {...item.itemAttrs}>
+                    <Flex justify="start" direction="column" {...accordionItem.item}>
                         <!-- Heading -->
-                        <Flex
-                            justify="between"
-                            align="center"
-                            {...item.headingAttrs}
-                            style="padding: var(--space-4);"
-                        >
-                            <Text disabled={item.disabled}>Title {value}</Text>
+                        <Flex justify="between" align="center" style="padding: var(--space-4);">
+                            <Text disabled={accordionItem.disabled}>Title {value}</Text>
                             <!-- Trigger -->
-                            <Button size="1" variant="soft" {...item.triggerAttrs}>
-                                {item.expanded ? 'close' : 'open'}
+                            <Button size="1" variant="soft" {...accordionItem.trigger}>
+                                {accordionItem.expanded ? 'close' : 'open'}
                             </Button>
                         </Flex>
 
                         <!-- Content -->
-                        {#if item.expanded}
+                        {#if accordionItem.expanded}
                             <div
                                 transition:slide={{ duration: 150 }}
-                                {...item.contentAttrs}
+                                {...accordionItem.content}
                                 style="padding: var(--space-4);"
                             >
                                 Content {value}

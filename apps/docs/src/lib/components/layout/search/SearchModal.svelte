@@ -138,7 +138,14 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<Dialog bind:open layout="fixed" onClose={closeAndReset} style="margin-top: 20%">
+<Dialog
+    bind:open
+    layout="fixed"
+    onOpenChange={(next) => {
+        if (!next) closeAndReset();
+    }}
+    style="margin-top: 20%"
+>
     <Panel variant="surface" outline p="0" fullWidth>
         <Flex direction="column" width="500px" maxWidth="90vw" maxHeight="60vh" class="overflow-hidden">
             <Flex align="center" gap="2" px="3" py="2">

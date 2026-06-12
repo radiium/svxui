@@ -63,7 +63,7 @@
         </Button>
 
         <!-- Show code dialog -->
-        <Dialog bind:open closeOnBackdropClick closeOnEscape layout="scroll">
+        <Dialog bind:open closeOnOutsideClick closeOnEscape layout="scroll">
             <Panel variant="surface" outline>
                 <Flex align="center" justify="between" gap="3">
                     <!-- Copy to clipboard -->
