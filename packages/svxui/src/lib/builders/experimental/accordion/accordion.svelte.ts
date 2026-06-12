@@ -16,21 +16,19 @@ export function useAccordion<Multiple extends boolean>(
     const collapsible = $derived(opts.collapsible ?? false);
 
     const selection = new SelectionState<string, Multiple>({
-        ...('value' in opts && {
-            get value() {
-                return opts.value;
-            },
-            set value(newValue) {
-                opts.value = newValue;
-            }
-        }),
-        defaultValue: opts.defaultValue,
+        default: opts.defaultValue,
         get multiple() {
             return multiple;
         },
-        get onValueChange() {
+        get onChange() {
             return opts.onValueChange;
-        }
+        },
+        ...('value' in opts && {
+            get: () => opts.value,
+            set: (next) => {
+                opts.value = next;
+            }
+        })
     });
 
     function isExpanded(value: string): boolean {
@@ -38,7 +36,6 @@ export function useAccordion<Multiple extends boolean>(
     }
 
     function toggle(value: string): void {
-        console.log('toggle', value, isExpanded(value) && !multiple && !collapsible);
         if (disabled) return;
         if (isExpanded(value) && !multiple && !collapsible) return;
         selection.toggle(value);
@@ -97,53 +94,48 @@ export function useAccordion<Multiple extends boolean>(
             const triggerPart = anatomy.parts.trigger(value as string);
             const contentPart = anatomy.parts.content(value as string);
 
-            const expanded = $derived(isExpanded(value));
-            const itemDisabled = $derived(disabled || (opts.disabled ?? false));
-
-            const item = $derived({
-                [itemPart.dataAttr]: '',
-                'data-state': expanded ? 'open' : 'closed',
-                'data-disabled': disabled ? '' : undefined
-            });
-            const trigger = $derived({
-                [triggerPart.dataAttr]: '',
-                [triggerPart.attachKey]: triggerPart.attachRef,
-                type: 'button' as const,
-                'aria-expanded': expanded,
-                'aria-controls': contentPart.id,
-                'aria-disabled': itemDisabled ? true : undefined,
-                'data-state': expanded ? 'open' : 'closed',
-                'data-disabled': itemDisabled ? '' : undefined,
-                disabled: itemDisabled,
-                onclick: () => {
-                    if (itemDisabled) return;
-                    toggle(value);
-                }
-            });
-            const content = $derived({
-                [contentPart.dataAttr]: '',
-                [contentPart.attachKey]: contentPart.attachRef,
-                role: 'region' as const,
-                'aria-labelledby': triggerPart.id,
-                'data-state': expanded ? 'open' : 'closed',
-                'data-disabled': itemDisabled ? '' : undefined
-            });
-
             return {
                 get expanded() {
-                    return expanded;
+                    return isExpanded(value);
                 },
                 get disabled() {
-                    return itemDisabled;
+                    return disabled || (opts.disabled ?? false);
                 },
                 get item() {
-                    return item;
+                    return {
+                        [itemPart.dataAttr]: '',
+                        'data-state': isExpanded(value) ? 'open' : 'closed',
+                        'data-disabled': disabled ? '' : undefined
+                    };
                 },
                 get trigger() {
-                    return trigger;
+                    const itemDisabled = disabled || (opts.disabled ?? false);
+                    return {
+                        [triggerPart.dataAttr]: '',
+                        [triggerPart.attachKey]: triggerPart.attachRef,
+                        type: 'button' as const,
+                        'aria-expanded': isExpanded(value),
+                        'aria-controls': contentPart.id,
+                        'aria-disabled': itemDisabled ? true : undefined,
+                        'data-state': isExpanded(value) ? 'open' : 'closed',
+                        'data-disabled': itemDisabled ? '' : undefined,
+                        disabled: itemDisabled,
+                        onclick: () => {
+                            if (itemDisabled) return;
+                            toggle(value);
+                        }
+                    };
                 },
                 get content() {
-                    return content;
+                    const itemDisabled = disabled || (opts.disabled ?? false);
+                    return {
+                        [contentPart.dataAttr]: '',
+                        [contentPart.attachKey]: contentPart.attachRef,
+                        role: 'region' as const,
+                        'aria-labelledby': triggerPart.id,
+                        'data-state': isExpanded(value) ? 'open' : 'closed',
+                        'data-disabled': itemDisabled ? '' : undefined
+                    };
                 }
             };
         }

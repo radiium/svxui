@@ -9,7 +9,7 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
     const rootPart = anatomy.parts.root();
     const triggerListPart = anatomy.parts.triggerlist();
 
-    const orientation = $derived(opts.orientation ?? 'vertical');
+    const orientation = $derived(opts.orientation ?? 'horizontal');
     const disabled = $derived(opts.disabled ?? false);
     const activateOnFocus = $derived(opts.activateOnFocus ?? true);
     const loop = $derived(opts.loop ?? true);
@@ -85,20 +85,30 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
         trigger: (value: string, opts: { disabled?: boolean } = {}) => {
             const triggerPart = anatomy.parts.trigger(value);
             const contentPart = anatomy.parts.content(value);
-            const itemDisabled = disabled || (opts.disabled ?? false);
 
             return {
+                get active() {
+                    return isActive(value);
+                },
                 [triggerPart.dataAttr]: '',
                 [triggerPart.attachKey]: triggerPart.attachRef,
                 role: 'tab' as const,
-                'aria-selected': isActive(value),
+                get 'aria-selected'() {
+                    return isActive(value);
+                },
                 'aria-controls': contentPart.id,
-                'data-state': isActive(value) ? 'active' : 'inactive',
+                get 'data-state'() {
+                    return isActive(value) ? 'active' : 'inactive';
+                },
                 'data-orientation': orientation,
-                'data-disabled': itemDisabled ? '' : undefined,
-                disabled: itemDisabled,
+                get 'data-disabled'() {
+                    return disabled || (opts.disabled ?? false) ? '' : undefined;
+                },
+                get disabled() {
+                    return disabled || (opts.disabled ?? false);
+                },
                 onclick: (e: MouseEvent) => {
-                    if (itemDisabled) return;
+                    if (disabled || (opts.disabled ?? false)) return;
                     if (e.button !== 0) {
                         e.preventDefault();
                         return;
@@ -111,16 +121,20 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
         content: (value: string, opts: { disabled?: boolean } = {}) => {
             const triggerPart = anatomy.parts.trigger(value);
             const contentPart = anatomy.parts.content(value);
-            const itemDisabled = disabled || (opts.disabled ?? false);
 
             return {
+                get active() {
+                    return isActive(value);
+                },
                 [contentPart.dataAttr]: '',
                 [contentPart.attachKey]: contentPart.attachRef,
                 role: 'tabpanel' as const,
                 tabindex: 0,
                 'aria-labelledby': triggerPart.id,
                 'data-orientation': orientation,
-                'data-disabled': itemDisabled ? '' : undefined
+                get 'data-disabled'() {
+                    return disabled || (opts.disabled ?? false) ? '' : undefined;
+                }
             };
         }
     };

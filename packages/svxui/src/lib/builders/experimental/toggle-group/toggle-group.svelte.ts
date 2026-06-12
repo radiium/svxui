@@ -5,32 +5,30 @@ import { Anatomy } from '../shared/anatomy.svelte.js';
 import { combineAttachments } from '../shared/combine-attachment.js';
 import type { ToggleGroupOptions, ToggleGroupReturn } from './types.js';
 
-export function useToggleGroup(opts: ToggleGroupOptions = {}): ToggleGroupReturn {
+export function useToggleGroup<Multiple extends boolean>(
+    opts: ToggleGroupOptions<Multiple> = {}
+): ToggleGroupReturn<Multiple> {
     const anatomy = new Anatomy('toggle-group', ['root', 'item']);
     const rootPart = anatomy.parts.root();
 
+    const multiple = $derived(opts.multiple ?? (false as Multiple));
     const disabled = $derived(opts.disabled ?? false);
-    const type = $derived(opts.type ?? 'single');
     const orientation = $derived(opts.orientation ?? 'horizontal');
     const loop = $derived(opts.loop ?? true);
     const rovingocus = $derived(opts.rovingFocus ?? true);
 
-    const selection = new SelectionState<string, boolean>({
-        ...('value' in opts && {
-            get value() {
-                return opts.value;
-            },
-            set value(newValue) {
-                opts.value = newValue;
-            }
-        }),
-        defaultValue: opts.defaultValue,
+    const selection = new SelectionState<string, Multiple>({
+        default: opts.defaultValue,
         get multiple() {
-            return type === 'multiple';
+            return multiple;
         },
-        get onValueChange() {
-            return opts.onValueChange as (newValue: SelectionStateValue<string, boolean>) => void;
-        }
+        get onChange() {
+            return opts.onValueChange as (newValue: SelectionStateValue<string, Multiple>) => void;
+        },
+        ...('value' in opts && {
+            get: () => opts.value,
+            set: (next) => (opts.value = next)
+        })
     });
 
     function isPressed(value: string): boolean {
@@ -57,14 +55,14 @@ export function useToggleGroup(opts: ToggleGroupOptions = {}): ToggleGroupReturn
         get value() {
             return selection.value;
         },
-        set value(next: SelectionStateValue<string, boolean>) {
+        set value(next: SelectionStateValue<string, Multiple>) {
             selection.value = next;
         },
         get disabled() {
             return disabled;
         },
-        get type() {
-            return type;
+        get multiple() {
+            return multiple;
         },
         get orientation() {
             return orientation;
@@ -96,7 +94,6 @@ export function useToggleGroup(opts: ToggleGroupOptions = {}): ToggleGroupReturn
                 ),
                 role: 'group' as const,
                 'data-orientation': orientation,
-                'data-type': type,
                 'data-disabled': disabled ? '' : undefined
             };
         },
@@ -104,19 +101,16 @@ export function useToggleGroup(opts: ToggleGroupOptions = {}): ToggleGroupReturn
         item(value: string, opts: { disabled?: boolean } = {}) {
             const itemPart = anatomy.parts.item(value);
 
-            const pressed = $derived(isPressed(value));
-            const itemDisabled = $derived(disabled || (opts.disabled ?? false));
-
             return {
                 [itemPart.dataAttr]: '',
                 [itemPart.attachKey]: itemPart.attachRef,
                 type: 'button' as const,
-                'aria-pressed': pressed,
-                'data-state': pressed ? 'on' : 'off',
-                'data-disabled': itemDisabled ? '' : undefined,
-                disabled: itemDisabled,
+                'aria-pressed': isPressed(value),
+                'data-state': isPressed(value) ? 'on' : 'off',
+                'data-disabled': disabled || (opts.disabled ?? false) ? '' : undefined,
+                disabled: disabled || (opts.disabled ?? false),
                 onclick: (e: MouseEvent) => {
-                    if (itemDisabled) return;
+                    if (disabled || (opts.disabled ?? false)) return;
                     if (e.button !== 0) {
                         e.preventDefault();
                         return;

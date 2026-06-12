@@ -1,24 +1,24 @@
 import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
-import type { Orientation, SelectionMode } from '../shared/types.js';
+import type { Orientation } from '../shared/types.js';
 
-export type ToggleGroupOptions = {
+export type ToggleGroupOptions<Multiple extends boolean> = {
     /**
      * Controlled selection value.
      */
-    value?: string | string[];
+    value?: SelectionStateValue<string, Multiple>;
     /**
      * Called when the selection changes.
      */
-    onValueChange?: (value: string | string[] | null | undefined) => void;
+    onValueChange?: (value: SelectionStateValue<string, Multiple> | null | undefined) => void;
     /**
      * Initial selection for uncontrolled usage.
      */
-    defaultValue?: string | string[];
+    defaultValue?: SelectionStateValue<string, Multiple>;
     /**
-     * Selection mode: single or multiple.
-     * @default 'single'
+     * Allows multiple items to be selected simultaneously.
+     * @default false
      */
-    type?: SelectionMode;
+    multiple?: Multiple;
     /**
      * Disables all toggle items.
      * @default false
@@ -41,7 +41,7 @@ export type ToggleGroupOptions = {
     rovingFocus?: boolean;
 };
 
-export type ToggleGroupReturn = {
+export type ToggleGroupReturn<Multiple extends boolean> = {
     /**
      * Current selection value.
      */
@@ -51,9 +51,9 @@ export type ToggleGroupReturn = {
      */
     readonly disabled: boolean;
     /**
-     * The selection mode.
+     * Whether multiple items can be expanded simultaneously.
      */
-    readonly type: SelectionMode;
+    readonly multiple: Multiple;
     /**
      * The group orientation.
      */

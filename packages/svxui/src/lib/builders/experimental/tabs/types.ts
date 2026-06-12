@@ -73,11 +73,11 @@ export type TabsReturn = {
      */
     readonly triggerlist: Record<string, unknown>;
     /**
-     * Returns attrs for a specific tab trigger button.
+     * Returns attrs and state for a specific tab trigger button.
      */
-    trigger: (value: string, opts?: { disabled?: boolean }) => Record<string, unknown>;
+    trigger: (value: string, opts?: { disabled?: boolean }) => Record<string, unknown> & { readonly active: boolean };
     /**
-     * Returns attrs for a specific tab content panel.
+     * Returns attrs and state for a specific tab content panel.
      */
-    content: (value: string, opts?: { disabled?: boolean }) => Record<string, unknown>;
+    content: (value: string, opts?: { disabled?: boolean }) => Record<string, unknown> & { readonly active: boolean };
 };
