@@ -39,11 +39,11 @@
     );
 
     const selectValue = (): void => {
-        if (props.multiple) {
-            props.value = [options[1], options[2]];
-        } else {
-            props.value = options[1];
-        }
+        // if (props.multiple) {
+        //     props.value = [options[1], options[2]];
+        // } else {
+        //     props.value = options[1];
+        // }
     };
 </script>
 
@@ -74,9 +74,9 @@
             {/if}
         {/snippet} -->
 
-        {#snippet renderOptionLabel(opt)}
+        <!-- {#snippet renderOptionLabel(opt.)}
             {@render renderOpt(opt)}
-        {/snippet}
+        {/snippet} -->
     </SelectFloat>
 </Playground>
 

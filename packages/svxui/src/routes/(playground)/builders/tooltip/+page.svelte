@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useTooltip } from '$lib/builders/experimental/tooltip/index.js';
+    import { useTooltip } from '$lib/builders/tooltip/index.js';
     import Button from '$lib/components/button/components/button.svelte';
     import FloatingArrow from '$lib/components/floating/components/floating-arrow.svelte';
     import Panel from '$lib/components/panel/components/panel.svelte';

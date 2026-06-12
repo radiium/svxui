@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { useTabs } from '$lib/builders/experimental/tabs/index.js';
+    import { useTabs } from '$lib/builders/tabs/index.js';
     import Button from '$lib/components/button/components/button.svelte';
     import Panel from '$lib/components/panel/components/panel.svelte';
     import Flex from '$lib/layouts/flex/components/flex.svelte';

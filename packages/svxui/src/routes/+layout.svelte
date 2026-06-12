@@ -63,6 +63,7 @@
                 'dialog',
                 'dropdown-menu',
                 'input-number',
+                'listbox',
                 'popover',
                 'tabs',
                 'toggle-group',

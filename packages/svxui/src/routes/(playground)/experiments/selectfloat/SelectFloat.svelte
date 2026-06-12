@@ -50,7 +50,7 @@
     <Button bind:ref={floating.reference as HTMLButtonElement} onclick={toggle}>
         {#if value !== null && value !== undefined}
             {#if renderValue}
-                {@render renderValue?.(value)}
+                <!-- {@render renderValue?.(value)} -->
             {:else}
                 {value}
             {/if}
@@ -95,19 +95,19 @@
                             justify="start"
                             direction="column"
                             gap="1"
-                            {...listbox.rootAttrs}
+                            {...listbox.root}
                             bind:ref={listboxRef}
                         >
                             {#each options as opt, i (i)}
-                                {@const item = listbox.getItem(opt)}
+                                <!-- {@const item = listbox.item(opt)}
 
                                 {#if renderOption}
                                     {@render renderOption?.(opt, item)}
                                 {:else}
                                     <Button
-                                        variant={item.selected ? 'soft' : 'clear'}
-                                        active={item.selected}
-                                        {...item.attrs}
+                                        variant={listbox.isSelected() ? 'soft' : 'clear'}
+                                        active={listbox.isSelected(opt)}
+                                        {...item}
                                     >
                                         {#if renderOptionLabel}
                                             {@render renderOptionLabel?.(opt)}
@@ -115,7 +115,7 @@
                                             {opt}
                                         {/if}
                                     </Button>
-                                {/if}
+                                {/if} -->
                             {/each}
                         </Flex>
                     </Panel>

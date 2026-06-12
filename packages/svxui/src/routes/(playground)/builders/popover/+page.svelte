@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { usePopover } from '$lib/builders/experimental/popover/index.js';
+    import { usePopover } from '$lib/builders/popover/index.js';
     import Button from '$lib/components/button/components/button.svelte';
     import FloatingArrow from '$lib/components/floating/components/floating-arrow.svelte';
     import { Panel, Portal, rovingFocus, Separator, Text } from '$lib/index.js';
@@ -69,7 +69,7 @@
                 {#if popover.open}
                     {#if modal}
                         <div
-                            {...popover.overlay}
+                            {...popover.backdrop}
                             style="position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40;"
                         ></div>
                     {/if}

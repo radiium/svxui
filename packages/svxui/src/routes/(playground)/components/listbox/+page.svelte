@@ -19,7 +19,7 @@
     let optionsType: 'string' | 'object' = $state('string');
     let options = $derived(optionsType === 'string' ? optionsString : optionsObject);
 
-    const props: ListboxProps<unknown, boolean> = $state({
+    const props: ListboxProps<boolean> = $state({
         multiple: false,
         loop: false,
         activateOnFocus: false,
@@ -40,10 +40,12 @@
     );
 
     const selectValue = (): void => {
+        const key1 = typeof options[1] === 'string' ? options[1] : options[1].key;
+        const key2 = typeof options[2] === 'string' ? options[2] : options[2].key;
         if (props.multiple) {
-            props.value = [options[1], options[2]];
+            props.value = [key1, key2];
         } else {
-            props.value = options[1];
+            props.value = key1;
         }
     };
 </script>
@@ -68,23 +70,17 @@
             // eslint-disable-next-line no-console
             console.log(v);
         }}
-        compare={optionsType === 'object' ? (a: any, b: any) => a?.val === b?.val : undefined}
     >
-        {#snippet children(rootState)}
+        {#snippet children(listbox)}
             <Panel variant="clear" outline p="2" style="width: 220px;">
-                <Flex justify="start" direction="column" gap="1" {...rootState.rootAttrs}>
+                <Flex justify="start" direction="column" gap="1" {...listbox.root}>
                     {#each options as opt, i (i)}
-                        {@const item = rootState.getItem(opt, {
+                        {@const item = listbox.item(typeof opt === 'string' ? opt : opt.key, {
                             disabled: isObject(opt) ? opt.disabled === true : false
                         })}
 
                         {#if isCardMode}
-                            <Panel
-                                as="button"
-                                p="6"
-                                variant={item.selected ? 'solid' : 'clear'}
-                                {...item.attrs}
-                            >
+                            <Panel as="button" p="6" variant={item.selected ? 'solid' : 'clear'} {...item}>
                                 <Flex justify="start" direction="column" align="start" gap="3">
                                     {#if typeof opt === 'string'}
                                         {opt}
@@ -95,7 +91,7 @@
                                 </Flex>
                             </Panel>
                         {:else}
-                            <Button {...item.attrs} variant={item.selected ? 'soft' : 'clear'} align="start">
+                            <Button {...item} variant={item.selected ? 'soft' : 'clear'} align="start">
                                 {#if typeof opt === 'string'}
                                     {opt} ({item.selected})
                                 {:else if isObject(opt)}

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Panel } from '$lib';
-    import { ActiveDescendant } from '$lib/builders/experimental/shared/active-descendant.svelte';
+    import { ActiveDescendant } from './active-descendant.svelte';
     import Button from '$lib/components/button/components/button.svelte';
     import ControlButton from '../../controls/ControlButton.svelte';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';

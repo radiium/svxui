@@ -12,10 +12,10 @@
     const props: DialogProps = $state({
         open: false,
         layout: 'fixed',
-        closeOnBackdropClick: true,
+        closeOnOutsideClick: true,
         closeOnEscape: true,
         lockScroll: true,
-        focusTrap: true,
+        modal: true,
         blurBackdrop: false,
         keepMounted: false,
         transitionDelay: 0,
@@ -43,10 +43,10 @@
     {#snippet controls()}
         <ControlCheckbox label="open" bind:checked={props.open} />
         <ControlSelect label="layout" bind:value={props.layout} options={['fixed', 'scroll', 'fullscreen']} />
-        <ControlCheckbox label="closeOnBackdropClick" bind:checked={props.closeOnBackdropClick} />
+        <ControlCheckbox label="closeOnBackdropClick" bind:checked={props.closeOnOutsideClick} />
         <ControlCheckbox label="closeOnEscape" bind:checked={props.closeOnEscape} />
         <ControlCheckbox label="lockScroll" bind:checked={props.lockScroll} />
-        <ControlCheckbox label="focusTrap" bind:checked={props.focusTrap} />
+        <ControlCheckbox label="modal" bind:checked={props.modal} />
         <ControlCheckbox label="blurBackdrop" bind:checked={props.blurBackdrop} />
         <ControlCheckbox label="keepMounted" bind:checked={props.keepMounted} />
         <ControlNumber label="transitionDelay" bind:value={props.transitionDelay} min={0} />

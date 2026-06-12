@@ -1,7 +1,6 @@
 <script lang="ts">
-    import { useDialog } from '$lib/builders/experimental/dialog/index.js';
     import Button from '$lib/components/button/components/button.svelte';
-    import { Input, Panel, Portal, Text } from '$lib/index.js';
+    import { Input, Panel, Portal, Text, useDialog } from '$lib/index.js';
     import Flex from '$lib/layouts/flex/components/flex.svelte';
     import { cubicOut } from 'svelte/easing';
     import { fade, scale } from 'svelte/transition';

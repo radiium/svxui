@@ -1,8 +1,7 @@
 <script lang="ts">
-    import { useInputNumber } from '$lib/builders/experimental/input-number/index.js';
+    import { useInputNumber } from '$lib/builders/input-number/index.js';
     import Button from '$lib/components/button/components/button.svelte';
     import Panel from '$lib/components/panel/components/panel.svelte';
-    import Text from '$lib/components/text/components/text.svelte';
     import Flex from '$lib/layouts/flex/components/flex.svelte';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlLabelValue from '../../controls/ControlLabelValue.svelte';
@@ -17,11 +16,21 @@
 
     const inputNumber = useInputNumber({
         defaultValue: 0,
-        get disabled() { return disabled; },
-        get min() { return min; },
-        get max() { return max; },
-        get step() { return step; },
-        get decimals() { return decimals; }
+        get disabled() {
+            return disabled;
+        },
+        get min() {
+            return min;
+        },
+        get max() {
+            return max;
+        },
+        get step() {
+            return step;
+        },
+        get decimals() {
+            return decimals;
+        }
     });
 </script>
 
@@ -32,7 +41,7 @@
         <ControlCheckbox label="disabled" bind:checked={disabled} />
         <ControlNumber label="min" bind:value={min} step={1} />
         <ControlNumber label="max" bind:value={max} step={1} />
-        <ControlNumber label="step" bind:value={step} min={0.001} step={0.5} defaultValue={1} />
+        <ControlNumber label="step" bind:value={step} min={0.001} step={0.5} />
         <ControlNumber label="decimals" bind:value={decimals} min={0} max={10} step={1} />
     {/snippet}
 
@@ -70,6 +79,8 @@
         background: transparent;
         color: inherit;
         font-size: var(--font-size-2);
+        appearance: textfield;
+        -moz-appearance: textfield;
 
         &:focus {
             outline: 2px solid var(--color-focus-ring, currentColor);
@@ -86,6 +97,5 @@
         &::-webkit-inner-spin-button {
             -webkit-appearance: none;
         }
-        -moz-appearance: textfield;
     }
 </style>

@@ -1,10 +1,10 @@
 <script lang="ts">
     import { Panel } from '$lib';
-    import { RovingFocus } from '$lib/builders/experimental/shared/roving-focus.svelte';
     import Button from '$lib/components/button/components/button.svelte';
     import ControlButton from '../../controls/ControlButton.svelte';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import Playground from '../../controls/Playground.svelte';
+    import { RovingFocus } from './roving-focus.svelte';
 
     const items = [
         { id: 'opt-1', label: 'Apple', disabled: false },
