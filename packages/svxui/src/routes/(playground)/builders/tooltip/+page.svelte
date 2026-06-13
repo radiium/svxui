@@ -1,9 +1,5 @@
 <script lang="ts">
-    import { useTooltip } from '$lib/builders/tooltip/index.js';
-    import Button from '$lib/components/button/components/button.svelte';
-    import FloatingArrow from '$lib/components/floating/components/floating-arrow.svelte';
-    import Panel from '$lib/components/panel/components/panel.svelte';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, FloatingArrow, Panel, useTooltip } from '$lib/index.js';
     import type { Placement } from '@floating-ui/dom';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlNumber from '../../controls/ControlNumber.svelte';

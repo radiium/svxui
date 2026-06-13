@@ -1,6 +1,5 @@
 <script lang="ts">
-    import Panel from '$lib/components/panel/components/panel.svelte';
-    import { Button, Dialog, Flex, type DialogProps } from '$lib/index.js';
+    import { Button, Dialog, Flex, Panel, type DialogProps } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlNumber from '../../controls/ControlNumber.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';

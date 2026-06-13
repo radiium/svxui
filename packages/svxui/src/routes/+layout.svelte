@@ -1,8 +1,5 @@
 <script lang="ts">
-    import SelectOption from '$lib/components/select/components/select-option.svelte';
-    import ThemeProvider from '$lib/components/theme/components/theme-provider.svelte';
-    import { AllRadixColors, Modes, Radiuses, useTheme } from '$lib/components/theme/index.js';
-    import { rovingFocus, Select, Text } from '$lib/index.js';
+    import { AllRadixColors, Modes, Radiuses, rovingFocus, Select, SelectOption, Text, ThemeProvider, useTheme } from '$lib/index.js';
     import { type Snippet } from 'svelte';
     // Styles
     import '$lib/styles/normalize.css';
@@ -63,9 +60,7 @@
             items: [
                 'accordion', //
                 'collapsible',
-                'combobox',
                 'dialog',
-                'dropdown-menu',
                 'input-number',
                 'listbox',
                 'popover',
@@ -95,16 +90,20 @@
             name: 'utilities',
             items: [
                 'clipboard', //
+                'combine-attachments',
                 'keyboard-state',
                 'persisted-state',
                 'selection-state',
-                'sync-state'
+                'sync-state',
+                'use-id'
             ]
         },
         {
             name: 'experiments',
             items: [
-                'selectfloat', //
+                'focus', //
+                'form',
+                'selectfloat',
                 'xp'
             ]
         }

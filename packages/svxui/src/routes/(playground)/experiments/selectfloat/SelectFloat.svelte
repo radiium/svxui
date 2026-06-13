@@ -1,7 +1,6 @@
 <script lang="ts" generics="Value, Multiple extends boolean">
     /* eslint-disable no-console */
-    import { Button, clickOutside, Flex, flip, Listbox, offset, Panel } from '$lib/index.js';
-    import { useFloating } from '$lib/utilities/use-floating/use-floating.svelte.js';
+    import { Button, clickOutside, Flex, flip, Listbox, offset, Panel, useFloating } from '$lib/index.js';
     import type { SelectFloatProps } from './SelectFloat.types.js';
 
     let {

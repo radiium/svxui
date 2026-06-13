@@ -1,8 +1,5 @@
 <script lang="ts">
-    import { useTabs } from '$lib/builders/tabs/index.js';
-    import Button from '$lib/components/button/components/button.svelte';
-    import Panel from '$lib/components/panel/components/panel.svelte';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, Panel, useTabs } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import Playground from '../../controls/Playground.svelte';
 

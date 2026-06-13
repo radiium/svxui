@@ -1,7 +1,5 @@
 <script lang="ts">
-    import { useToggleGroup } from '$lib/builders/toggle-group/index.js';
-    import Button from '$lib/components/button/components/button.svelte';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, useToggleGroup } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import Playground from '../../controls/Playground.svelte';
 

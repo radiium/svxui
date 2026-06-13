@@ -1,6 +1,5 @@
 <script lang="ts">
-    import InputNumber from '$lib/components/input-number/components/input-number.svelte';
-    import { AllRadixColors, type InputNumberProps } from '$lib/index.js';
+    import { AllRadixColors, InputNumber, type InputNumberProps } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlNumber from '../../controls/ControlNumber.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';

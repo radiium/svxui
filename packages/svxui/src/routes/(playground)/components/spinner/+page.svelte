@@ -1,6 +1,5 @@
 <script lang="ts">
-    import Button from '$lib/components/button/components/button.svelte';
-    import { AllRadixColors, Flex, Spinner, type SpinnerProps } from '$lib/index.js';
+    import { AllRadixColors, Button, Flex, Spinner, type SpinnerProps } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';
     import Playground from '../../controls/Playground.svelte';

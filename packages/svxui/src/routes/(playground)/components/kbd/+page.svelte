@@ -1,6 +1,5 @@
 <script lang="ts">
-    import type { KbdProps } from '$lib/components/kbd/types.js';
-    import { AllRadixColors, Flex, Kbd } from '$lib/index.js';
+    import { AllRadixColors, Flex, Kbd, type KbdProps } from '$lib/index.js';
     import ControlSelect from '../../controls/ControlSelect.svelte';
     import Playground from '../../controls/Playground.svelte';
 

@@ -1,9 +1,5 @@
 <script lang="ts">
-    import { usePopover } from '$lib/builders/popover/index.js';
-    import Button from '$lib/components/button/components/button.svelte';
-    import FloatingArrow from '$lib/components/floating/components/floating-arrow.svelte';
-    import { Panel, Portal, rovingFocus, Separator, Text } from '$lib/index.js';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, FloatingArrow, Panel, Portal, rovingFocus, Separator, Text, usePopover } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlNumber from '../../controls/ControlNumber.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';

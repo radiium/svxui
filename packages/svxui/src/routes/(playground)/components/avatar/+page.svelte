@@ -35,7 +35,7 @@
         <!-- Fallback two letters -->
         <Flex align="center" gap="3" wrap="wrap">
             {#each allSizes as size (size)}
-                {@const props = { ...base, src: 'broken', size }}
+                {@const props = { ...base, src: 'https://broken', size }}
                 <Avatar {...props} title={JSON.stringify(props, null, 2)} />
             {/each}
         </Flex>
@@ -43,7 +43,7 @@
         <!-- Fallback one letter -->
         <Flex align="center" gap="3" wrap="wrap">
             {#each allSizes as size (size)}
-                {@const props = { ...base, src: 'broken', fallback: 'A', size }}
+                {@const props = { ...base, src: 'https://broken', fallback: 'A', size }}
                 <Avatar {...props} title={JSON.stringify(props, null, 2)} />
             {/each}
         </Flex>

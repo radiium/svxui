@@ -1,7 +1,5 @@
 <script lang="ts">
-    import FloatingArrow from '$lib/components/floating/components/floating-arrow.svelte';
-    import Input from '$lib/components/input/components/input.svelte';
-    import { Button, Flex, FloatingBuilder, Panel } from '$lib/index.js';
+    import { Button, Flex, FloatingArrow, FloatingBuilder, Input, Panel } from '$lib/index.js';
     import { arrow, offset, size, type Middleware } from '@floating-ui/dom';
     import { fade } from 'svelte/transition';
 

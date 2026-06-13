@@ -1,7 +1,5 @@
 <script lang="ts">
-    import { useListbox } from '$lib/builders/listbox/index.js';
-    import Button from '$lib/components/button/components/button.svelte';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, useListbox } from '$lib/index.js';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlLabelValue from '../../controls/ControlLabelValue.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';

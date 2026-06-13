@@ -1,5 +1,5 @@
 <script lang="ts">
-    import ThemeScope from '$lib/components/theme/components/theme-scope.svelte';
+    import { ThemeScope } from '$lib/index.js';
     import Playground from '../../controls/Playground.svelte';
     import SampleForm from './SampleForm.svelte';
 </script>

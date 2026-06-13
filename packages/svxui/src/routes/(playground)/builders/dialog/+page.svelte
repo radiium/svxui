@@ -1,7 +1,5 @@
 <script lang="ts">
-    import Button from '$lib/components/button/components/button.svelte';
-    import { Input, Panel, Portal, Text, useDialog } from '$lib/index.js';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, Input, Panel, Portal, Text, useDialog } from '$lib/index.js';
     import { cubicOut } from 'svelte/easing';
     import { fade, scale } from 'svelte/transition';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';

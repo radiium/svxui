@@ -1,6 +1,5 @@
 <script lang="ts">
-    import Text from '$lib/components/text/components/text.svelte';
-    import { Flex } from '$lib/index.js';
+    import { Flex, Text } from '$lib/index.js';
 
     type Props = {
         label?: string;

@@ -1,7 +1,5 @@
 <script lang="ts">
-    import SelectOptgroup from '$lib/components/select/components/select-optgroup.svelte';
-    import SelectOption from '$lib/components/select/components/select-option.svelte';
-    import { AllRadixColors, Select, type SelectProps } from '$lib/index.js';
+    import { AllRadixColors, Select, SelectOptgroup, SelectOption, type SelectProps } from '$lib/index.js';
     import ControlButton from '../../controls/ControlButton.svelte';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import ControlSelect from '../../controls/ControlSelect.svelte';

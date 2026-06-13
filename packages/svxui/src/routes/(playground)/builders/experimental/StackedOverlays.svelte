@@ -1,11 +1,6 @@
 <script lang="ts">
-    import { useDialog } from '$lib/builders/dialog/index.js';
-    import { usePopover } from '$lib/builders/popover/index.js';
     import { overlayStack } from '$lib/internals/overlay-stack.svelte.js';
-    import { useTooltip } from '$lib/builders/tooltip/index.js';
-    import Button from '$lib/components/button/components/button.svelte';
-    import { Panel, Portal, Text } from '$lib/index.js';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, Panel, Portal, Text, useDialog, usePopover, useTooltip } from '$lib/index.js';
 
     const dialog1 = useDialog({ modal: true });
     const dialog2 = useDialog({ modal: true });

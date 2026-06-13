@@ -1,6 +1,5 @@
 <script lang="ts">
-    import { Flex, Text } from '$lib/index.js';
-    import Box from '$lib/layouts/box/components/box.svelte';
+    import { Box, Flex, Text } from '$lib/index.js';
     import Playground from '../../controls/Playground.svelte';
 </script>
 

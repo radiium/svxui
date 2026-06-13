@@ -1,7 +1,5 @@
 <script lang="ts">
-    import { useCollapsible } from '$lib';
-    import Button from '$lib/components/button/components/button.svelte';
-    import Flex from '$lib/layouts/flex/components/flex.svelte';
+    import { Button, Flex, useCollapsible } from '$lib/index.js';
     import { slide } from 'svelte/transition';
     import ControlCheckbox from '../../controls/ControlCheckbox.svelte';
     import Playground from '../../controls/Playground.svelte';
