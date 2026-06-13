@@ -32,6 +32,7 @@
             name: 'components',
             items: [
                 'accordion', //
+                'avatar',
                 'badge',
                 'button',
                 'checkbox',
@@ -41,12 +42,15 @@
                 'input-group',
                 'input-number',
                 'input-range',
+                'kbd',
                 'listbox',
                 'panel',
                 'portal',
+                'progress',
                 'radio',
                 'select',
                 'separator',
+                'spinner',
                 'switch',
                 'tabs',
                 'text',
