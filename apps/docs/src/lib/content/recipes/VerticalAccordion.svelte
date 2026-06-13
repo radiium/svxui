@@ -15,31 +15,31 @@
 
 <div style:width="300px">
     <Panel variant="clear" outline p="0">
-        <Accordion orientation="vertical">
+        <Accordion orientation="vertical" collapsible>
             {#snippet children(accordion)}
-                <Flex justify="start" direction="column" {...accordion.rootAttrs}>
+                <Flex justify="start" direction="column" {...accordion.root}>
                     {#each items as { id, label, description }, i (id)}
                         <!-- Item -->
-                        {@const item = accordion.getItem(id)}
+                        {@const accordionItem = accordion.item(id)}
 
-                        <Flex justify="start" direction="column" {...item.itemAttrs}>
+                        <Flex justify="start" direction="column" {...accordionItem.item}>
                             <!-- Heading -->
 
                             <!-- Trigger -->
-                            <Panel variant="soft" p="0" as="button" {...item.triggerAttrs}>
+                            <Panel variant="soft" p="0" as="button" {...accordionItem.trigger}>
                                 <!-- Heading -->
-                                <Flex justify="between" align="center" p="4" {...item.headingAttrs}>
-                                    <Text weight="bold" disabled={item.disabled}>
+                                <Flex justify="between" align="center" p="4">
+                                    <Text weight="bold" disabled={accordionItem.disabled}>
                                         {label}
                                     </Text>
 
-                                    <PlusIcon transform="rotate({item.expanded ? '45' : '0'})" />
+                                    <PlusIcon transform="rotate({accordionItem.expanded ? '45' : '0'})" />
                                 </Flex>
                             </Panel>
 
                             <!-- Content -->
-                            {#if item.expanded}
-                                <div transition:slide={{ duration: 150 }} {...item.contentAttrs}>
+                            {#if accordionItem.expanded}
+                                <div transition:slide={{ duration: 150 }} {...accordionItem.content}>
                                     <Panel p="4" variant="solid" radius="none">
                                         <Text>{description}</Text>
                                     </Panel>

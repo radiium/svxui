@@ -13,25 +13,24 @@
 </script>
 
 <div class="max-w-full overflow-scroll">
-    <Accordion orientation="vertical">
+    <Accordion orientation="vertical" collapsible>
         {#snippet children(accordion)}
             <Panel variant="clear" outline p="0" class="w-fit">
-                <Flex {...accordion.rootAttrs}>
+                <Flex {...accordion.root}>
                     {#each items as { id, label, description }, i (id)}
                         <!-- Item -->
-                        {@const item = accordion.getItem(id)}
+                        {@const accordionItem = accordion.item(id)}
 
-                        <Flex justify="start" overflow="hidden" height="150px" {...item.itemAttrs}>
+                        <Flex justify="start" overflow="hidden" height="150px" {...accordionItem.item}>
                             <!-- Trigger -->
-                            <Panel variant="soft" radius="none" as="button" {...item.triggerAttrs}>
+                            <Panel variant="soft" radius="none" as="button" {...accordionItem.trigger}>
                                 <!-- Heading -->
                                 <Box width="30px">
                                     <Text
                                         as="div"
                                         size="5"
                                         weight="medium"
-                                        disabled={item.disabled}
-                                        {...item.headingAttrs}
+                                        disabled={accordionItem.disabled}
                                         style="text-orientation: sideways; writing-mode: sideways-lr;"
                                     >
                                         {label}
@@ -40,8 +39,11 @@
                             </Panel>
 
                             <!-- Content -->
-                            {#if item.expanded}
-                                <div transition:slide={{ duration: 150, axis: 'x' }} {...item.contentAttrs}>
+                            {#if accordionItem.expanded}
+                                <div
+                                    transition:slide={{ duration: 150, axis: 'x' }}
+                                    {...accordionItem.content}
+                                >
                                     <Box p="4" width="200px" height="100%">
                                         <Text size="5">{description}</Text>
                                     </Box>

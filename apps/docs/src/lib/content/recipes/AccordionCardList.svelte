@@ -13,36 +13,36 @@
     ];
 </script>
 
-<Accordion orientation="vertical">
+<Accordion orientation="vertical" collapsible>
     {#snippet children(accordion)}
-        <Flex justify="start" direction="column" gap="3" width="300px" {...accordion.rootAttrs}>
+        <Flex justify="start" direction="column" gap="3" width="300px" {...accordion.root}>
             {#each items as { id, label, description } (id)}
                 <Panel variant="clear" outline p="0" radius="full" fullWidth>
                     <!-- Item -->
-                    {@const item = accordion.getItem(id)}
+                    {@const accordionItem = accordion.item(id)}
 
-                    <Flex justify="start" direction="column" {...item.itemAttrs}>
+                    <Flex justify="start" direction="column" {...accordionItem.item}>
                         <!-- Trigger -->
                         <Panel
-                            variant={item.expanded ? 'solid' : 'soft'}
+                            variant={accordionItem.expanded ? 'solid' : 'soft'}
                             p="0"
                             as="button"
-                            {...item.triggerAttrs}
+                            {...accordionItem.trigger}
                         >
                             <!-- Heading -->
-                            <Flex justify="between" align="center" p="4" {...item.headingAttrs}>
-                                <Text weight="bold" disabled={item.disabled}>
+                            <Flex justify="between" align="center" p="4">
+                                <Text weight="bold" disabled={accordionItem.disabled}>
                                     {label}
                                 </Text>
 
-                                <CaretIcon transform="rotate({item.expanded ? '90' : '0'})" />
+                                <CaretIcon transform="rotate({accordionItem.expanded ? '90' : '0'})" />
                             </Flex>
                         </Panel>
 
                         <!-- Content -->
-                        {#if item.expanded}
+                        {#if accordionItem.expanded}
                             <div
-                                {...item.contentAttrs}
+                                {...accordionItem.content}
                                 style:padding="var(--space-4)"
                                 transition:slide={{ duration: 150 }}
                             >
