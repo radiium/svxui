@@ -95,6 +95,11 @@
             "svelte": "./dist/components/accordion/index.js",
             "default": "./dist/components/accordion/index.js"
         },
+        "./components/avatar": {
+            "types": "./dist/components/avatar/index.d.ts",
+            "svelte": "./dist/components/avatar/index.js",
+            "default": "./dist/components/avatar/index.js"
+        },
         "./components/badge": {
             "types": "./dist/components/badge/index.d.ts",
             "svelte": "./dist/components/badge/index.js",
@@ -140,6 +145,11 @@
             "svelte": "./dist/components/input-range/index.js",
             "default": "./dist/components/input-range/index.js"
         },
+        "./components/kbd": {
+            "types": "./dist/components/kbd/index.d.ts",
+            "svelte": "./dist/components/kbd/index.js",
+            "default": "./dist/components/kbd/index.js"
+        },
         "./components/listbox": {
             "types": "./dist/components/listbox/index.d.ts",
             "svelte": "./dist/components/listbox/index.js",
@@ -155,6 +165,11 @@
             "svelte": "./dist/components/portal/index.js",
             "default": "./dist/components/portal/index.js"
         },
+        "./components/progress": {
+            "types": "./dist/components/progress/index.d.ts",
+            "svelte": "./dist/components/progress/index.js",
+            "default": "./dist/components/progress/index.js"
+        },
         "./components/radio": {
             "types": "./dist/components/radio/index.d.ts",
             "svelte": "./dist/components/radio/index.js",
@@ -169,6 +184,11 @@
             "types": "./dist/components/separator/index.d.ts",
             "svelte": "./dist/components/separator/index.js",
             "default": "./dist/components/separator/index.js"
+        },
+        "./components/spinner": {
+            "types": "./dist/components/spinner/index.d.ts",
+            "svelte": "./dist/components/spinner/index.js",
+            "default": "./dist/components/spinner/index.js"
         },
         "./components/switch": {
             "types": "./dist/components/switch/index.d.ts",
@@ -200,15 +220,15 @@
             "svelte": "./dist/builders/accordion/index.js",
             "default": "./dist/builders/accordion/index.js"
         },
+        "./builders/collapsible": {
+            "types": "./dist/builders/collapsible/index.d.ts",
+            "svelte": "./dist/builders/collapsible/index.js",
+            "default": "./dist/builders/collapsible/index.js"
+        },
         "./builders/dialog": {
             "types": "./dist/builders/dialog/index.d.ts",
             "svelte": "./dist/builders/dialog/index.js",
             "default": "./dist/builders/dialog/index.js"
-        },
-        "./builders/experimental": {
-            "types": "./dist/builders/experimental/index.d.ts",
-            "svelte": "./dist/builders/experimental/index.js",
-            "default": "./dist/builders/experimental/index.js"
         },
         "./builders/floating": {
             "types": "./dist/builders/floating/index.d.ts",
@@ -225,10 +245,25 @@
             "svelte": "./dist/builders/listbox/index.js",
             "default": "./dist/builders/listbox/index.js"
         },
+        "./builders/popover": {
+            "types": "./dist/builders/popover/index.d.ts",
+            "svelte": "./dist/builders/popover/index.js",
+            "default": "./dist/builders/popover/index.js"
+        },
         "./builders/tabs": {
             "types": "./dist/builders/tabs/index.d.ts",
             "svelte": "./dist/builders/tabs/index.js",
             "default": "./dist/builders/tabs/index.js"
+        },
+        "./builders/toggle-group": {
+            "types": "./dist/builders/toggle-group/index.d.ts",
+            "svelte": "./dist/builders/toggle-group/index.js",
+            "default": "./dist/builders/toggle-group/index.js"
+        },
+        "./builders/tooltip": {
+            "types": "./dist/builders/tooltip/index.d.ts",
+            "svelte": "./dist/builders/tooltip/index.js",
+            "default": "./dist/builders/tooltip/index.js"
         },
         "./attachments/active-descendant": {
             "types": "./dist/attachments/active-descendant/index.d.ts",
@@ -289,6 +324,11 @@
             "types": "./dist/utilities/clipboard/index.d.ts",
             "svelte": "./dist/utilities/clipboard/index.js",
             "default": "./dist/utilities/clipboard/index.js"
+        },
+        "./utilities/combine-attachments": {
+            "types": "./dist/utilities/combine-attachments/index.d.ts",
+            "svelte": "./dist/utilities/combine-attachments/index.js",
+            "default": "./dist/utilities/combine-attachments/index.js"
         },
         "./utilities/context": {
             "types": "./dist/utilities/context/index.d.ts",
