@@ -11,8 +11,12 @@
     let externalValue = $state(0);
     const controlled = new SyncState({
         default: 0,
-        get: () => externalValue,
-        set: (v) => (externalValue = v)
+        get value() {
+            return externalValue;
+        },
+        set value(v) {
+            externalValue = v;
+        }
     });
 
     let showControlled = $state(false);

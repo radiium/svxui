@@ -12,21 +12,37 @@ export class SelectionState<Value, Multiple extends boolean> {
 
     constructor(opts: SelectionStateOptions<Value, Multiple>) {
         this.#opts = opts;
-        this.#state = new SyncState<SelectionStateValue<Value, Multiple>>({
-            default: opts.default,
-            get: opts.get,
-            set: opts.set,
-            onChange: opts.onChange
-        });
         this.#isEqual = opts.compare ?? ((a, b) => a === b);
+
+        if ('value' in opts) {
+            this.#state = new SyncState<SelectionStateValue<Value, Multiple>>({
+                default: opts.default,
+                get value() {
+                    return opts.value;
+                },
+                set value(next) {
+                    opts.value = next;
+                },
+                get onChange() {
+                    return opts.onChange;
+                }
+            });
+        } else {
+            this.#state = new SyncState<SelectionStateValue<Value, Multiple>>({
+                default: opts.default,
+                get onChange() {
+                    return opts.onChange;
+                }
+            });
+        }
     }
 
     /**
-     * Current selection value. Reads from the external getter when controlled, from internal state otherwise.
-     * On write, delegates to the external setter when controlled, or updates internal state.
+     * Current selection value. Reads from the `current` accessor when controlled, from internal state otherwise.
+     * On write, delegates to the `current` setter when controlled, or updates internal state.
      * `onChange` is always called after every write.
      */
-    get value(): SelectionStateValue<Value, Multiple> {
+    get current(): SelectionStateValue<Value, Multiple> {
         const raw = this.#state.current;
 
         if (this.multiple && !Array.isArray(raw)) {
@@ -38,7 +54,7 @@ export class SelectionState<Value, Multiple extends boolean> {
         return raw;
     }
 
-    set value(val: SelectionStateValue<Value, Multiple>) {
+    set current(val: SelectionStateValue<Value, Multiple>) {
         this.#state.current = val;
     }
 
@@ -53,10 +69,10 @@ export class SelectionState<Value, Multiple extends boolean> {
      * Number of currently selected items.
      */
     get count(): number {
-        if (this.multiple && Array.isArray(this.value)) {
-            return this.value.length;
+        if (this.multiple && Array.isArray(this.current)) {
+            return this.current.length;
         }
-        return this.value === null || this.value === undefined ? 0 : 1;
+        return this.current === null || this.current === undefined ? 0 : 1;
     }
 
     /**
@@ -64,10 +80,10 @@ export class SelectionState<Value, Multiple extends boolean> {
      * @param item - The value to check.
      */
     has(item: Value): boolean {
-        if (this.multiple && Array.isArray(this.value)) {
-            return this.value.some((v) => this.#isEqual(v, item));
+        if (this.multiple && Array.isArray(this.current)) {
+            return this.current.some((v) => this.#isEqual(v, item));
         }
-        return this.value !== undefined && this.#isEqual(this.value as Value, item);
+        return this.current !== undefined && this.#isEqual(this.current as Value, item);
     }
 
     /**
@@ -75,13 +91,13 @@ export class SelectionState<Value, Multiple extends boolean> {
      * @param item - The value to select.
      */
     select(item: Value): void {
-        if (this.multiple && Array.isArray(this.value)) {
+        if (this.multiple && Array.isArray(this.current)) {
             if (!this.has(item)) {
-                this.value = [...this.value, item] as SelectionStateValue<Value, Multiple>;
+                this.current = [...this.current, item] as SelectionStateValue<Value, Multiple>;
             }
         } else {
             if (!this.has(item)) {
-                this.value = item as SelectionStateValue<Value, Multiple>;
+                this.current = item as SelectionStateValue<Value, Multiple>;
             }
         }
     }
@@ -91,16 +107,16 @@ export class SelectionState<Value, Multiple extends boolean> {
      * @param item - The value to deselect.
      */
     deselect(item: Value): void {
-        if (this.multiple && Array.isArray(this.value)) {
+        if (this.multiple && Array.isArray(this.current)) {
             if (this.has(item)) {
-                this.value = this.value.filter((o) => !this.#isEqual(o, item)) as SelectionStateValue<
+                this.current = this.current.filter((o) => !this.#isEqual(o, item)) as SelectionStateValue<
                     Value,
                     Multiple
                 >;
             }
         } else {
-            if (this.value !== undefined && this.#isEqual(this.value as Value, item)) {
-                this.value = undefined as SelectionStateValue<Value, Multiple>;
+            if (this.current !== undefined && this.#isEqual(this.current as Value, item)) {
+                this.current = undefined as SelectionStateValue<Value, Multiple>;
             }
         }
     }
@@ -121,10 +137,10 @@ export class SelectionState<Value, Multiple extends boolean> {
      * Resets the selection to empty (undefined in single mode, [] in multiple mode).
      */
     clear(): void {
-        if (this.multiple && Array.isArray(this.value)) {
-            this.value = [] as SelectionStateValue<Value, Multiple>;
+        if (this.multiple && Array.isArray(this.current)) {
+            this.current = [] as SelectionStateValue<Value, Multiple>;
         } else {
-            this.value = undefined;
+            this.current = undefined;
         }
     }
 }

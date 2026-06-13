@@ -1,5 +1,6 @@
 import { keydown } from '$lib/attachments/keydown/keydown.svelte.js';
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
+import type { SyncStateOptions } from '$lib/utilities/sync-state/types.js';
 import { useFloating } from '$lib/utilities/use-floating/use-floating.svelte.js';
 import { arrow, flip, offset, shift } from '@floating-ui/dom';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
@@ -20,14 +21,18 @@ export function useTooltip(opts: TooltipOptions = {}): TooltipReturn {
     const closeOnEscape = $derived(opts.closeOnEscape ?? true);
     const forceVisible = $derived(opts.forceVisible ?? false);
 
-    const openState = new SyncState<boolean>({
+    const syncOpts: SyncStateOptions<boolean> = {
         default: opts.defaultOpen ?? false,
-        ...('open' in opts && {
-            get: () => opts.open ?? false,
-            set: (next) => (opts.open = next)
-        }),
         onChange: opts.onOpenChange
-    });
+    };
+    if ('open' in opts) {
+        Object.defineProperty(syncOpts, 'value', {
+            get: () => opts.open ?? false,
+            set: (next: boolean) => (opts.open = next),
+            enumerable: true
+        });
+    }
+    const openState = new SyncState<boolean>(syncOpts);
 
     let arrowEl = $state<Element | undefined>();
     function attachArrow(node: Element) {

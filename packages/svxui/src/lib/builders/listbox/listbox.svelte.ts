@@ -1,6 +1,6 @@
 import { rovingFocus } from '$lib/attachments/roving-focus/roving-focus.svelte.js';
 import { SelectionState } from '$lib/utilities/selection-state/selection-state.svelte.js';
-import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
+import type { SelectionStateOptions, SelectionStateValue } from '$lib/utilities/selection-state/types.js';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
 import type { ListboxOptions, ListboxReturn } from './types.js';
@@ -16,19 +16,23 @@ export function useListbox<Multiple extends boolean>(
     const orientation = $derived(opts.orientation ?? 'vertical');
     const loop = $derived(opts.loop ?? true);
 
-    const selection = new SelectionState<string | number, Multiple>({
+    const selOpts: SelectionStateOptions<string | number, Multiple> = {
         default: opts.defaultValue,
         get multiple() {
             return multiple;
         },
         get onChange() {
             return opts.onValueChange;
-        },
-        ...('value' in opts && {
+        }
+    };
+    if ('value' in opts) {
+        Object.defineProperty(selOpts, 'value', {
             get: () => opts.value,
-            set: (next) => (opts.value = next)
-        })
-    });
+            set: (next: SelectionStateValue<string | number, Multiple>) => (opts.value = next),
+            enumerable: true
+        });
+    }
+    const selection = new SelectionState<string | number, Multiple>(selOpts);
 
     function isSelected(value: string | number): boolean {
         return selection.has(value);
@@ -65,10 +69,10 @@ export function useListbox<Multiple extends boolean>(
 
     return {
         get value() {
-            return selection.value;
+            return selection.current;
         },
         set value(next: SelectionStateValue<string | number, Multiple>) {
-            selection.value = next;
+            selection.current = next;
         },
         get disabled() {
             return disabled;

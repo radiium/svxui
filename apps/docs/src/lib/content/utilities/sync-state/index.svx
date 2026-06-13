@@ -18,17 +18,18 @@ category: utilities
 import { SyncState } from 'svxui';
 
 // Uncontrolled — state is managed internally
-const state = new SyncState({ default: false });
+const state = new SyncState({ 
+    default: false,
+    onChange: (next) => console.log('changed', next)
+});
 state.current;        // read
 state.current = true; // write
 
 // Controlled — reads and writes delegate to external state
 let open = $state(false);
 const state = new SyncState({
-    default: false,
-    get: () => open,
-    set: (next) => (open = next),
-    onChange: (next) => console.log('changed', next)
+    get value() { return open; },
+    set value(next) { open = next; },
 });
 ```
 

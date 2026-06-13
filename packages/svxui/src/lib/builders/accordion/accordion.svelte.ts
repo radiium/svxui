@@ -1,5 +1,5 @@
 import { SelectionState } from '$lib/utilities/selection-state/selection-state.svelte.js';
-import type { SelectionStateValue } from '$lib/utilities/selection-state/types.js';
+import type { SelectionStateOptions, SelectionStateValue } from '$lib/utilities/selection-state/types.js';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import type { AccordionOptions, AccordionReturn } from './types.js';
 
@@ -15,21 +15,25 @@ export function useAccordion<Multiple extends boolean>(
     const loop = $derived(opts.loop ?? true);
     const collapsible = $derived(opts.collapsible ?? false);
 
-    const selection = new SelectionState<string, Multiple>({
+    const selOpts: SelectionStateOptions<string, Multiple> = {
         default: opts.defaultValue,
         get multiple() {
             return multiple;
         },
         get onChange() {
             return opts.onValueChange;
-        },
-        ...('value' in opts && {
+        }
+    };
+    if ('value' in opts) {
+        Object.defineProperty(selOpts, 'value', {
             get: () => opts.value,
-            set: (next) => {
+            set: (next: SelectionStateValue<string, Multiple>) => {
                 opts.value = next;
-            }
-        })
-    });
+            },
+            enumerable: true
+        });
+    }
+    const selection = new SelectionState<string, Multiple>(selOpts);
 
     function isExpanded(value: string): boolean {
         return selection.has(value);
@@ -54,10 +58,10 @@ export function useAccordion<Multiple extends boolean>(
 
     return {
         get value() {
-            return selection.value;
+            return selection.current;
         },
         set value(next: SelectionStateValue<string, Multiple>) {
-            selection.value = next;
+            selection.current = next;
         },
         get multiple() {
             return multiple;

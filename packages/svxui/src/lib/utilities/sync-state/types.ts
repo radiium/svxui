@@ -1,6 +1,6 @@
 /**
  * Options for configuring a `SyncState` instance.
- * Provide both `get` and `set` to enable controlled mode.
+ * Provide `value` as a getter/setter to enable controlled mode.
  */
 export type SyncStateOptions<Value> = {
     /**
@@ -8,13 +8,17 @@ export type SyncStateOptions<Value> = {
      */
     default?: Value;
     /**
-     * External getter. Required alongside `set` to enable controlled mode.
+     * Controlled value. Use getter/setter syntax for reactivity.
+     * When present, the instance operates in controlled mode.
+     *
+     * @example
+     * let external = $state(0);
+     * new SyncState({
+     *   get value() { return external; },
+     *   set value(v) { external = v; }
+     * });
      */
-    get?: () => Value;
-    /**
-     * External setter. Required alongside `get` to enable controlled mode.
-     */
-    set?: (next: Value) => void;
+    value?: Value;
     /**
      * Callback called after every write, in both controlled and uncontrolled modes.
      */

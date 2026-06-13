@@ -8,8 +8,12 @@
     let externalCount = $state(0);
     const controlled = new SyncState<number>({
         default: 0,
-        get: () => externalCount,
-        set: (next) => (externalCount = next)
+        get value() {
+            return externalCount;
+        },
+        set value(next) {
+            externalCount = next;
+        }
     });
 </script>
 

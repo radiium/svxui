@@ -43,23 +43,31 @@ describe('SyncState – uncontrolled', () => {
 });
 
 describe('SyncState – controlled', () => {
-    it('reads from the get function', () => {
+    it('reads from the value getter', () => {
         let external = $state('controlled');
         const state = new SyncState<string>({
             default: 'ignored',
-            get: () => external,
-            set: (v) => (external = v)
+            get value() {
+                return external;
+            },
+            set value(v) {
+                external = v;
+            }
         });
 
         expect(state.current).toBe('controlled');
     });
 
-    it('writes via the set function', () => {
+    it('writes via the value setter', () => {
         let external = 'a';
         const state = new SyncState<string>({
             default: 'ignored',
-            get: () => external,
-            set: (v) => (external = v)
+            get value() {
+                return external;
+            },
+            set value(v) {
+                external = v;
+            }
         });
 
         state.current = 'b';
@@ -72,14 +80,18 @@ describe('SyncState – controlled', () => {
         let external = $state('a');
         const state = new SyncState<string>({
             default: 'default',
-            get: () => external,
-            set: (v) => (external = v)
+            get value() {
+                return external;
+            },
+            set value(v) {
+                external = v;
+            }
         });
 
         state.current = 'b';
         external = 'default'; // reset external
 
-        // reads from get(), not internal
+        // reads from getter, not internal
         expect(state.current).toBe('default');
     });
 
@@ -88,8 +100,12 @@ describe('SyncState – controlled', () => {
         let external = $state('a');
         const state = new SyncState<string>({
             default: 'ignored',
-            get: () => external,
-            set: (v) => (external = v),
+            get value() {
+                return external;
+            },
+            set value(v) {
+                external = v;
+            },
             onChange
         });
 
@@ -101,18 +117,22 @@ describe('SyncState – controlled', () => {
 });
 
 describe('SyncState – controlled detection', () => {
-    it('is uncontrolled when get/set are absent', () => {
+    it('is uncontrolled when value is absent', () => {
         const state = new SyncState<boolean>({ default: false });
         state.current = true;
         expect(state.current).toBe(true);
     });
 
-    it('is controlled only when both get and set are provided', () => {
+    it('is controlled only when value getter/setter is provided', () => {
         let external = $state(false);
         const state = new SyncState<boolean>({
             default: false,
-            get: () => external,
-            set: (v) => (external = v)
+            get value() {
+                return external;
+            },
+            set value(v) {
+                external = v;
+            }
         });
 
         state.current = true;

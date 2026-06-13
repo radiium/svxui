@@ -3,6 +3,7 @@ import { focusTrap } from '$lib/attachments/focus-trap/focus-trap.svelte.js';
 import { keydown } from '$lib/attachments/keydown/keydown.svelte.js';
 import { scrolllock } from '$lib/attachments/scrolllock/scrolllock.svelte.js';
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
+import type { SyncStateOptions } from '$lib/utilities/sync-state/types.js';
 import { useId } from '$lib/utilities/use-id/index.js';
 import { untrack } from 'svelte';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
@@ -18,14 +19,18 @@ export function useDialog(opts: DialogOptions = {}): DialogReturn {
 
     const stackId = useId();
 
-    const openState = new SyncState<boolean>({
+    const syncOpts: SyncStateOptions<boolean> = {
         default: opts.defaultOpen ?? false,
-        ...('open' in opts && {
-            get: () => opts.open ?? false,
-            set: (next) => (opts.open = next)
-        }),
         onChange: opts.onOpenChange
-    });
+    };
+    if ('open' in opts) {
+        Object.defineProperty(syncOpts, 'value', {
+            get: () => opts.open ?? false,
+            set: (next: boolean) => (opts.open = next),
+            enumerable: true
+        });
+    }
+    const openState = new SyncState<boolean>(syncOpts);
 
     const disabled = $derived(opts.disabled ?? false);
     const closeOnOutsideClick = $derived(opts.closeOnOutsideClick ?? true);

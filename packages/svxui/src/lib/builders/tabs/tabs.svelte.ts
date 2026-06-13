@@ -1,5 +1,6 @@
 import { rovingFocus } from '$lib/attachments/roving-focus/roving-focus.svelte.js';
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
+import type { SyncStateOptions } from '$lib/utilities/sync-state/types.js';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
 import type { TabsOptions, TabsReturn } from './types.js';
@@ -14,14 +15,18 @@ export function useTabs(opts: TabsOptions = {}): TabsReturn {
     const activateOnFocus = $derived(opts.activateOnFocus ?? true);
     const loop = $derived(opts.loop ?? true);
 
-    const valueState = new SyncState<string | undefined>({
+    const syncOpts: SyncStateOptions<string | undefined> = {
         default: opts.defaultValue ?? '',
-        onChange: opts.onValueChange,
-        ...('value' in opts && {
+        onChange: opts.onValueChange
+    };
+    if ('value' in opts) {
+        Object.defineProperty(syncOpts, 'value', {
             get: () => opts.value ?? '',
-            set: (v) => (opts.value = v)
-        })
-    });
+            set: (v: string | undefined) => (opts.value = v),
+            enumerable: true
+        });
+    }
+    const valueState = new SyncState<string | undefined>(syncOpts);
 
     function isActive(value: string): boolean {
         return valueState.current === value;

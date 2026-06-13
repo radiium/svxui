@@ -18,30 +18,24 @@ category: utilities
 ```typescript
 import { SelectionState } from 'svxui';
 
-let value: string[] = $state();
-
-// Initialize the selection state with the value to be managed
-// Use accessors (getter and setter) for external updates
-// The external value can be an array or a single value
-// depending on the multiple option.
-let selection = new SelectionState({
-    get: () => value,
-    set: (next) => value = next,
-    multiple: true
+// Uncontrolled — state is managed internally
+const selection = new SelectionState({ 
+    multiple: false,
+    onChange: (next) => console.log('changed', next)
 });
-
-// Manage selection
-selection.select(item);
-selection.deselect(item);
-selection.toggle(item);
-selection.has(item);
-
-// Clear selection
+selection.select('a');
+selection.toggle('b');
+selection.has('a'); // true
+selection.count;    // 1
 selection.clear();
 
-// Get selection count (reactive)
-selection.count;
-
+// Controlled — reads and writes delegate to external state
+let value = $state<string[]>([]);
+const selection = new SelectionState({
+    get value() { return value; },
+    set value(next) { value = next; },
+    multiple: true
+});
 ```
 
 ## Type Definition

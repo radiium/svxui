@@ -8,24 +8,30 @@ export type SelectionStateValue<Value, Multiple extends boolean = true> =
 
 /**
  * Options for configuring a `SelectionState` instance.
- * Provide both `get` and `set` to enable controlled mode.
+ * Provide `value` as a getter/setter to enable controlled mode.
  */
 export type SelectionStateOptions<Value, Multiple extends boolean> = {
     /**
      * Initial value for uncontrolled mode.
-     * In controlled mode, the external getter takes precedence.
+     * In controlled mode, the value accessor takes precedence.
      */
     default?: SelectionStateValue<Value, Multiple>;
     /**
-     * External getter. Required alongside `set` to enable controlled mode.
+     * Controlled value. Use getter/setter syntax for reactivity.
+     * When present, the instance operates in controlled mode.
+     *
+     * @example
+     * let value = $state<string[]>([]);
+     * new SelectionState({
+     *   get value() { return value; },
+     *   set value(v) { value = v; },
+     *   multiple: true
+     * });
      */
-    get?: () => SelectionStateValue<Value, Multiple>;
-    /**
-     * External setter. Required alongside `get` to enable controlled mode.
-     */
-    set?: (next: SelectionStateValue<Value, Multiple>) => void;
+    value?: SelectionStateValue<Value, Multiple>;
     /**
      * Whether multiple items can be selected simultaneously.
+     * Use getter syntax for reactivity.
      */
     multiple?: Multiple;
     /**

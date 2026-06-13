@@ -1,4 +1,5 @@
 import { SyncState } from '$lib/utilities/sync-state/sync-state.svelte.js';
+import type { SyncStateOptions } from '$lib/utilities/sync-state/types.js';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import type { CollapsibleOptions, CollapsibleReturn } from './types.js';
 
@@ -7,14 +8,18 @@ export function useCollapsible(opts: CollapsibleOptions = {}): CollapsibleReturn
     const triggerPart = anatomy.parts.trigger();
     const contentPart = anatomy.parts.content();
 
-    const openState = new SyncState<boolean>({
+    const syncOpts: SyncStateOptions<boolean> = {
         default: opts.defaultOpen ?? false,
-        onChange: opts.onOpenChange,
-        ...('open' in opts && {
+        onChange: opts.onOpenChange
+    };
+    if ('open' in opts) {
+        Object.defineProperty(syncOpts, 'value', {
             get: () => opts.open ?? false,
-            set: (v) => (opts.open = v)
-        })
-    });
+            set: (v: boolean) => (opts.open = v),
+            enumerable: true
+        });
+    }
+    const openState = new SyncState<boolean>(syncOpts);
 
     const disabled = $derived(opts.disabled ?? false);
 

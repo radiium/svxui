@@ -16,7 +16,7 @@
     let json = $derived(
         JSON.stringify(
             {
-                value: selection.value,
+                value: selection.current,
                 multiple,
                 count: selection.count
             },

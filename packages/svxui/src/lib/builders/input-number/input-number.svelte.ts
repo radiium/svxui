@@ -1,6 +1,7 @@
 import { longPress } from '$lib/attachments/long-press';
 import { isNil } from '$lib/internals/is';
 import { SyncState } from '$lib/utilities/sync-state';
+import type { SyncStateOptions } from '$lib/utilities/sync-state/types.js';
 import { Anatomy } from '$lib/internals/anatomy.svelte.js';
 import { combineAttachments } from '$lib/utilities/combine-attachments/index.js';
 import type { InputNumberOptions, InputNumberReturn } from './types';
@@ -11,14 +12,18 @@ export function useInputNumber(opts: InputNumberOptions = {}): InputNumberReturn
     const decrementPart = anatomy.parts.decrement();
     const incrementPart = anatomy.parts.increment();
 
-    const valueState = new SyncState<number | undefined | null>({
+    const syncOpts: SyncStateOptions<number | undefined | null> = {
         default: opts.defaultValue,
-        ...('value' in opts && {
-            get: () => opts.value,
-            set: (next) => (opts.value = next)
-        }),
         onChange: opts.onValueChange
-    });
+    };
+    if ('value' in opts) {
+        Object.defineProperty(syncOpts, 'value', {
+            get: () => opts.value,
+            set: (next: number | undefined | null) => (opts.value = next),
+            enumerable: true
+        });
+    }
+    const valueState = new SyncState<number | undefined | null>(syncOpts);
 
     const disabled = $derived(opts.disabled ?? false);
     const min = $derived(opts.min);
