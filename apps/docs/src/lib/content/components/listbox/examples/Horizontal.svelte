@@ -6,13 +6,13 @@
 </script>
 
 <Listbox bind:value multiple loop orientation="horizontal">
-    {#snippet children(rootState)}
+    {#snippet children(listbox)}
         <Panel variant="clear" outline p="2">
-            <Flex justify="start" gap="1" {...rootState.rootAttrs}>
-                {#each options as opt, i (i)}
-                    {@const item = rootState.getItem(opt)}
-
-                    <Button {...item.attrs} variant={item.selected ? 'soft' : 'clear'} align="start">
+            <!-- root -->
+            <Flex justify="start" gap="1" {...listbox.root}>
+                {#each options as opt (opt)}
+                    <!-- item -->
+                    <Button {...listbox.item(opt)} variant={listbox.isSelected(opt) ? 'soft' : 'clear'} align="start">
                         {opt}
                     </Button>
                 {/each}

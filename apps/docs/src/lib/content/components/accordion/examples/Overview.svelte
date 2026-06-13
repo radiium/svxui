@@ -8,6 +8,7 @@
 <Panel variant="clear" outline p="0">
     <Accordion orientation="vertical">
         {#snippet children(accordion)}
+            <!-- root -->
             <Flex justify="start" direction="column" {...accordion.root} width="300px">
                 {#each items as value, i (value)}
                     <!-- Item -->

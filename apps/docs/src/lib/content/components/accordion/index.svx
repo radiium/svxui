@@ -25,26 +25,23 @@ category: components
 
 <Accordion>
     {#snippet children(accordion)}
-        <div {...accordion.rootAttrs}>
-            {#each items as value, i (value)}
-                <!-- Create item -->
-                {@const item = accordion.getItem(value)}
-
-                <!-- Accordion item wrapper -->
-                <div {...item.itemAttrs}>
-                    <!-- Heading -->
-                    <div {...item.headingAttrs}>
+        <!-- root -->
+        <div {...accordion.root}>
+            {#each items as value (value)}
+                <!-- item -->
+                {@const item = accordion.item(value)}
+                <div {...item.item}>
+                    <div>
                         <h2>Title {value}</h2>
-
-                        <!-- Trigger -->
-                        <button {...item.triggerAttrs}>
+                        <!-- trigger -->
+                        <button {...item.trigger}>
                             {item.expanded ? 'close' : 'open'}
                         </button>
                     </div>
 
-                    <!-- Content -->
+                    <!-- content -->
                     {#if item.expanded}
-                        <div {...item.contentAttrs}>
+                        <div {...item.content}>
                             Content {value}
                         </div>
                     {/if}
