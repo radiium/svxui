@@ -6,12 +6,8 @@
     const options = ['option1', 'option2', 'option3'];
 
     const selection = new SelectionState({
-        get value() {
-            return value;
-        },
-        set value(newValue) {
-            value = newValue;
-        },
+        get: () => value,
+        set: (next) => (value = next as string | string[] | undefined),
         get multiple() {
             return multiple;
         }

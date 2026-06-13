@@ -25,12 +25,8 @@ let value: string[] = $state();
 // The external value can be an array or a single value
 // depending on the multiple option.
 let selection = new SelectionState({
-    get value() {
-        return value;
-    },
-    set value(newValue) {
-        value = newValue;
-    },
+    get: () => value,
+    set: (next) => value = next,
     multiple: true
 });
 
@@ -51,5 +47,3 @@ selection.count;
 ## Type Definition
 
 <ApiReference category="utilities" names={['selection-state']}/>
-
-

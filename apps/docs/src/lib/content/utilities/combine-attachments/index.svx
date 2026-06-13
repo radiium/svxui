@@ -1,0 +1,32 @@
+---
+title: combineAttachments
+description: Merges multiple Svelte 5 attachments into a single attachment, running them all on the same element.
+category: utilities
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+</script>
+
+## Usage
+
+Combines multiple Svelte attachments into a single attachment, applying each behavior to the same DOM element and automatically handling cleanup in reverse order.
+
+```svelte
+<script>
+    import { combineAttachments, clickOutside, keydown } from 'svxui';
+</script>
+
+<div
+    {@attach combineAttachments(
+        clickOutside({ onClickOutside: () => console.log('clicked outside') }),
+        keydown({ key: 'Escape', onKeydown: (e) => console.log(e.key) })
+    )}
+>
+    ...
+</div>
+```
+
+## Type Definition
+
+<ApiReference category="utilities" names={['combine-attachments']}/>

@@ -24,7 +24,7 @@ category: attachments
 <div
     {@attach intersectionObserver({
         // Handle event
-        onIntersection: ([entry]) => (visible = entry.isIntersecting;)
+        onIntersection: ([entry]) => (visible = entry.isIntersecting)
         // Enable/disable observer
         enabled: true,
         // Customize observer options

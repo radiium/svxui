@@ -22,12 +22,12 @@ category: attachments
 <div
     {@attach mutationObserver({
         // Handle event
-        onMutation: (mutations, observer) => (console.log(mutations))
+        onMutation: (mutations, observer) => (console.log(mutations)),
         // Enable/disable observer
         enabled: true,
         // Customize observer options
         observerOptions: { subtree: false }
-    )}
+    })}
 >
     ...
 </div>

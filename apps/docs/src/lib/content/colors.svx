@@ -67,7 +67,7 @@ Configure your color aliases, then copy the two generated files into your projec
 
 <ColorGenerator />
 
-### <Badge variant="outline" size="3">Step 2</Badge> Add the theme CSS
+### 2. Add the theme CSS
 
 Copy the generated `theme.css` into your project and import it in your layout instead of `svxui/styles/theme.default.css`:
 
