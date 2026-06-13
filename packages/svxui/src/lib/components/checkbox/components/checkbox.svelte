@@ -36,13 +36,7 @@
         }
     });
 
-    let cssClass = $derived([
-        rest.class,
-        'checkbox',
-        {
-            [`checkbox-size-${size}`]: size
-        }
-    ]);
+    let cssClass = $derived([rest.class, 'checkbox', `checkbox-size-${size}`]);
 
     let dataState = $derived(
         indeterminate //

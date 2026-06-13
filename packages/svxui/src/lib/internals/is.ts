@@ -15,6 +15,10 @@ export function isObject(value: unknown): value is Record<PropertyKey, unknown> 
     return value !== null && typeof value === 'object';
 }
 
+export function isNumber(value: any): value is number {
+    return typeof value === 'number';
+}
+
 /**
  * Check if value is an HTMLElement
  * @param value value to check

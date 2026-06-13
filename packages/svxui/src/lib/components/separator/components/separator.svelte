@@ -12,10 +12,8 @@
     let cssClass = $derived([
         rest.class,
         'separator',
-        {
-            [`separator-size-${size}`]: size,
-            [`separator-orientation-${orientation}`]: orientation
-        }
+        `separator-size-${size}`,
+        `separator-orientation-${orientation}`
     ]);
 </script>
 

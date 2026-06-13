@@ -35,13 +35,7 @@
         }
     });
 
-    let cssClass = $derived([
-        rest.class,
-        'switch',
-        {
-            [`switch-size-${size}`]: size
-        }
-    ]);
+    let cssClass = $derived([rest.class, 'switch', `switch-size-${size}`]);
 
     let dataState = $derived(checked ? 'checked' : 'unchecked');
 </script>

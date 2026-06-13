@@ -9,13 +9,7 @@
         ...rest
     }: RadioProps = $props();
 
-    let cssClass = $derived([
-        rest.class,
-        'radio',
-        {
-            [`radio-size-${size}`]: size
-        }
-    ]);
+    let cssClass = $derived([rest.class, 'radio', `radio-size-${size}`]);
 
     let dataState = $derived(group === rest.value ? 'checked' : 'unchecked');
 </script>
