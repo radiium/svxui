@@ -92,10 +92,11 @@ You can update default `mode`, `color` and `radius` with the theme context via `
 ### Update theme
 
 ```svelte
-<script lang="ts">
+<script>
     import { useTheme, type Mode, type Radius, type Color } from 'svxui';
 
     const theme = useTheme();
+
     const modes: Mode[] = ['system', 'light', 'dark'];
     const radiuses: Radius[] = ['none', 'small', 'medium', 'large', 'full'];
     const colors: Color[] = ['neutral', 'green', 'blue', 'yellow', 'orange', 'red'];
