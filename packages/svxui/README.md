@@ -20,13 +20,13 @@ yarn add svxui
 
 Add the required CSS and wrap your app with `<ThemeProvider/>`. All svxui components must be used inside it.
 
-`theme.default.css` and `tokens.css` are required. The others are optional.
+`tokens.css` is required. The others are optional.
 
 ```svelte
 <!-- src/routes/+layout.svelte -->
 <script>
-    import 'svxui/styles/theme.default.css'; // Required
     import 'svxui/styles/tokens.css'; // Required
+    import 'svxui/styles/theme.default.css'; // Recommended — default color palettes
     import 'svxui/styles/normalize.css'; // Optional
     import 'svxui/styles/utilities.css'; // Optional
     import { ThemeProvider } from 'svxui';
@@ -73,15 +73,15 @@ import { Sidebar } from 'svxui/layouts/sidebar';
 import { Switcher } from 'svxui/layouts/switcher';
 
 // Builders
-import { TabsBuilder } from 'svxui/builders/tabs';
-import { DialogBuilder } from 'svxui/builders/dialog';
+import { useTabs } from 'svxui/builders/tabs';
+import { useDialog } from 'svxui/builders/dialog';
 
 // Attachments
-import { clickoutside } from 'svxui/attachments/clickoutside';
-import { focustrap } from 'svxui/attachments/focustrap';
+import { clickOutside } from 'svxui/attachments/click-outside';
+import { focusTrap } from 'svxui/attachments/focus-trap';
 
 // Utilities
-import { hotkeys } from 'svxui/utilities/hotkeys';
+import { KeyboardState } from 'svxui/utilities/keyboard-state';
 import { PersistedState } from 'svxui/utilities/persisted-state';
 ```
 
