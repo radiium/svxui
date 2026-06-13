@@ -1,6 +1,6 @@
 ---
 title: Listbox builder
-description: Builder class for creating accessible Listbox components. Manages focus, selection state, keyboard interactions, and ARIA roles.
+description: Builder for creating accessible listbox components. Manages selection state, keyboard navigation via roving focus, and ARIA roles.
 category: builders
 ---
 
@@ -14,45 +14,43 @@ category: builders
 
 ```svelte
 <script>
-    import { ListboxBuilder } from 'svxui';
+    import { useListbox } from 'svxui';
 
-    // Controlled value state
     let value = $state([]);
     const options = ['option1', 'option2', 'option3'];
 
-    // Initialize listbox
-    const listbox = new ListboxBuilder({
-        get value() {
-            return value;
-        },
-        set value(newValue) {
-            value = newValue;
-        },
+    const listbox = useListbox({
+        get value() { return value; },
+        set value(v) { value = v; },
         multiple: true,
         loop: true
     });
 </script>
 
-<!-- Listbox container -->
-<div class="listbox" {...listbox.rootAttrs}>
-    <!-- Listbox items -->
-    {#each options as opt, i (i)}
-        {@const item = listbox.getItem(opt)}
-        <button {...item.attrs}>{opt}</button>
+<!-- root -->
+<div {...listbox.root}>
+    {#each options as opt (opt)}
+        <!-- item -->
+        <button
+            {...listbox.item(opt)}
+            class:selected={listbox.isSelected(opt)}
+        >
+            {opt}
+        </button>
     {/each}
 </div>
 
 <style>
-    .listbox {
+    [data-listbox-root] {
         display: flex;
         flex-direction: column;
         width: 220px;
         gap: 5px;
+    }
 
-        button[data-state='selected'] {
-            background-color: lightgray;
-            color: black;
-        }
+    button.selected {
+        background-color: lightgray;
+        color: black;
     }
 </style>
 ```

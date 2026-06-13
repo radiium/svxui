@@ -1,6 +1,6 @@
 ---
 title: Accordion builder
-description: Builder class for creating accessible Accordion components. Handles keyboard navigation, ARIA attributes, and panel toggling.
+description: Builder for creating accessible accordion components. Handles keyboard navigation, ARIA attributes, and panel toggling.
 category: builders
 ---
 
@@ -14,73 +14,41 @@ category: builders
 
 ```svelte
 <script>
-    import { AccordionBuilder } from 'svxui';
+    import { useAccordion } from 'svxui';
 
-    // Controlled value state
-    let value: string[] = $state([]);
-    const options = ['Accordion1', 'Accordion2', 'Accordion3'];
+    let value = $state(undefined);
+    const items = ['Item 1', 'Item 2', 'Item 3'];
 
-    // Initialize accordion
-    const accordion = new AccordionBuilder({
-        get value() {
-            return value;
-        },
-        set value(newValue) {
-            value = newValue;
-        }
+    const accordion = useAccordion({
+        get value() { return value; },
+        set value(v) { value = v; },
+        collapsible: true
     });
 </script>
 
-<!-- Accordion container -->
-<div class="accordion-root" {...accordion.rootAttrs}>
-    <!-- Accordion items -->
-    {#each options as opt, i (i)}
-        {@const item = accordion.getItem(opt)}
-
-        <div class="accordion" {...item.itemAttrs}>
-            <!-- Heading -->
-            <div class="heading" {...item.headingAttrs}>
-                Title {value}
-
-                <!-- Trigger -->
-                <button {...item.triggerAttrs}>
-                    {item.expanded ? 'close' : 'open'}
+<!-- root -->
+<div {...accordion.root}>
+    {#each items as id (id)}
+        <!-- item -->
+        {@const item = accordion.item(id)}
+        <div {...item.item}>
+            <div>
+                <span>{id}</span>
+                <!-- trigger -->
+                <button {...item.trigger}>
+                    {item.expanded ? 'Close' : 'Open'}
                 </button>
             </div>
 
-            <!-- Content -->
+            <!-- content -->
             {#if item.expanded}
-                <div class="content" {...item.contentAttrs}>
-                    Content {value}
+                <div {...item.content}>
+                    Content for {id}
                 </div>
             {/if}
         </div>
     {/each}
 </div>
-
-<style>
-    .accordion-root {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-
-        .accordion {
-            display: flex;
-            flex-direction: column;
-            border: 1px solid light-dark(black, white);
-
-            .heading {
-                padding: 1rem;
-                display: flex;
-                justify-content: space-between;
-            }
-
-            .content {
-                padding: 1rem;
-            }
-        }
-    }
-</style>
 ```
 
 ## Type Definition

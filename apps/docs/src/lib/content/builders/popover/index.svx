@@ -1,0 +1,63 @@
+---
+title: Popover builder
+description: Builder for creating accessible popover components with floating positioning. Handles click-outside, Escape key, optional focus trap, and overlay stacking.
+category: builders
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+</script>
+
+## Prerequisites
+
+The content element must use `position: fixed` for the floating positioning engine to work correctly:
+
+```css
+[data-popover-content] {
+    position: fixed;
+    width: max-content;
+    top: 0;
+    left: 0;
+}
+```
+
+## Usage
+
+```svelte
+<script>
+    import { usePopover } from 'svxui';
+
+    const popover = usePopover({
+        placement: 'bottom',
+        closeOnOutsideClick: true,
+        closeOnEscape: true
+    });
+</script>
+
+<!-- trigger -->
+<button {...popover.trigger}>Open popover</button>
+
+<!-- content -->
+{#if popover.open}
+    <div {...popover.content}>
+        <p>Popover content</p>
+        <button onclick={() => popover.hide()}>Close</button>
+    </div>
+{/if}
+
+<style>
+    [data-popover-content] {
+        position: fixed;
+        width: max-content;
+        top: 0;
+        left: 0;
+        padding: 1rem;
+        border: 1px solid currentColor;
+        border-radius: 8px;
+    }
+</style>
+```
+
+## Type Definition
+
+<ApiReference category="builders" names={['popover']}/>

@@ -1,0 +1,37 @@
+---
+title: Collapsible builder
+description: Builder for creating accessible collapsible components. Manages open/closed state, ARIA attributes, and keyboard interaction on the trigger.
+category: builders
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+</script>
+
+## Usage
+
+```svelte
+<script>
+    import { useCollapsible } from 'svxui';
+
+    const collapsible = useCollapsible({
+        defaultOpen: false
+    });
+</script>
+
+<!-- trigger -->
+<button {...collapsible.trigger}>
+    {collapsible.open ? 'Close' : 'Open'}
+</button>
+
+<!-- content -->
+{#if collapsible.open}
+    <div {...collapsible.content}>
+        Collapsible content
+    </div>
+{/if}
+```
+
+## Type Definition
+
+<ApiReference category="builders" names={['collapsible']}/>

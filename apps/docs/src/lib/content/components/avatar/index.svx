@@ -1,0 +1,23 @@
+---
+title: Avatar
+description: A component for displaying a user's profile picture with an automatic fallback to initials or custom content when the image fails to load.
+category: components
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+    import SectionDemo from '$lib/components/markdown/components/SectionDemo.svelte';
+    import { examples } from './examples/index.js'
+</script>
+
+<SectionDemo {...examples.overview }/>
+
+## API Reference
+
+<ApiReference category="components" names={['avatar']}/>
+
+## Examples
+
+{#each examples.items as item }
+<SectionDemo {...item }/>
+{/each}

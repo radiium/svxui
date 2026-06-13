@@ -1,6 +1,6 @@
 ---
 title: Tabs builder
-description: Builder class for creating accessible Tabs components. Handles focus management, keyboard interactions, and ARIA attributes.
+description: Builder for creating accessible tab components. Handles roving focus, keyboard navigation, and ARIA attributes.
 category: builders
 ---
 
@@ -14,64 +14,55 @@ category: builders
 
 ```svelte
 <script>
-    import { TabsBuilder } from 'svxui/builders/tabs';
+    import { useTabs } from 'svxui';
 
-    // Controlled value state
-    let value = $state('Tab1');
-    const options = ['Tab1', 'Tab2', 'Tab3'];
+    let value = $state('tab1');
+    const tabs = ['tab1', 'tab2', 'tab3'];
 
-    // Initialize tabs
-    const tabs = new TabsBuilder({
-        get value() {
-            return value;
-        },
-        set value(newValue) {
-            value = newValue;
-        },
+    const tabsBuilder = useTabs({
+        get value() { return value; },
+        set value(v) { value = v; },
         orientation: 'horizontal',
         activateOnFocus: true,
         loop: true
     });
 </script>
 
-<!-- Tabs container -->
-<div class="tabs" {...tabs.rootAttrs}>
-    <!-- Tabs triggers container -->
-    <div class="triggers" {...tabs.triggerListAttrs}>
-        {#each options as opt, i (i)}
-            {@const trigger = tabs.getTrigger(opt)}
-            <button class="trigger" class:active={trigger.active} {...trigger.attrs}>{opt}</button>
+<!-- root -->
+<div {...tabsBuilder.root}>
+    <!-- trigger list -->
+    <div {...tabsBuilder.triggerlist}>
+        {#each tabs as id (id)}
+            <!-- trigger -->
+            {@const trigger = tabsBuilder.trigger(id)}
+            <button class:active={trigger.active} {...trigger}>{id}</button>
         {/each}
     </div>
 
-    <!-- Tabs contents -->
-    {#each options as opt, i (i)}
-        {@const content = tabs.getContent(opt)}
+    {#each tabs as id (id)}
+        <!-- content -->
+        {@const content = tabsBuilder.content(id)}
         {#if content.active}
-            <div class="content" {...content.attrs}>{opt}</div>
+            <div {...content}>Content for {id}</div>
         {/if}
     {/each}
 </div>
 
 <style>
-    .tabs {
+    [data-tabs-root] {
         display: flex;
         flex-direction: column;
         gap: 5px;
+    }
 
-        .triggers {
-            display: flex;
-            gap: 5px;
+    [data-tabs-triggerlist] {
+        display: flex;
+        gap: 5px;
+    }
 
-            .trigger.active {
-                background-color: lightgray;
-                color: black;
-            }
-        }
-
-        .content {
-            padding: 1rem;
-        }
+    button.active {
+        background-color: lightgray;
+        color: black;
     }
 </style>
 ```

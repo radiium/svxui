@@ -1,0 +1,70 @@
+---
+title: Toggle Group builder
+description: Builder for creating accessible toggle groups. Manages single or multiple selection, roving focus keyboard navigation, and ARIA pressed state.
+category: builders
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+</script>
+
+## Usage
+
+```svelte
+<script>
+    import { useToggleGroup } from 'svxui';
+
+    let value = $state(null);
+    const items = ['Bold', 'Italic', 'Underline'];
+
+    const group = useToggleGroup({
+        get value() { return value; },
+        set value(v) { value = v; },
+        orientation: 'horizontal'
+    });
+</script>
+
+<!-- root -->
+<div {...group.root}>
+    {#each items as id (id)}
+        <!-- item -->
+        <button {...group.item(id)}>
+            {id}
+        </button>
+    {/each}
+</div>
+
+<p>Selected: {JSON.stringify(value)}</p>
+
+<style>
+    [data-toggle-group-root] {
+        display: flex;
+        gap: 4px;
+    }
+
+    [data-toggle-group-item][data-state='on'] {
+        background-color: lightgray;
+        color: black;
+    }
+</style>
+```
+
+## Multiple selection
+
+```svelte
+<script>
+    import { useToggleGroup } from 'svxui';
+
+    let value = $state([]);
+
+    const group = useToggleGroup({
+        get value() { return value; },
+        set value(v) { value = v; },
+        multiple: true
+    });
+</script>
+```
+
+## Type Definition
+
+<ApiReference category="builders" names={['toggle-group']}/>

@@ -1,6 +1,6 @@
 ---
 title: Dialog builder
-description: Builder class for creating accessible dialog components. Manages focus, keyboard interactions, and ARIA roles.
+description: Builder for creating accessible modal dialog components. Manages focus trap, scroll lock, keyboard interactions, and ARIA roles.
 category: builders
 ---
 
@@ -12,45 +12,43 @@ category: builders
 
 ```svelte
 <script>
-    import { DialogBuilder } from 'svxui';
+    import { useDialog } from 'svxui';
 
-    // Initialize dialog
-    const dialog = new DialogBuilder({
-        onClose: (reason) => console.log('onClose', reason),
-        closeOnBackdropClick: true,
+    const dialog = useDialog({
+        closeOnOutsideClick: true,
         closeOnEscape: true,
-        focusTrap: true
+        modal: true
     });
 </script>
 
-<button onclick={() => dialog.open()}>Open dialog</button>
+<!-- trigger -->
+<button {...dialog.trigger}>Open dialog</button>
 
 {#if dialog.open}
-    <div class="backdrop" {...dialog.backdropAttrs}></div>
-    <dialog open {...dialog.contentAttrs}>
+    <!-- backdrop -->
+    <div {...dialog.backdrop}></div>
+    <!-- content -->
+    <div {...dialog.content}>
         <p>Dialog content</p>
-        <button onclick={() => dialog.close()}>Close dialog</button>
-    </dialog>
+        <button onclick={() => dialog.hide()}>Close</button>
+    </div>
 {/if}
 
 <style>
-    .backdrop {
-        z-index: 1;
+    [data-dialog-backdrop] {
         position: fixed;
         inset: 0;
         background-color: rgba(0, 0, 0, 0.35);
     }
 
-    dialog {
-        z-index: 1;
+    [data-dialog-content] {
         position: fixed;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         margin: 0;
+        padding: 1rem;
         border-radius: 8px;
-        display: flex;
-        flex-direction: column;
     }
 </style>
 ```

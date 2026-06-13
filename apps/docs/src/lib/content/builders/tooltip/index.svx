@@ -1,0 +1,64 @@
+---
+title: Tooltip builder
+description: Builder for creating accessible tooltip components with floating positioning. Manages hover and focus interactions, open/close delays, and Escape key handling.
+category: builders
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+</script>
+
+## Prerequisites
+
+The content element must use `position: fixed` for the floating positioning engine to work correctly:
+
+```css
+[data-tooltip-content] {
+    position: fixed;
+    width: max-content;
+    top: 0;
+    left: 0;
+}
+```
+
+## Usage
+
+```svelte
+<script>
+    import { useTooltip } from 'svxui';
+
+    const tooltip = useTooltip({
+        placement: 'top',
+        openDelay: 300,
+        closeDelay: 100
+    });
+</script>
+
+<!-- trigger -->
+<button {...tooltip.trigger}>
+    Hover me
+</button>
+
+<!-- content -->
+{#if tooltip.isVisible}
+    <div {...tooltip.content}>
+        Tooltip text
+    </div>
+{/if}
+
+<style>
+    [data-tooltip-content] {
+        position: fixed;
+        width: max-content;
+        top: 0;
+        left: 0;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+    }
+</style>
+```
+
+## Type Definition
+
+<ApiReference category="builders" names={['tooltip']}/>

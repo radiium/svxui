@@ -1,6 +1,6 @@
 ---
 title: InputNumber builder
-description: Builder class for creating a number input with increment/decrement buttons. Handles value clamping, step, decimals, long-press repeat, and ARIA labels.
+description: Builder for creating a number input with increment/decrement buttons. Handles value clamping, step, decimals, and long-press repeat.
 category: builders
 ---
 
@@ -12,10 +12,10 @@ category: builders
 
 ```svelte
 <script>
-    import { InputNumberBuilder } from 'svxui/builders/input-number';
+    import { useInputNumber } from 'svxui';
 
-    const inputNumber = new InputNumberBuilder({
-        value: 0,
+    const inputNumber = useInputNumber({
+        defaultValue: 0,
         min: 0,
         max: 100,
         step: 1
@@ -23,9 +23,12 @@ category: builders
 </script>
 
 <div>
-    <button {...inputNumber.decrementAttrs}>-</button>
-    <input {...inputNumber.inputAttrs} />
-    <button {...inputNumber.incrementAttrs}>+</button>
+    <!-- decrement button -->
+    <button {...inputNumber.decrementButton}>-</button>
+    <!-- input -->
+    <input {...inputNumber.input} />
+    <!-- increment button -->
+    <button {...inputNumber.incrementButton}>+</button>
 </div>
 ```
 

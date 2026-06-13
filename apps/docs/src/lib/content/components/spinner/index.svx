@@ -1,0 +1,23 @@
+---
+title: Spinner
+description: A loading indicator component. Can wrap content and switch between a spinner and its children based on a loading state.
+category: components
+---
+
+<script lang="ts">
+    import ApiReference from '$lib/components/markdown/components/ApiReference.svelte';
+    import SectionDemo from '$lib/components/markdown/components/SectionDemo.svelte';
+    import { examples } from './examples/index.js'
+</script>
+
+<SectionDemo {...examples.overview }/>
+
+## API Reference
+
+<ApiReference category="components" names={['spinner']}/>
+
+## Examples
+
+{#each examples.items as item }
+<SectionDemo {...item }/>
+{/each}
